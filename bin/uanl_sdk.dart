@@ -6,8 +6,10 @@ void main() async {
   final client = UanlClient.fromEnv();
   await client.login();
 
-  final materia = await client.nexus.materia.getAll();
-  print(materia.first);
+  final tarea = await client.nexus.tareas.get(696064, 4183801);
+
+  // pretty json
+  print(const JsonEncoder.withIndent('  ').convert(tarea));
 
   client.dispose();
 }
