@@ -16,12 +16,14 @@ class BaseService {
     dynamic data,
     dynamic params,
     required T Function(Map<String, dynamic>) parser,
+    Map<String, String>? headers,
   }) async {
     try {
       final response = await dio.post(
         endpoint,
         data: data,
         queryParameters: params,
+        options: headers != null ? Options(headers: headers) : null,
       );
 
       return parser(response.data);

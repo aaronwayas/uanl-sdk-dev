@@ -47,6 +47,8 @@ class UanlClient {
 
   NetworkStats get networkStats => _dio.networkStatsInterceptor.stats;
 
+  /// Hace login en Siase y Nexus.
+  /// Gasta 11 kb en consumos de red.
   Future<AuthSession> login() async {
     final session = await _authClient.login(user, password);
     _session = session;
