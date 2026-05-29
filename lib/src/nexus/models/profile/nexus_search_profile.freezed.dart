@@ -15,7 +15,7 @@ final _privateConstructorUsedError = UnsupportedError(
   'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
 );
 
-NexusSearchProfile _$NexusSearchProfileFromJson(Map<String, dynamic> json) {
+NexusGenericProfile _$NexusSearchProfileFromJson(Map<String, dynamic> json) {
   return _NexusSearchProfile.fromJson(json);
 }
 
@@ -40,16 +40,16 @@ mixin _$NexusSearchProfile {
   /// Create a copy of NexusSearchProfile
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $NexusSearchProfileCopyWith<NexusSearchProfile> get copyWith =>
+  $NexusSearchProfileCopyWith<NexusGenericProfile> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $NexusSearchProfileCopyWith<$Res> {
   factory $NexusSearchProfileCopyWith(
-    NexusSearchProfile value,
-    $Res Function(NexusSearchProfile) then,
-  ) = _$NexusSearchProfileCopyWithImpl<$Res, NexusSearchProfile>;
+    NexusGenericProfile value,
+    $Res Function(NexusGenericProfile) then,
+  ) = _$NexusSearchProfileCopyWithImpl<$Res, NexusGenericProfile>;
   @useResult
   $Res call({
     @JsonKey(name: 'CuentaId') int cuentaId,
@@ -62,7 +62,7 @@ abstract class $NexusSearchProfileCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$NexusSearchProfileCopyWithImpl<$Res, $Val extends NexusSearchProfile>
+class _$NexusSearchProfileCopyWithImpl<$Res, $Val extends NexusGenericProfile>
     implements $NexusSearchProfileCopyWith<$Res> {
   _$NexusSearchProfileCopyWithImpl(this._value, this._then);
 
@@ -268,7 +268,7 @@ class _$NexusSearchProfileImpl extends _NexusSearchProfile {
   }
 }
 
-abstract class _NexusSearchProfile extends NexusSearchProfile {
+abstract class _NexusSearchProfile extends NexusGenericProfile {
   const factory _NexusSearchProfile({
     @JsonKey(name: 'CuentaId') required final int cuentaId,
     @JsonKey(name: 'NombreUsuario') required final String nombreUsuario,

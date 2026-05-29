@@ -17,7 +17,7 @@ _$NexusMateriaImpl _$$NexusMateriaImplFromJson(Map<String, dynamic> json) =>
       fechaInicio: DateTime.parse(json['FechaInicio'] as String),
       fechaFin: DateTime.parse(json['FechaFin'] as String),
       profesores: (json['Profesores'] as List<dynamic>)
-          .map((e) => NexusSearchProfile.fromJson(e as Map<String, dynamic>))
+          .map((e) => NexusGenericProfile.fromJson(e as Map<String, dynamic>))
           .toList(),
       grupos: (json['Grupos'] as List<dynamic>)
           .map((e) => NexusGrupo.fromJson(e as Map<String, dynamic>))

@@ -5,11 +5,11 @@ part 'nexus_search_profile.freezed.dart';
 part 'nexus_search_profile.g.dart';
 
 @freezed
-class NexusSearchProfile with _$NexusSearchProfile {
-  const NexusSearchProfile._();
+class NexusGenericProfile with _$NexusSearchProfile {
+  const NexusGenericProfile._();
 
   @JsonSerializable(explicitToJson: true)
-  const factory NexusSearchProfile({
+  const factory NexusGenericProfile({
     @JsonKey(name: 'CuentaId') required int cuentaId,
     @JsonKey(name: 'NombreUsuario') required String nombreUsuario,
     @JsonKey(name: 'Nombre') required String nombre,
@@ -18,7 +18,7 @@ class NexusSearchProfile with _$NexusSearchProfile {
     @JsonKey(name: 'ApellidoMaterno') String? apellidoMaterno,
   }) = _NexusSearchProfile;
 
-  factory NexusSearchProfile.fromJson(Map<String, dynamic> json) =>
+  factory NexusGenericProfile.fromJson(Map<String, dynamic> json) =>
       _$NexusSearchProfileFromJson(json);
 
   @override
@@ -42,7 +42,7 @@ class NexusCompromiso with _$NexusCompromiso {
   String toString() => toJson().toString();
 }
 
-extension NexusSearchProfileExtension on NexusSearchProfile {
+extension NexusSearchProfileExtension on NexusGenericProfile {
   String get fullName =>
       '$nombre $apellidoPaterno ${apellidoMaterno ?? ''}'.trim().toHumanName();
 }

@@ -34,7 +34,8 @@ mixin _$NexusMateria {
   @JsonKey(name: 'FechaFin')
   DateTime get fechaFin => throw _privateConstructorUsedError;
   @JsonKey(name: 'Profesores')
-  List<NexusSearchProfile> get profesores => throw _privateConstructorUsedError;
+  List<NexusGenericProfile> get profesores =>
+      throw _privateConstructorUsedError;
   @JsonKey(name: 'Grupos')
   List<NexusGrupo> get grupos => throw _privateConstructorUsedError;
 
@@ -62,7 +63,7 @@ abstract class $NexusMateriaCopyWith<$Res> {
     @JsonKey(name: 'Modalidad') NexusModalidad? modalidad,
     @JsonKey(name: 'FechaInicio') DateTime fechaInicio,
     @JsonKey(name: 'FechaFin') DateTime fechaFin,
-    @JsonKey(name: 'Profesores') List<NexusSearchProfile> profesores,
+    @JsonKey(name: 'Profesores') List<NexusGenericProfile> profesores,
     @JsonKey(name: 'Grupos') List<NexusGrupo> grupos,
   });
 
@@ -122,7 +123,7 @@ class _$NexusMateriaCopyWithImpl<$Res, $Val extends NexusMateria>
             profesores: null == profesores
                 ? _value.profesores
                 : profesores // ignore: cast_nullable_to_non_nullable
-                      as List<NexusSearchProfile>,
+                      as List<NexusGenericProfile>,
             grupos: null == grupos
                 ? _value.grupos
                 : grupos // ignore: cast_nullable_to_non_nullable
@@ -163,7 +164,7 @@ abstract class _$$NexusMateriaImplCopyWith<$Res>
     @JsonKey(name: 'Modalidad') NexusModalidad? modalidad,
     @JsonKey(name: 'FechaInicio') DateTime fechaInicio,
     @JsonKey(name: 'FechaFin') DateTime fechaFin,
-    @JsonKey(name: 'Profesores') List<NexusSearchProfile> profesores,
+    @JsonKey(name: 'Profesores') List<NexusGenericProfile> profesores,
     @JsonKey(name: 'Grupos') List<NexusGrupo> grupos,
   });
 
@@ -223,7 +224,7 @@ class __$$NexusMateriaImplCopyWithImpl<$Res>
         profesores: null == profesores
             ? _value._profesores
             : profesores // ignore: cast_nullable_to_non_nullable
-                  as List<NexusSearchProfile>,
+                  as List<NexusGenericProfile>,
         grupos: null == grupos
             ? _value._grupos
             : grupos // ignore: cast_nullable_to_non_nullable
@@ -245,7 +246,7 @@ class _$NexusMateriaImpl extends _NexusMateria {
     @JsonKey(name: 'FechaInicio') required this.fechaInicio,
     @JsonKey(name: 'FechaFin') required this.fechaFin,
     @JsonKey(name: 'Profesores')
-    required final List<NexusSearchProfile> profesores,
+    required final List<NexusGenericProfile> profesores,
     @JsonKey(name: 'Grupos') required final List<NexusGrupo> grupos,
   }) : _profesores = profesores,
        _grupos = grupos,
@@ -272,10 +273,10 @@ class _$NexusMateriaImpl extends _NexusMateria {
   @override
   @JsonKey(name: 'FechaFin')
   final DateTime fechaFin;
-  final List<NexusSearchProfile> _profesores;
+  final List<NexusGenericProfile> _profesores;
   @override
   @JsonKey(name: 'Profesores')
-  List<NexusSearchProfile> get profesores {
+  List<NexusGenericProfile> get profesores {
     if (_profesores is EqualUnmodifiableListView) return _profesores;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_profesores);
@@ -349,7 +350,7 @@ abstract class _NexusMateria extends NexusMateria {
     @JsonKey(name: 'FechaInicio') required final DateTime fechaInicio,
     @JsonKey(name: 'FechaFin') required final DateTime fechaFin,
     @JsonKey(name: 'Profesores')
-    required final List<NexusSearchProfile> profesores,
+    required final List<NexusGenericProfile> profesores,
     @JsonKey(name: 'Grupos') required final List<NexusGrupo> grupos,
   }) = _$NexusMateriaImpl;
   const _NexusMateria._() : super._();
@@ -377,7 +378,7 @@ abstract class _NexusMateria extends NexusMateria {
   DateTime get fechaFin;
   @override
   @JsonKey(name: 'Profesores')
-  List<NexusSearchProfile> get profesores;
+  List<NexusGenericProfile> get profesores;
   @override
   @JsonKey(name: 'Grupos')
   List<NexusGrupo> get grupos;

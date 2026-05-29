@@ -133,7 +133,7 @@ void main() {
     };
 
     test('should parse NexusSearchProfile from JSON successfully', () {
-      final searchProfile = NexusSearchProfile.fromJson(
+      final searchProfile = NexusGenericProfile.fromJson(
         sampleSearchProfileJson,
       );
 
@@ -146,7 +146,7 @@ void main() {
     });
 
     test('should convert back to JSON correctly', () {
-      final searchProfile = NexusSearchProfile.fromJson(
+      final searchProfile = NexusGenericProfile.fromJson(
         sampleSearchProfileJson,
       );
       final generatedJson = searchProfile.toJson();
@@ -160,7 +160,7 @@ void main() {
     });
 
     test('extensions should compute correct helper properties', () {
-      final searchProfile = NexusSearchProfile.fromJson(
+      final searchProfile = NexusGenericProfile.fromJson(
         sampleSearchProfileJson,
       );
 

@@ -12,7 +12,7 @@ class UserService extends BaseService {
     );
   }
 
-  Future<NexusSearchProfile> searchProfile(String user) async {
+  Future<NexusGenericProfile> searchProfile(String user) async {
     return await post(
       "Persona/ConsultarEstudiantes",
       data: {
@@ -25,7 +25,7 @@ class UserService extends BaseService {
             'No se encontró ningún estudiante con el nombre de usuario "$user".',
           );
         }
-        return NexusSearchProfile.fromJson(estudiantes[0]);
+        return NexusGenericProfile.fromJson(estudiantes[0]);
       },
     );
   }

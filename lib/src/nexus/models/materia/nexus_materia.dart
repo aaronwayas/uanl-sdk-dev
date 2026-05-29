@@ -17,7 +17,7 @@ class NexusMateria with _$NexusMateria {
     @JsonKey(name: 'Modalidad') NexusModalidad? modalidad,
     @JsonKey(name: 'FechaInicio') required DateTime fechaInicio,
     @JsonKey(name: 'FechaFin') required DateTime fechaFin,
-    @JsonKey(name: 'Profesores') required List<NexusSearchProfile> profesores,
+    @JsonKey(name: 'Profesores') required List<NexusGenericProfile> profesores,
     @JsonKey(name: 'Grupos') required List<NexusGrupo> grupos,
   }) = _NexusMateria;
 
