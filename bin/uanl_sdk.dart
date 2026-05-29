@@ -7,20 +7,10 @@ void main() async {
   await client.login();
 
   try {
-    print('Fetching entregas...');
-    final entregas = await client.nexus.tareas.getEntregas(696064, 4183804);
+    final response = await client.nexus.tareas.getEstructura(696064);
 
     // pretty json
-    print(const JsonEncoder.withIndent('  ').convert(entregas));
-
-    for (var entrega in entregas) {
-      print(
-        "Entrega ${entrega.documento.nombre} - Peso: ${(entrega.documento.peso / (1024 * 1024)).toStringAsFixed(2)} mb - En equipo: ${entrega.enEquipo}",
-      );
-      if (entrega.enEquipo) {
-        print("Equipo: ${entrega.equipo}");
-      }
-    }
+    print(const JsonEncoder.withIndent('  ').convert(response));
   } catch (e) {
     print(e);
   }

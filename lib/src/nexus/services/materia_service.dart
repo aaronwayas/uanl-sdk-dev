@@ -42,20 +42,4 @@ class MateriaService extends BaseService {
       },
     );
   }
-
-  Future<NexusEstructura> getEstructura(int cursoId) async {
-    return post(
-      "Estructura/ConsultarEstructura",
-      data: {"cursoId": cursoId},
-      parser: (json) {
-        final estructuraJson = json['Estructura'];
-        if (estructuraJson == null) {
-          throw const NexusInvalidResponseException(
-            'La respuesta no contiene los datos de la estructura.',
-          );
-        }
-        return NexusEstructura.fromJson(estructuraJson);
-      },
-    );
-  }
 }

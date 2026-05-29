@@ -25,7 +25,7 @@ class TareaService extends BaseService {
   }
 
   /// Obtiene la estrucutura, mas no la calificacion obtenida
-  Future<List<NexusTarea>> inMateria(int cursoId) async {
+  Future<NexusEstructura> getEstructura(int cursoId) async {
     return post(
       "Estructura/ConsultarEstructura",
       data: {"cursoId": cursoId},
@@ -36,8 +36,7 @@ class TareaService extends BaseService {
             'La respuesta no contiene los datos de la estructura.',
           );
         }
-        final estructura = NexusEstructura.fromJson(estructuraJson);
-        return estructura.etapas.expand((etapa) => etapa.evidencias).toList();
+        return NexusEstructura.fromJson(estructuraJson);
       },
     );
   }
