@@ -11,7 +11,7 @@ _$NexusDocumentoImpl _$$NexusDocumentoImplFromJson(Map<String, dynamic> json) =>
       documentoId: (json['DocumentoId'] as num).toInt(),
       nombre: json['Nombre'] as String,
       extension: json['Extension'] as String,
-      peso: (json['Peso'] as num).toInt(),
+      peso: (json['Peso'] as num?)?.toInt(),
       url: json['URL'] as String,
       tipoDocumentoId: (json['TipoDocumentoId'] as num).toInt(),
       descargable: json['Descargable'] as bool,

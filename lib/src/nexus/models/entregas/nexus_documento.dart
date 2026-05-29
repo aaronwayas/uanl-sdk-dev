@@ -12,7 +12,7 @@ class NexusDocumento with _$NexusDocumento {
     @JsonKey(name: 'DocumentoId') required int documentoId,
     @JsonKey(name: 'Nombre') required String nombre,
     @JsonKey(name: 'Extension') required String extension,
-    @JsonKey(name: 'Peso') required int peso,
+    @JsonKey(name: 'Peso') required int? peso,
     @JsonKey(name: 'URL') required String url,
     @JsonKey(name: 'TipoDocumentoId') required int tipoDocumentoId,
     @JsonKey(name: 'Descargable') required bool descargable,

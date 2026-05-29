@@ -13,20 +13,18 @@ class NexusEntrega with _$NexusEntrega {
   @JsonSerializable(explicitToJson: true)
   const factory NexusEntrega({
     @JsonKey(name: 'EntregaId') required int entregaId,
-    @JsonKey(name: 'CuentaId') required int cuentaId,
-    @JsonKey(name: 'TipoElementoId') required int tipoElementoId,
-    @JsonKey(name: 'ElementoId') required int elementoId,
+    @JsonKey(name: 'CuentaId') int? cuentaId,
+    @JsonKey(name: 'TipoElementoId') int? tipoElementoId,
+    @JsonKey(name: 'ElementoId') int? elementoId,
     @JsonKey(name: 'EnEquipo') required bool enEquipo,
 
     @JsonKey(name: 'Equipo') NexusEntregaEquipo? equipo,
 
-    @JsonKey(name: 'Documento') required NexusDocumento documento,
+    @JsonKey(name: 'Documento') NexusDocumento? documento,
 
-    @JsonKey(name: 'Estado') required bool estado,
     @JsonKey(name: 'TipoEntrega') required int tipoEntrega,
 
-    @JsonKey(name: 'RecursoExterno')
-    required NexusRecursoExterno recursoExterno,
+    @JsonKey(name: 'RecursoExterno') NexusRecursoExterno? recursoExterno,
   }) = _NexusEntrega;
 
   factory NexusEntrega.fromJson(Map<String, dynamic> json) =>

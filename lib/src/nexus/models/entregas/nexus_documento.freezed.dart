@@ -28,7 +28,7 @@ mixin _$NexusDocumento {
   @JsonKey(name: 'Extension')
   String get extension => throw _privateConstructorUsedError;
   @JsonKey(name: 'Peso')
-  int get peso => throw _privateConstructorUsedError;
+  int? get peso => throw _privateConstructorUsedError;
   @JsonKey(name: 'URL')
   String get url => throw _privateConstructorUsedError;
   @JsonKey(name: 'TipoDocumentoId')
@@ -61,7 +61,7 @@ abstract class $NexusDocumentoCopyWith<$Res> {
     @JsonKey(name: 'DocumentoId') int documentoId,
     @JsonKey(name: 'Nombre') String nombre,
     @JsonKey(name: 'Extension') String extension,
-    @JsonKey(name: 'Peso') int peso,
+    @JsonKey(name: 'Peso') int? peso,
     @JsonKey(name: 'URL') String url,
     @JsonKey(name: 'TipoDocumentoId') int tipoDocumentoId,
     @JsonKey(name: 'Descargable') bool descargable,
@@ -88,7 +88,7 @@ class _$NexusDocumentoCopyWithImpl<$Res, $Val extends NexusDocumento>
     Object? documentoId = null,
     Object? nombre = null,
     Object? extension = null,
-    Object? peso = null,
+    Object? peso = freezed,
     Object? url = null,
     Object? tipoDocumentoId = null,
     Object? descargable = null,
@@ -109,10 +109,10 @@ class _$NexusDocumentoCopyWithImpl<$Res, $Val extends NexusDocumento>
                 ? _value.extension
                 : extension // ignore: cast_nullable_to_non_nullable
                       as String,
-            peso: null == peso
+            peso: freezed == peso
                 ? _value.peso
                 : peso // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as int?,
             url: null == url
                 ? _value.url
                 : url // ignore: cast_nullable_to_non_nullable
@@ -152,7 +152,7 @@ abstract class _$$NexusDocumentoImplCopyWith<$Res>
     @JsonKey(name: 'DocumentoId') int documentoId,
     @JsonKey(name: 'Nombre') String nombre,
     @JsonKey(name: 'Extension') String extension,
-    @JsonKey(name: 'Peso') int peso,
+    @JsonKey(name: 'Peso') int? peso,
     @JsonKey(name: 'URL') String url,
     @JsonKey(name: 'TipoDocumentoId') int tipoDocumentoId,
     @JsonKey(name: 'Descargable') bool descargable,
@@ -178,7 +178,7 @@ class __$$NexusDocumentoImplCopyWithImpl<$Res>
     Object? documentoId = null,
     Object? nombre = null,
     Object? extension = null,
-    Object? peso = null,
+    Object? peso = freezed,
     Object? url = null,
     Object? tipoDocumentoId = null,
     Object? descargable = null,
@@ -199,10 +199,10 @@ class __$$NexusDocumentoImplCopyWithImpl<$Res>
             ? _value.extension
             : extension // ignore: cast_nullable_to_non_nullable
                   as String,
-        peso: null == peso
+        peso: freezed == peso
             ? _value.peso
             : peso // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as int?,
         url: null == url
             ? _value.url
             : url // ignore: cast_nullable_to_non_nullable
@@ -258,7 +258,7 @@ class _$NexusDocumentoImpl extends _NexusDocumento {
   final String extension;
   @override
   @JsonKey(name: 'Peso')
-  final int peso;
+  final int? peso;
   @override
   @JsonKey(name: 'URL')
   final String url;
@@ -334,7 +334,7 @@ abstract class _NexusDocumento extends NexusDocumento {
     @JsonKey(name: 'DocumentoId') required final int documentoId,
     @JsonKey(name: 'Nombre') required final String nombre,
     @JsonKey(name: 'Extension') required final String extension,
-    @JsonKey(name: 'Peso') required final int peso,
+    @JsonKey(name: 'Peso') required final int? peso,
     @JsonKey(name: 'URL') required final String url,
     @JsonKey(name: 'TipoDocumentoId') required final int tipoDocumentoId,
     @JsonKey(name: 'Descargable') required final bool descargable,
@@ -358,7 +358,7 @@ abstract class _NexusDocumento extends NexusDocumento {
   String get extension;
   @override
   @JsonKey(name: 'Peso')
-  int get peso;
+  int? get peso;
   @override
   @JsonKey(name: 'URL')
   String get url;

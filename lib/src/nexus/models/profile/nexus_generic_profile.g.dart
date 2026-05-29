@@ -13,7 +13,7 @@ _$NexusSearchProfileImpl _$$NexusSearchProfileImplFromJson(
   nombreUsuario: json['NombreUsuario'] as String,
   nombre: json['Nombre'] as String,
   apellidoPaterno: json['ApellidoPaterno'] as String,
-  correoUniversitario: json['CorreoUniversitario'] as String,
+  correoUniversitario: json['CorreoUniversitario'] as String?,
   apellidoMaterno: json['ApellidoMaterno'] as String?,
 );
 

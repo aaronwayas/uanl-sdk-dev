@@ -14,7 +14,7 @@ class NexusGenericProfile with _$NexusGenericProfile {
     @JsonKey(name: 'NombreUsuario') required String nombreUsuario,
     @JsonKey(name: 'Nombre') required String nombre,
     @JsonKey(name: 'ApellidoPaterno') required String apellidoPaterno,
-    @JsonKey(name: 'CorreoUniversitario') required String correoUniversitario,
+    @JsonKey(name: 'CorreoUniversitario') String? correoUniversitario,
     @JsonKey(name: 'ApellidoMaterno') String? apellidoMaterno,
   }) = _NexusSearchProfile;
 

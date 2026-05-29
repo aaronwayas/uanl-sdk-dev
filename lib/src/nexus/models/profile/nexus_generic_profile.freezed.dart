@@ -30,7 +30,7 @@ mixin _$NexusGenericProfile {
   @JsonKey(name: 'ApellidoPaterno')
   String get apellidoPaterno => throw _privateConstructorUsedError;
   @JsonKey(name: 'CorreoUniversitario')
-  String get correoUniversitario => throw _privateConstructorUsedError;
+  String? get correoUniversitario => throw _privateConstructorUsedError;
   @JsonKey(name: 'ApellidoMaterno')
   String? get apellidoMaterno => throw _privateConstructorUsedError;
 
@@ -56,7 +56,7 @@ abstract class $NexusGenericProfileCopyWith<$Res> {
     @JsonKey(name: 'NombreUsuario') String nombreUsuario,
     @JsonKey(name: 'Nombre') String nombre,
     @JsonKey(name: 'ApellidoPaterno') String apellidoPaterno,
-    @JsonKey(name: 'CorreoUniversitario') String correoUniversitario,
+    @JsonKey(name: 'CorreoUniversitario') String? correoUniversitario,
     @JsonKey(name: 'ApellidoMaterno') String? apellidoMaterno,
   });
 }
@@ -80,7 +80,7 @@ class _$NexusGenericProfileCopyWithImpl<$Res, $Val extends NexusGenericProfile>
     Object? nombreUsuario = null,
     Object? nombre = null,
     Object? apellidoPaterno = null,
-    Object? correoUniversitario = null,
+    Object? correoUniversitario = freezed,
     Object? apellidoMaterno = freezed,
   }) {
     return _then(
@@ -101,10 +101,10 @@ class _$NexusGenericProfileCopyWithImpl<$Res, $Val extends NexusGenericProfile>
                 ? _value.apellidoPaterno
                 : apellidoPaterno // ignore: cast_nullable_to_non_nullable
                       as String,
-            correoUniversitario: null == correoUniversitario
+            correoUniversitario: freezed == correoUniversitario
                 ? _value.correoUniversitario
                 : correoUniversitario // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
             apellidoMaterno: freezed == apellidoMaterno
                 ? _value.apellidoMaterno
                 : apellidoMaterno // ignore: cast_nullable_to_non_nullable
@@ -129,7 +129,7 @@ abstract class _$$NexusSearchProfileImplCopyWith<$Res>
     @JsonKey(name: 'NombreUsuario') String nombreUsuario,
     @JsonKey(name: 'Nombre') String nombre,
     @JsonKey(name: 'ApellidoPaterno') String apellidoPaterno,
-    @JsonKey(name: 'CorreoUniversitario') String correoUniversitario,
+    @JsonKey(name: 'CorreoUniversitario') String? correoUniversitario,
     @JsonKey(name: 'ApellidoMaterno') String? apellidoMaterno,
   });
 }
@@ -152,7 +152,7 @@ class __$$NexusSearchProfileImplCopyWithImpl<$Res>
     Object? nombreUsuario = null,
     Object? nombre = null,
     Object? apellidoPaterno = null,
-    Object? correoUniversitario = null,
+    Object? correoUniversitario = freezed,
     Object? apellidoMaterno = freezed,
   }) {
     return _then(
@@ -173,10 +173,10 @@ class __$$NexusSearchProfileImplCopyWithImpl<$Res>
             ? _value.apellidoPaterno
             : apellidoPaterno // ignore: cast_nullable_to_non_nullable
                   as String,
-        correoUniversitario: null == correoUniversitario
+        correoUniversitario: freezed == correoUniversitario
             ? _value.correoUniversitario
             : correoUniversitario // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
         apellidoMaterno: freezed == apellidoMaterno
             ? _value.apellidoMaterno
             : apellidoMaterno // ignore: cast_nullable_to_non_nullable
@@ -195,7 +195,7 @@ class _$NexusSearchProfileImpl extends _NexusSearchProfile {
     @JsonKey(name: 'NombreUsuario') required this.nombreUsuario,
     @JsonKey(name: 'Nombre') required this.nombre,
     @JsonKey(name: 'ApellidoPaterno') required this.apellidoPaterno,
-    @JsonKey(name: 'CorreoUniversitario') required this.correoUniversitario,
+    @JsonKey(name: 'CorreoUniversitario') this.correoUniversitario,
     @JsonKey(name: 'ApellidoMaterno') this.apellidoMaterno,
   }) : super._();
 
@@ -216,7 +216,7 @@ class _$NexusSearchProfileImpl extends _NexusSearchProfile {
   final String apellidoPaterno;
   @override
   @JsonKey(name: 'CorreoUniversitario')
-  final String correoUniversitario;
+  final String? correoUniversitario;
   @override
   @JsonKey(name: 'ApellidoMaterno')
   final String? apellidoMaterno;
@@ -274,8 +274,7 @@ abstract class _NexusSearchProfile extends NexusGenericProfile {
     @JsonKey(name: 'NombreUsuario') required final String nombreUsuario,
     @JsonKey(name: 'Nombre') required final String nombre,
     @JsonKey(name: 'ApellidoPaterno') required final String apellidoPaterno,
-    @JsonKey(name: 'CorreoUniversitario')
-    required final String correoUniversitario,
+    @JsonKey(name: 'CorreoUniversitario') final String? correoUniversitario,
     @JsonKey(name: 'ApellidoMaterno') final String? apellidoMaterno,
   }) = _$NexusSearchProfileImpl;
   const _NexusSearchProfile._() : super._();
@@ -297,7 +296,7 @@ abstract class _NexusSearchProfile extends NexusGenericProfile {
   String get apellidoPaterno;
   @override
   @JsonKey(name: 'CorreoUniversitario')
-  String get correoUniversitario;
+  String? get correoUniversitario;
   @override
   @JsonKey(name: 'ApellidoMaterno')
   String? get apellidoMaterno;

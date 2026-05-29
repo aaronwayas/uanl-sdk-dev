@@ -24,23 +24,21 @@ mixin _$NexusEntrega {
   @JsonKey(name: 'EntregaId')
   int get entregaId => throw _privateConstructorUsedError;
   @JsonKey(name: 'CuentaId')
-  int get cuentaId => throw _privateConstructorUsedError;
+  int? get cuentaId => throw _privateConstructorUsedError;
   @JsonKey(name: 'TipoElementoId')
-  int get tipoElementoId => throw _privateConstructorUsedError;
+  int? get tipoElementoId => throw _privateConstructorUsedError;
   @JsonKey(name: 'ElementoId')
-  int get elementoId => throw _privateConstructorUsedError;
+  int? get elementoId => throw _privateConstructorUsedError;
   @JsonKey(name: 'EnEquipo')
   bool get enEquipo => throw _privateConstructorUsedError;
   @JsonKey(name: 'Equipo')
   NexusEntregaEquipo? get equipo => throw _privateConstructorUsedError;
   @JsonKey(name: 'Documento')
-  NexusDocumento get documento => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Estado')
-  bool get estado => throw _privateConstructorUsedError;
+  NexusDocumento? get documento => throw _privateConstructorUsedError;
   @JsonKey(name: 'TipoEntrega')
   int get tipoEntrega => throw _privateConstructorUsedError;
   @JsonKey(name: 'RecursoExterno')
-  NexusRecursoExterno get recursoExterno => throw _privateConstructorUsedError;
+  NexusRecursoExterno? get recursoExterno => throw _privateConstructorUsedError;
 
   /// Serializes this NexusEntrega to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -61,20 +59,19 @@ abstract class $NexusEntregaCopyWith<$Res> {
   @useResult
   $Res call({
     @JsonKey(name: 'EntregaId') int entregaId,
-    @JsonKey(name: 'CuentaId') int cuentaId,
-    @JsonKey(name: 'TipoElementoId') int tipoElementoId,
-    @JsonKey(name: 'ElementoId') int elementoId,
+    @JsonKey(name: 'CuentaId') int? cuentaId,
+    @JsonKey(name: 'TipoElementoId') int? tipoElementoId,
+    @JsonKey(name: 'ElementoId') int? elementoId,
     @JsonKey(name: 'EnEquipo') bool enEquipo,
     @JsonKey(name: 'Equipo') NexusEntregaEquipo? equipo,
-    @JsonKey(name: 'Documento') NexusDocumento documento,
-    @JsonKey(name: 'Estado') bool estado,
+    @JsonKey(name: 'Documento') NexusDocumento? documento,
     @JsonKey(name: 'TipoEntrega') int tipoEntrega,
-    @JsonKey(name: 'RecursoExterno') NexusRecursoExterno recursoExterno,
+    @JsonKey(name: 'RecursoExterno') NexusRecursoExterno? recursoExterno,
   });
 
   $NexusEntregaEquipoCopyWith<$Res>? get equipo;
-  $NexusDocumentoCopyWith<$Res> get documento;
-  $NexusRecursoExternoCopyWith<$Res> get recursoExterno;
+  $NexusDocumentoCopyWith<$Res>? get documento;
+  $NexusRecursoExternoCopyWith<$Res>? get recursoExterno;
 }
 
 /// @nodoc
@@ -93,15 +90,14 @@ class _$NexusEntregaCopyWithImpl<$Res, $Val extends NexusEntrega>
   @override
   $Res call({
     Object? entregaId = null,
-    Object? cuentaId = null,
-    Object? tipoElementoId = null,
-    Object? elementoId = null,
+    Object? cuentaId = freezed,
+    Object? tipoElementoId = freezed,
+    Object? elementoId = freezed,
     Object? enEquipo = null,
     Object? equipo = freezed,
-    Object? documento = null,
-    Object? estado = null,
+    Object? documento = freezed,
     Object? tipoEntrega = null,
-    Object? recursoExterno = null,
+    Object? recursoExterno = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -109,18 +105,18 @@ class _$NexusEntregaCopyWithImpl<$Res, $Val extends NexusEntrega>
                 ? _value.entregaId
                 : entregaId // ignore: cast_nullable_to_non_nullable
                       as int,
-            cuentaId: null == cuentaId
+            cuentaId: freezed == cuentaId
                 ? _value.cuentaId
                 : cuentaId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            tipoElementoId: null == tipoElementoId
+                      as int?,
+            tipoElementoId: freezed == tipoElementoId
                 ? _value.tipoElementoId
                 : tipoElementoId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            elementoId: null == elementoId
+                      as int?,
+            elementoId: freezed == elementoId
                 ? _value.elementoId
                 : elementoId // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as int?,
             enEquipo: null == enEquipo
                 ? _value.enEquipo
                 : enEquipo // ignore: cast_nullable_to_non_nullable
@@ -129,22 +125,18 @@ class _$NexusEntregaCopyWithImpl<$Res, $Val extends NexusEntrega>
                 ? _value.equipo
                 : equipo // ignore: cast_nullable_to_non_nullable
                       as NexusEntregaEquipo?,
-            documento: null == documento
+            documento: freezed == documento
                 ? _value.documento
                 : documento // ignore: cast_nullable_to_non_nullable
-                      as NexusDocumento,
-            estado: null == estado
-                ? _value.estado
-                : estado // ignore: cast_nullable_to_non_nullable
-                      as bool,
+                      as NexusDocumento?,
             tipoEntrega: null == tipoEntrega
                 ? _value.tipoEntrega
                 : tipoEntrega // ignore: cast_nullable_to_non_nullable
                       as int,
-            recursoExterno: null == recursoExterno
+            recursoExterno: freezed == recursoExterno
                 ? _value.recursoExterno
                 : recursoExterno // ignore: cast_nullable_to_non_nullable
-                      as NexusRecursoExterno,
+                      as NexusRecursoExterno?,
           )
           as $Val,
     );
@@ -168,8 +160,12 @@ class _$NexusEntregaCopyWithImpl<$Res, $Val extends NexusEntrega>
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $NexusDocumentoCopyWith<$Res> get documento {
-    return $NexusDocumentoCopyWith<$Res>(_value.documento, (value) {
+  $NexusDocumentoCopyWith<$Res>? get documento {
+    if (_value.documento == null) {
+      return null;
+    }
+
+    return $NexusDocumentoCopyWith<$Res>(_value.documento!, (value) {
       return _then(_value.copyWith(documento: value) as $Val);
     });
   }
@@ -178,8 +174,12 @@ class _$NexusEntregaCopyWithImpl<$Res, $Val extends NexusEntrega>
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $NexusRecursoExternoCopyWith<$Res> get recursoExterno {
-    return $NexusRecursoExternoCopyWith<$Res>(_value.recursoExterno, (value) {
+  $NexusRecursoExternoCopyWith<$Res>? get recursoExterno {
+    if (_value.recursoExterno == null) {
+      return null;
+    }
+
+    return $NexusRecursoExternoCopyWith<$Res>(_value.recursoExterno!, (value) {
       return _then(_value.copyWith(recursoExterno: value) as $Val);
     });
   }
@@ -196,23 +196,22 @@ abstract class _$$NexusEntregaImplCopyWith<$Res>
   @useResult
   $Res call({
     @JsonKey(name: 'EntregaId') int entregaId,
-    @JsonKey(name: 'CuentaId') int cuentaId,
-    @JsonKey(name: 'TipoElementoId') int tipoElementoId,
-    @JsonKey(name: 'ElementoId') int elementoId,
+    @JsonKey(name: 'CuentaId') int? cuentaId,
+    @JsonKey(name: 'TipoElementoId') int? tipoElementoId,
+    @JsonKey(name: 'ElementoId') int? elementoId,
     @JsonKey(name: 'EnEquipo') bool enEquipo,
     @JsonKey(name: 'Equipo') NexusEntregaEquipo? equipo,
-    @JsonKey(name: 'Documento') NexusDocumento documento,
-    @JsonKey(name: 'Estado') bool estado,
+    @JsonKey(name: 'Documento') NexusDocumento? documento,
     @JsonKey(name: 'TipoEntrega') int tipoEntrega,
-    @JsonKey(name: 'RecursoExterno') NexusRecursoExterno recursoExterno,
+    @JsonKey(name: 'RecursoExterno') NexusRecursoExterno? recursoExterno,
   });
 
   @override
   $NexusEntregaEquipoCopyWith<$Res>? get equipo;
   @override
-  $NexusDocumentoCopyWith<$Res> get documento;
+  $NexusDocumentoCopyWith<$Res>? get documento;
   @override
-  $NexusRecursoExternoCopyWith<$Res> get recursoExterno;
+  $NexusRecursoExternoCopyWith<$Res>? get recursoExterno;
 }
 
 /// @nodoc
@@ -230,15 +229,14 @@ class __$$NexusEntregaImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? entregaId = null,
-    Object? cuentaId = null,
-    Object? tipoElementoId = null,
-    Object? elementoId = null,
+    Object? cuentaId = freezed,
+    Object? tipoElementoId = freezed,
+    Object? elementoId = freezed,
     Object? enEquipo = null,
     Object? equipo = freezed,
-    Object? documento = null,
-    Object? estado = null,
+    Object? documento = freezed,
     Object? tipoEntrega = null,
-    Object? recursoExterno = null,
+    Object? recursoExterno = freezed,
   }) {
     return _then(
       _$NexusEntregaImpl(
@@ -246,18 +244,18 @@ class __$$NexusEntregaImplCopyWithImpl<$Res>
             ? _value.entregaId
             : entregaId // ignore: cast_nullable_to_non_nullable
                   as int,
-        cuentaId: null == cuentaId
+        cuentaId: freezed == cuentaId
             ? _value.cuentaId
             : cuentaId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        tipoElementoId: null == tipoElementoId
+                  as int?,
+        tipoElementoId: freezed == tipoElementoId
             ? _value.tipoElementoId
             : tipoElementoId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        elementoId: null == elementoId
+                  as int?,
+        elementoId: freezed == elementoId
             ? _value.elementoId
             : elementoId // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as int?,
         enEquipo: null == enEquipo
             ? _value.enEquipo
             : enEquipo // ignore: cast_nullable_to_non_nullable
@@ -266,22 +264,18 @@ class __$$NexusEntregaImplCopyWithImpl<$Res>
             ? _value.equipo
             : equipo // ignore: cast_nullable_to_non_nullable
                   as NexusEntregaEquipo?,
-        documento: null == documento
+        documento: freezed == documento
             ? _value.documento
             : documento // ignore: cast_nullable_to_non_nullable
-                  as NexusDocumento,
-        estado: null == estado
-            ? _value.estado
-            : estado // ignore: cast_nullable_to_non_nullable
-                  as bool,
+                  as NexusDocumento?,
         tipoEntrega: null == tipoEntrega
             ? _value.tipoEntrega
             : tipoEntrega // ignore: cast_nullable_to_non_nullable
                   as int,
-        recursoExterno: null == recursoExterno
+        recursoExterno: freezed == recursoExterno
             ? _value.recursoExterno
             : recursoExterno // ignore: cast_nullable_to_non_nullable
-                  as NexusRecursoExterno,
+                  as NexusRecursoExterno?,
       ),
     );
   }
@@ -293,15 +287,14 @@ class __$$NexusEntregaImplCopyWithImpl<$Res>
 class _$NexusEntregaImpl extends _NexusEntrega {
   const _$NexusEntregaImpl({
     @JsonKey(name: 'EntregaId') required this.entregaId,
-    @JsonKey(name: 'CuentaId') required this.cuentaId,
-    @JsonKey(name: 'TipoElementoId') required this.tipoElementoId,
-    @JsonKey(name: 'ElementoId') required this.elementoId,
+    @JsonKey(name: 'CuentaId') this.cuentaId,
+    @JsonKey(name: 'TipoElementoId') this.tipoElementoId,
+    @JsonKey(name: 'ElementoId') this.elementoId,
     @JsonKey(name: 'EnEquipo') required this.enEquipo,
     @JsonKey(name: 'Equipo') this.equipo,
-    @JsonKey(name: 'Documento') required this.documento,
-    @JsonKey(name: 'Estado') required this.estado,
+    @JsonKey(name: 'Documento') this.documento,
     @JsonKey(name: 'TipoEntrega') required this.tipoEntrega,
-    @JsonKey(name: 'RecursoExterno') required this.recursoExterno,
+    @JsonKey(name: 'RecursoExterno') this.recursoExterno,
   }) : super._();
 
   factory _$NexusEntregaImpl.fromJson(Map<String, dynamic> json) =>
@@ -312,13 +305,13 @@ class _$NexusEntregaImpl extends _NexusEntrega {
   final int entregaId;
   @override
   @JsonKey(name: 'CuentaId')
-  final int cuentaId;
+  final int? cuentaId;
   @override
   @JsonKey(name: 'TipoElementoId')
-  final int tipoElementoId;
+  final int? tipoElementoId;
   @override
   @JsonKey(name: 'ElementoId')
-  final int elementoId;
+  final int? elementoId;
   @override
   @JsonKey(name: 'EnEquipo')
   final bool enEquipo;
@@ -327,20 +320,17 @@ class _$NexusEntregaImpl extends _NexusEntrega {
   final NexusEntregaEquipo? equipo;
   @override
   @JsonKey(name: 'Documento')
-  final NexusDocumento documento;
-  @override
-  @JsonKey(name: 'Estado')
-  final bool estado;
+  final NexusDocumento? documento;
   @override
   @JsonKey(name: 'TipoEntrega')
   final int tipoEntrega;
   @override
   @JsonKey(name: 'RecursoExterno')
-  final NexusRecursoExterno recursoExterno;
+  final NexusRecursoExterno? recursoExterno;
 
   @override
   String toString() {
-    return 'NexusEntrega(entregaId: $entregaId, cuentaId: $cuentaId, tipoElementoId: $tipoElementoId, elementoId: $elementoId, enEquipo: $enEquipo, equipo: $equipo, documento: $documento, estado: $estado, tipoEntrega: $tipoEntrega, recursoExterno: $recursoExterno)';
+    return 'NexusEntrega(entregaId: $entregaId, cuentaId: $cuentaId, tipoElementoId: $tipoElementoId, elementoId: $elementoId, enEquipo: $enEquipo, equipo: $equipo, documento: $documento, tipoEntrega: $tipoEntrega, recursoExterno: $recursoExterno)';
   }
 
   @override
@@ -361,7 +351,6 @@ class _$NexusEntregaImpl extends _NexusEntrega {
             (identical(other.equipo, equipo) || other.equipo == equipo) &&
             (identical(other.documento, documento) ||
                 other.documento == documento) &&
-            (identical(other.estado, estado) || other.estado == estado) &&
             (identical(other.tipoEntrega, tipoEntrega) ||
                 other.tipoEntrega == tipoEntrega) &&
             (identical(other.recursoExterno, recursoExterno) ||
@@ -379,7 +368,6 @@ class _$NexusEntregaImpl extends _NexusEntrega {
     enEquipo,
     equipo,
     documento,
-    estado,
     tipoEntrega,
     recursoExterno,
   );
@@ -401,16 +389,14 @@ class _$NexusEntregaImpl extends _NexusEntrega {
 abstract class _NexusEntrega extends NexusEntrega {
   const factory _NexusEntrega({
     @JsonKey(name: 'EntregaId') required final int entregaId,
-    @JsonKey(name: 'CuentaId') required final int cuentaId,
-    @JsonKey(name: 'TipoElementoId') required final int tipoElementoId,
-    @JsonKey(name: 'ElementoId') required final int elementoId,
+    @JsonKey(name: 'CuentaId') final int? cuentaId,
+    @JsonKey(name: 'TipoElementoId') final int? tipoElementoId,
+    @JsonKey(name: 'ElementoId') final int? elementoId,
     @JsonKey(name: 'EnEquipo') required final bool enEquipo,
     @JsonKey(name: 'Equipo') final NexusEntregaEquipo? equipo,
-    @JsonKey(name: 'Documento') required final NexusDocumento documento,
-    @JsonKey(name: 'Estado') required final bool estado,
+    @JsonKey(name: 'Documento') final NexusDocumento? documento,
     @JsonKey(name: 'TipoEntrega') required final int tipoEntrega,
-    @JsonKey(name: 'RecursoExterno')
-    required final NexusRecursoExterno recursoExterno,
+    @JsonKey(name: 'RecursoExterno') final NexusRecursoExterno? recursoExterno,
   }) = _$NexusEntregaImpl;
   const _NexusEntrega._() : super._();
 
@@ -422,13 +408,13 @@ abstract class _NexusEntrega extends NexusEntrega {
   int get entregaId;
   @override
   @JsonKey(name: 'CuentaId')
-  int get cuentaId;
+  int? get cuentaId;
   @override
   @JsonKey(name: 'TipoElementoId')
-  int get tipoElementoId;
+  int? get tipoElementoId;
   @override
   @JsonKey(name: 'ElementoId')
-  int get elementoId;
+  int? get elementoId;
   @override
   @JsonKey(name: 'EnEquipo')
   bool get enEquipo;
@@ -437,16 +423,13 @@ abstract class _NexusEntrega extends NexusEntrega {
   NexusEntregaEquipo? get equipo;
   @override
   @JsonKey(name: 'Documento')
-  NexusDocumento get documento;
-  @override
-  @JsonKey(name: 'Estado')
-  bool get estado;
+  NexusDocumento? get documento;
   @override
   @JsonKey(name: 'TipoEntrega')
   int get tipoEntrega;
   @override
   @JsonKey(name: 'RecursoExterno')
-  NexusRecursoExterno get recursoExterno;
+  NexusRecursoExterno? get recursoExterno;
 
   /// Create a copy of NexusEntrega
   /// with the given fields replaced by the non-null parameter values.
