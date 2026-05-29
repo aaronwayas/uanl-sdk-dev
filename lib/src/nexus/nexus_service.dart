@@ -1,0 +1,20 @@
+import 'package:uanl_sdk/src/core/uanl_dio.dart';
+import 'package:uanl_sdk/src/nexus/services/materia_service.dart';
+import 'package:uanl_sdk/src/nexus/services/user_service.dart';
+
+class NexusService {
+  final UanlDio dio;
+  final String user;
+  final String password;
+
+  late final UserService _userService;
+  late final MateriaService _materiaService;
+
+  NexusService(this.dio, this.user, this.password) {
+    _userService = UserService(dio, user, password);
+    _materiaService = MateriaService(dio, user, password);
+  }
+
+  UserService get profile => _userService;
+  MateriaService get materia => _materiaService;
+}
