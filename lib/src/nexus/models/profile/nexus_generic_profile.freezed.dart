@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'nexus_search_profile.dart';
+part of 'nexus_generic_profile.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -15,12 +15,12 @@ final _privateConstructorUsedError = UnsupportedError(
   'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
 );
 
-NexusGenericProfile _$NexusSearchProfileFromJson(Map<String, dynamic> json) {
+NexusGenericProfile _$NexusGenericProfileFromJson(Map<String, dynamic> json) {
   return _NexusSearchProfile.fromJson(json);
 }
 
 /// @nodoc
-mixin _$NexusSearchProfile {
+mixin _$NexusGenericProfile {
   @JsonKey(name: 'CuentaId')
   int get cuentaId => throw _privateConstructorUsedError;
   @JsonKey(name: 'NombreUsuario')
@@ -34,22 +34,22 @@ mixin _$NexusSearchProfile {
   @JsonKey(name: 'ApellidoMaterno')
   String? get apellidoMaterno => throw _privateConstructorUsedError;
 
-  /// Serializes this NexusSearchProfile to a JSON map.
+  /// Serializes this NexusGenericProfile to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of NexusSearchProfile
+  /// Create a copy of NexusGenericProfile
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $NexusSearchProfileCopyWith<NexusGenericProfile> get copyWith =>
+  $NexusGenericProfileCopyWith<NexusGenericProfile> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $NexusSearchProfileCopyWith<$Res> {
-  factory $NexusSearchProfileCopyWith(
+abstract class $NexusGenericProfileCopyWith<$Res> {
+  factory $NexusGenericProfileCopyWith(
     NexusGenericProfile value,
     $Res Function(NexusGenericProfile) then,
-  ) = _$NexusSearchProfileCopyWithImpl<$Res, NexusGenericProfile>;
+  ) = _$NexusGenericProfileCopyWithImpl<$Res, NexusGenericProfile>;
   @useResult
   $Res call({
     @JsonKey(name: 'CuentaId') int cuentaId,
@@ -62,16 +62,16 @@ abstract class $NexusSearchProfileCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$NexusSearchProfileCopyWithImpl<$Res, $Val extends NexusGenericProfile>
-    implements $NexusSearchProfileCopyWith<$Res> {
-  _$NexusSearchProfileCopyWithImpl(this._value, this._then);
+class _$NexusGenericProfileCopyWithImpl<$Res, $Val extends NexusGenericProfile>
+    implements $NexusGenericProfileCopyWith<$Res> {
+  _$NexusGenericProfileCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of NexusSearchProfile
+  /// Create a copy of NexusGenericProfile
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -117,7 +117,7 @@ class _$NexusSearchProfileCopyWithImpl<$Res, $Val extends NexusGenericProfile>
 
 /// @nodoc
 abstract class _$$NexusSearchProfileImplCopyWith<$Res>
-    implements $NexusSearchProfileCopyWith<$Res> {
+    implements $NexusGenericProfileCopyWith<$Res> {
   factory _$$NexusSearchProfileImplCopyWith(
     _$NexusSearchProfileImpl value,
     $Res Function(_$NexusSearchProfileImpl) then,
@@ -136,14 +136,14 @@ abstract class _$$NexusSearchProfileImplCopyWith<$Res>
 
 /// @nodoc
 class __$$NexusSearchProfileImplCopyWithImpl<$Res>
-    extends _$NexusSearchProfileCopyWithImpl<$Res, _$NexusSearchProfileImpl>
+    extends _$NexusGenericProfileCopyWithImpl<$Res, _$NexusSearchProfileImpl>
     implements _$$NexusSearchProfileImplCopyWith<$Res> {
   __$$NexusSearchProfileImplCopyWithImpl(
     _$NexusSearchProfileImpl _value,
     $Res Function(_$NexusSearchProfileImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of NexusSearchProfile
+  /// Create a copy of NexusGenericProfile
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -251,7 +251,7 @@ class _$NexusSearchProfileImpl extends _NexusSearchProfile {
     apellidoMaterno,
   );
 
-  /// Create a copy of NexusSearchProfile
+  /// Create a copy of NexusGenericProfile
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
@@ -302,195 +302,10 @@ abstract class _NexusSearchProfile extends NexusGenericProfile {
   @JsonKey(name: 'ApellidoMaterno')
   String? get apellidoMaterno;
 
-  /// Create a copy of NexusSearchProfile
+  /// Create a copy of NexusGenericProfile
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$NexusSearchProfileImplCopyWith<_$NexusSearchProfileImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-NexusCompromiso _$NexusCompromisoFromJson(Map<String, dynamic> json) {
-  return _NexusCompromiso.fromJson(json);
-}
-
-/// @nodoc
-mixin _$NexusCompromiso {
-  @JsonKey(name: 'EsAceptado')
-  bool get esAceptado => throw _privateConstructorUsedError;
-  @JsonKey(name: 'FechaAceptacion')
-  DateTime get fechaAceptacion => throw _privateConstructorUsedError;
-
-  /// Serializes this NexusCompromiso to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of NexusCompromiso
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $NexusCompromisoCopyWith<NexusCompromiso> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $NexusCompromisoCopyWith<$Res> {
-  factory $NexusCompromisoCopyWith(
-    NexusCompromiso value,
-    $Res Function(NexusCompromiso) then,
-  ) = _$NexusCompromisoCopyWithImpl<$Res, NexusCompromiso>;
-  @useResult
-  $Res call({
-    @JsonKey(name: 'EsAceptado') bool esAceptado,
-    @JsonKey(name: 'FechaAceptacion') DateTime fechaAceptacion,
-  });
-}
-
-/// @nodoc
-class _$NexusCompromisoCopyWithImpl<$Res, $Val extends NexusCompromiso>
-    implements $NexusCompromisoCopyWith<$Res> {
-  _$NexusCompromisoCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of NexusCompromiso
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? esAceptado = null, Object? fechaAceptacion = null}) {
-    return _then(
-      _value.copyWith(
-            esAceptado: null == esAceptado
-                ? _value.esAceptado
-                : esAceptado // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            fechaAceptacion: null == fechaAceptacion
-                ? _value.fechaAceptacion
-                : fechaAceptacion // ignore: cast_nullable_to_non_nullable
-                      as DateTime,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$NexusCompromisoImplCopyWith<$Res>
-    implements $NexusCompromisoCopyWith<$Res> {
-  factory _$$NexusCompromisoImplCopyWith(
-    _$NexusCompromisoImpl value,
-    $Res Function(_$NexusCompromisoImpl) then,
-  ) = __$$NexusCompromisoImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: 'EsAceptado') bool esAceptado,
-    @JsonKey(name: 'FechaAceptacion') DateTime fechaAceptacion,
-  });
-}
-
-/// @nodoc
-class __$$NexusCompromisoImplCopyWithImpl<$Res>
-    extends _$NexusCompromisoCopyWithImpl<$Res, _$NexusCompromisoImpl>
-    implements _$$NexusCompromisoImplCopyWith<$Res> {
-  __$$NexusCompromisoImplCopyWithImpl(
-    _$NexusCompromisoImpl _value,
-    $Res Function(_$NexusCompromisoImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of NexusCompromiso
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? esAceptado = null, Object? fechaAceptacion = null}) {
-    return _then(
-      _$NexusCompromisoImpl(
-        esAceptado: null == esAceptado
-            ? _value.esAceptado
-            : esAceptado // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        fechaAceptacion: null == fechaAceptacion
-            ? _value.fechaAceptacion
-            : fechaAceptacion // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-
-@JsonSerializable(explicitToJson: true)
-class _$NexusCompromisoImpl extends _NexusCompromiso {
-  const _$NexusCompromisoImpl({
-    @JsonKey(name: 'EsAceptado') required this.esAceptado,
-    @JsonKey(name: 'FechaAceptacion') required this.fechaAceptacion,
-  }) : super._();
-
-  factory _$NexusCompromisoImpl.fromJson(Map<String, dynamic> json) =>
-      _$$NexusCompromisoImplFromJson(json);
-
-  @override
-  @JsonKey(name: 'EsAceptado')
-  final bool esAceptado;
-  @override
-  @JsonKey(name: 'FechaAceptacion')
-  final DateTime fechaAceptacion;
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$NexusCompromisoImpl &&
-            (identical(other.esAceptado, esAceptado) ||
-                other.esAceptado == esAceptado) &&
-            (identical(other.fechaAceptacion, fechaAceptacion) ||
-                other.fechaAceptacion == fechaAceptacion));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, esAceptado, fechaAceptacion);
-
-  /// Create a copy of NexusCompromiso
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$NexusCompromisoImplCopyWith<_$NexusCompromisoImpl> get copyWith =>
-      __$$NexusCompromisoImplCopyWithImpl<_$NexusCompromisoImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$NexusCompromisoImplToJson(this);
-  }
-}
-
-abstract class _NexusCompromiso extends NexusCompromiso {
-  const factory _NexusCompromiso({
-    @JsonKey(name: 'EsAceptado') required final bool esAceptado,
-    @JsonKey(name: 'FechaAceptacion') required final DateTime fechaAceptacion,
-  }) = _$NexusCompromisoImpl;
-  const _NexusCompromiso._() : super._();
-
-  factory _NexusCompromiso.fromJson(Map<String, dynamic> json) =
-      _$NexusCompromisoImpl.fromJson;
-
-  @override
-  @JsonKey(name: 'EsAceptado')
-  bool get esAceptado;
-  @override
-  @JsonKey(name: 'FechaAceptacion')
-  DateTime get fechaAceptacion;
-
-  /// Create a copy of NexusCompromiso
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$NexusCompromisoImplCopyWith<_$NexusCompromisoImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

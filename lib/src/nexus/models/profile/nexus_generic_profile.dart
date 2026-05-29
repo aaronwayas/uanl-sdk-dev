@@ -1,11 +1,11 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:uanl_sdk/src/extensions/human_name.dart';
 
-part 'nexus_search_profile.freezed.dart';
-part 'nexus_search_profile.g.dart';
+part 'nexus_generic_profile.freezed.dart';
+part 'nexus_generic_profile.g.dart';
 
 @freezed
-class NexusGenericProfile with _$NexusSearchProfile {
+class NexusGenericProfile with _$NexusGenericProfile {
   const NexusGenericProfile._();
 
   @JsonSerializable(explicitToJson: true)
@@ -19,24 +19,7 @@ class NexusGenericProfile with _$NexusSearchProfile {
   }) = _NexusSearchProfile;
 
   factory NexusGenericProfile.fromJson(Map<String, dynamic> json) =>
-      _$NexusSearchProfileFromJson(json);
-
-  @override
-  String toString() => toJson().toString();
-}
-
-@freezed
-class NexusCompromiso with _$NexusCompromiso {
-  const NexusCompromiso._();
-
-  @JsonSerializable(explicitToJson: true)
-  const factory NexusCompromiso({
-    @JsonKey(name: 'EsAceptado') required bool esAceptado,
-    @JsonKey(name: 'FechaAceptacion') required DateTime fechaAceptacion,
-  }) = _NexusCompromiso;
-
-  factory NexusCompromiso.fromJson(Map<String, dynamic> json) =>
-      _$NexusCompromisoFromJson(json);
+      _$NexusGenericProfileFromJson(json);
 
   @override
   String toString() => toJson().toString();

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'nexus_search_profile.dart';
+part of 'nexus_generic_profile.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
@@ -26,18 +26,4 @@ Map<String, dynamic> _$$NexusSearchProfileImplToJson(
   'ApellidoPaterno': instance.apellidoPaterno,
   'CorreoUniversitario': instance.correoUniversitario,
   'ApellidoMaterno': instance.apellidoMaterno,
-};
-
-_$NexusCompromisoImpl _$$NexusCompromisoImplFromJson(
-  Map<String, dynamic> json,
-) => _$NexusCompromisoImpl(
-  esAceptado: json['EsAceptado'] as bool,
-  fechaAceptacion: DateTime.parse(json['FechaAceptacion'] as String),
-);
-
-Map<String, dynamic> _$$NexusCompromisoImplToJson(
-  _$NexusCompromisoImpl instance,
-) => <String, dynamic>{
-  'EsAceptado': instance.esAceptado,
-  'FechaAceptacion': instance.fechaAceptacion.toIso8601String(),
 };
