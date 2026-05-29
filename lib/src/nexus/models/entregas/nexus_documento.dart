@@ -1,0 +1,34 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'nexus_documento.freezed.dart';
+part 'nexus_documento.g.dart';
+
+@freezed
+class NexusDocumento with _$NexusDocumento {
+  const NexusDocumento._();
+
+  @JsonSerializable(explicitToJson: true)
+  const factory NexusDocumento({
+    @JsonKey(name: 'DocumentoId') required int documentoId,
+    @JsonKey(name: 'Nombre') required String nombre,
+    @JsonKey(name: 'Extension') required String extension,
+    @JsonKey(name: 'Peso') required int peso,
+    @JsonKey(name: 'URL') required String url,
+    @JsonKey(name: 'TipoDocumentoId') required int tipoDocumentoId,
+    @JsonKey(name: 'Descargable') required bool descargable,
+    @JsonKey(name: 'FechaCreacion') required DateTime fechaCreacion,
+    @JsonKey(name: 'FechaModificacion') required DateTime fechaModificacion,
+  }) = _NexusDocumento;
+
+  factory NexusDocumento.fromJson(Map<String, dynamic> json) =>
+      _$NexusDocumentoFromJson(json);
+
+  @override
+  String toString() => toJson().toString();
+}
+
+extension NexusDocumentExtension on NexusDocumento {
+  bool get isPdf => extension.toLowerCase() == '.pdf';
+
+  String get fileNameWithoutExtension => nombre.replaceAll(extension, '');
+}
