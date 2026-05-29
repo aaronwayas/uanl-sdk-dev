@@ -1,7 +1,5 @@
-import 'package:dio/dio.dart';
 import 'package:test/test.dart';
 import 'package:uanl_sdk/src/auth/auth_client.dart';
-import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 import 'package:uanl_sdk/src/auth/auth_models.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 

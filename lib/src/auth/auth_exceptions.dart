@@ -13,53 +13,52 @@ abstract class UanlAuthException extends UanlException {
 
 /// Thrown when SIASE credentials or access is denied.
 class SiaseDeniedException extends UanlAuthException {
-  const SiaseDeniedException([String message = 'Acceso negado en SIASE.'])
-    : super(message);
+  const SiaseDeniedException([super.message = 'Acceso negado en SIASE.']);
 }
 
 /// Thrown when the SIASE user does not exist.
 class SiaseUserNotFoundException extends UanlAuthException {
   const SiaseUserNotFoundException([
-    String message = 'El usuario capturado no existe en SIASE.',
-  ]) : super(message);
+    super.message = 'El usuario capturado no existe en SIASE.',
+  ]);
 }
 
 /// Thrown when SIASE response HTML cannot be parsed or lacks required fields.
 class SiaseInvalidResponseException extends UanlAuthException {
   const SiaseInvalidResponseException([
-    String message =
+    super.message =
         'La respuesta de SIASE no se pudo procesar o está incompleta.',
-  ]) : super(message);
+  ]);
 }
 
 /// Thrown when Nexus fails to validate the session.
 class NexusSessionValidationException extends UanlAuthException {
   const NexusSessionValidationException([
-    String message =
+    super.message =
         'No fue posible validar la sesión de servicios en línea en Nexus.',
-  ]) : super(message);
+  ]);
 }
 
 /// Thrown when the Nexus response is invalid or missing the token.
 class NexusInvalidResponseException extends UanlAuthException {
   const NexusInvalidResponseException([
-    String message =
+    super.message =
         'La respuesta de Nexus no se pudo procesar o no contiene un token.',
-  ]) : super(message);
+  ]);
 }
 
 /// Thrown when a request to Nexus fails.
 class NexusRequestException extends UanlAuthException {
   const NexusRequestException([
-    String message = 'Error en la petición a Nexus.',
-  ]) : super(message);
+    super.message = 'Error en la petición a Nexus.',
+  ]);
 }
 
 /// Thrown when SDK configuration is invalid or environment variables are missing.
 class UanlConfigurationException extends UanlException {
   const UanlConfigurationException([
-    String message = 'Error de configuración en el SDK de la UANL.',
-  ]) : super(message);
+    super.message = 'Error de configuración en el SDK de la UANL.',
+  ]);
 }
 
 /// Thrown when a Nexus profile search finds no matching profiles.

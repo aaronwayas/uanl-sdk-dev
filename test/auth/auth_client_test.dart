@@ -1,7 +1,6 @@
 import 'package:test/test.dart';
 import 'package:uanl_sdk/src/auth/auth_client.dart';
 import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
-import 'package:uanl_sdk/src/auth/auth_models.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_client.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_models.dart';
 import 'package:uanl_sdk/src/auth/nexus/nexus_client.dart';

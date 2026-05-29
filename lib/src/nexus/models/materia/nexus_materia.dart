@@ -1,5 +1,4 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:uanl_sdk/src/extensions/human_name.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
 part 'nexus_materia.freezed.dart';
