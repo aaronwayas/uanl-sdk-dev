@@ -1,5 +1,3 @@
-import 'package:async/async.dart';
-
 import 'package:uanl_sdk/src/nexus/base_service.dart';
 import 'package:uanl_sdk/src/nexus/models/entregas/nexus_entrega.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
