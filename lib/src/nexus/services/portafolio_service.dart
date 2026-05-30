@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:uanl_sdk/src/nexus/base_service.dart';
+import 'package:uanl_sdk/src/core/base_service.dart';
 import 'package:uanl_sdk/src/nexus/models/portafolio/nexus_evaluable.dart';
 
 class PortafolioService extends BaseService {

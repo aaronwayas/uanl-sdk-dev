@@ -1,4 +1,4 @@
-import 'package:uanl_sdk/src/nexus/base_service.dart';
+import 'package:uanl_sdk/src/core/base_service.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
 class UserService extends BaseService {
