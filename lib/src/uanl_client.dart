@@ -1,59 +1,51 @@
 import 'package:dotenv/dotenv.dart';
-
 import 'package:uanl_sdk/src/auth/auth_client.dart';
-import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 import 'package:uanl_sdk/src/auth/auth_models.dart';
 import 'package:uanl_sdk/src/auth/nexus/nexus_client.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_client.dart';
 import 'package:uanl_sdk/src/core/uanl_dio.dart';
 import 'package:uanl_sdk/src/nexus/nexus_service.dart';
 import 'package:uanl_sdk/src/siase/siase_service.dart';
-
-import 'package:uanl_sdk/src/core/network_stats_interceptor.dart';
+import 'package:uanl_sdk/uanl_sdk.dart';
 
 class UanlClient {
   final String user;
   final String password;
-  final UanlDio _dio;
+  final UanlDio dio;
+
+  final AuthClient? _providedAuthClient;
 
   AuthSession? _session;
-
-  late final SiaseService _siaseService;
-  late final NexusService _nexusService;
-  late final AuthClient _authClient;
 
   UanlClient({
     required this.user,
     required this.password,
     UanlDio? dio,
     AuthClient? authClient,
-  }) : _dio = dio ?? UanlDio(),
-       super() {
-    _siaseService = SiaseService(_dio, user, password);
-    _nexusService = NexusService(_dio, user, password);
-    _authClient =
-        authClient ??
-        AuthClient(
-          siaseClient: SiaseClient(dio: _dio),
-          nexusAuth: NexusAuth(dio: _dio),
-        );
-  }
+  }) : dio = dio ?? UanlDio(),
+       _providedAuthClient = authClient;
 
-  SiaseService get siase => _siaseService;
+  late final AuthClient _authClient =
+      _providedAuthClient ??
+      AuthClient(
+        siaseClient: SiaseClient(dio: dio),
+        nexusAuth: NexusAuth(dio: dio),
+      );
 
-  NexusService get nexus => _nexusService;
+  late final SiaseService siase = SiaseService(this);
+
+  late final NexusService nexus = NexusService(this);
 
   AuthSession? get currentSession => _session;
 
-  NetworkStats get networkStats => _dio.networkStatsInterceptor.stats;
+  NetworkStats get networkStats => dio.networkStatsInterceptor.stats;
 
-  /// Hace login en Siase y Nexus.
-  /// Gasta 11 kb en consumos de red.
   Future<AuthSession> login() async {
     final session = await _authClient.login(user, password);
+
     _session = session;
 
-    _dio.options.headers.addAll({
+    dio.options.headers.addAll({
       'token': session.token,
       'sistemaid': '1',
       'rolid': '5',
@@ -63,8 +55,19 @@ class UanlClient {
     return session;
   }
 
+  Future<void> ensureAuthenticated() async {
+    if (_session == null) {
+      await login();
+    }
+  }
+
+  void setToken(String token) {
+    dio.options.headers.addAll({'token': token});
+  }
+
   factory UanlClient.fromEnv({UanlDio? dio, String envFile = '.env'}) {
     final env = DotEnv()..load([envFile]);
+
     final user = env['UANL_USER'];
     final password = env['UANL_PASSWORD'];
 
@@ -78,6 +81,6 @@ class UanlClient {
   }
 
   void dispose() {
-    _dio.close();
+    dio.close();
   }
 }

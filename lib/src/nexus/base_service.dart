@@ -1,15 +1,12 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:uanl_sdk/src/core/uanl_dio.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
 class BaseService {
-  final UanlDio dio;
-  final String user;
-  final String password;
+  final UanlClient client;
 
-  BaseService(this.dio, this.user, this.password);
+  BaseService(this.client);
 
   Future<T> post<T>(
     String endpoint, {
@@ -19,7 +16,7 @@ class BaseService {
     Map<String, String>? headers,
   }) async {
     try {
-      final response = await dio.post(
+      final response = await client.dio.post(
         endpoint,
         data: data,
         queryParameters: params,
@@ -34,7 +31,7 @@ class BaseService {
 
   Future<Map<String, dynamic>> postRaw(String endpoint, dynamic data) async {
     try {
-      final response = await dio.post(endpoint, data: data);
+      final response = await client.dio.post(endpoint, data: data);
       if (response.data is String) {
         return jsonDecode(response.data);
       }

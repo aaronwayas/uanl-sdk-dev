@@ -1,8 +1,9 @@
 import 'package:uanl_sdk/src/nexus/base_service.dart';
 import 'package:uanl_sdk/src/nexus/models/bitacora/nexus_bitacora.dart';
+import 'package:uanl_sdk/uanl_sdk.dart';
 
 class UtilsService extends BaseService {
-  UtilsService(super.dio, super.user, super.password);
+  UtilsService(super.client);
 
   Future<bool> isTokenValid() async {
     return await post(

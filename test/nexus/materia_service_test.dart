@@ -140,7 +140,9 @@ void main() {
       uanlDio = UanlDio();
       mockAdapter = MockAdapter();
       uanlDio.httpClientAdapter = mockAdapter;
-      materiaService = MateriaService(uanlDio, 'user', 'pass');
+      materiaService = MateriaService(
+        UanlClient(password: 'password', user: 'user', dio: uanlDio),
+      );
     });
 
     test('get - success flow', () async {

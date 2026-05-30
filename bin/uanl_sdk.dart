@@ -9,10 +9,21 @@ class MockData {
 
 void main() async {
   final client = UanlClient.fromEnv();
-  await client.login();
+  await client.ensureAuthenticated();
+
+  client.setToken("a");
+
+  final consumoLogin = client.networkStats.totalKilobytes;
+
+  print("Token Valido: ${await client.nexus.utils.isTokenValid()}");
+
+  final consumoToken = client.networkStats.totalKilobytes - consumoLogin;
 
   print("");
-  print(client.networkStats);
+  print(
+    "Login: ${consumoLogin.toStringAsFixed(4)} Kb\n"
+    "Token: ${consumoToken.toStringAsFixed(4)} Kb",
+  );
 
   client.dispose();
 }

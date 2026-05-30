@@ -1,9 +1,5 @@
-import 'package:uanl_sdk/src/core/uanl_dio.dart';
+import 'package:uanl_sdk/uanl_sdk.dart';
 
 class SiaseService {
-  final UanlDio dio;
-  final String user;
-  final String password;
-
-  SiaseService(this.dio, this.user, this.password);
+  SiaseService(UanlClient client);
 }

@@ -2,7 +2,7 @@ import 'package:uanl_sdk/src/nexus/base_service.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
 class MateriaService extends BaseService {
-  MateriaService(super.dio, super.user, super.password);
+  MateriaService(super.client);
 
   Future<NexusMateria> get(int cursoId) async {
     return post(

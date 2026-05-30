@@ -33,7 +33,9 @@ void main() {
       uanlDio = UanlDio();
       mockAdapter = MockAdapter();
       uanlDio.httpClientAdapter = mockAdapter;
-      userService = UserService(uanlDio, 'user', 'pass');
+      userService = UserService(
+        UanlClient(password: 'password', user: 'user', dio: uanlDio),
+      );
     });
 
     test('searchProfile - success flow', () async {

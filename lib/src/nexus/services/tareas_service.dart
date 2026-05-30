@@ -3,7 +3,7 @@ import 'package:uanl_sdk/src/nexus/models/entregas/nexus_entrega.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
 class TareaService extends BaseService {
-  TareaService(super.dio, super.user, super.password);
+  TareaService(super.client);
 
   /// Obtiene los detalles de una tarea
   Future<NexusTarea> get(int cursoId, int evidenciaId) async {

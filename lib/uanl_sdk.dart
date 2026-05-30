@@ -6,3 +6,5 @@ export 'src/core/network_stats_interceptor.dart';
 export 'src/nexus/models/materia/nexus_materia.dart';
 export 'src/nexus/models/tareas/nexus_tarea.dart';
 export 'src/nexus/models/estructura/nexus_estructura.dart';
+export 'src/nexus/models/portafolio/nexus_evaluable.dart';
+export 'src/nexus/models/bitacora/nexus_bitacora.dart';

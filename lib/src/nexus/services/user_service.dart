@@ -2,7 +2,7 @@ import 'package:uanl_sdk/src/nexus/base_service.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
 class UserService extends BaseService {
-  UserService(super.dio, super.user, super.password);
+  UserService(super.client);
 
   Future<NexusPersona> get() async {
     return await post(

@@ -1,17 +1,9 @@
 import 'dart:async';
 import 'package:uanl_sdk/src/nexus/base_service.dart';
 import 'package:uanl_sdk/src/nexus/models/portafolio/nexus_evaluable.dart';
-import 'package:uanl_sdk/src/nexus/services/materia_service.dart';
 
 class PortafolioService extends BaseService {
-  final MateriaService _materiaService;
-
-  PortafolioService(
-    super.dio,
-    super.user,
-    super.password,
-    this._materiaService,
-  );
+  PortafolioService(super.client);
 
   Future<List<NexusEvaluable>> get(int cursoId) async {
     return await post(
@@ -27,7 +19,7 @@ class PortafolioService extends BaseService {
   }
 
   Stream<List<NexusEvaluable>> getAll() async* {
-    final materias = await _materiaService.getAll();
+    final materias = await client.nexus.materia.getAll();
 
     final futures = materias.map((m) async {
       final evaluables = await get(m.cursoId);
