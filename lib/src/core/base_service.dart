@@ -40,4 +40,45 @@ class BaseService {
       throw NexusRequestException(e.message ?? "Error en la petición a Nexus");
     }
   }
+
+  Future<T> getParser<T>(
+    String endpoint,
+    T Function(Map<String, dynamic>) parser, {
+    dynamic params,
+    Map<String, String>? headers,
+  }) async {
+    try {
+      final response = await client.dio.get(
+        endpoint,
+        queryParameters: params,
+        options: headers != null ? Options(headers: headers) : null,
+      );
+
+      return parser(response.data);
+    } on DioException catch (e) {
+      throw NexusRequestException(e.message ?? "Error en la petición a Nexus");
+    }
+  }
+
+  Future<List<int>> getRaw(
+    String endpoint, {
+    dynamic data,
+    dynamic params,
+    Map<String, String>? headers,
+  }) async {
+    try {
+      final response = await client.dio.get(
+        endpoint,
+        data: data,
+        queryParameters: params,
+        options: headers != null
+            ? Options(headers: headers, responseType: ResponseType.bytes)
+            : Options(responseType: ResponseType.bytes),
+      );
+
+      return response.data;
+    } on DioException catch (e) {
+      throw NexusRequestException(e.message ?? "Error en la petición a Nexus");
+    }
+  }
 }
