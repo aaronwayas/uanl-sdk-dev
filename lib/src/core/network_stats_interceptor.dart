@@ -95,7 +95,7 @@ class NetworkStatsInterceptor extends Interceptor {
   int _estimateBodySize(dynamic data) {
     if (data == null) return 0;
     if (data is String) {
-      return utf8.encode(data).length;
+      return _utf8ByteLength(data);
     }
     if (data is List<int>) {
       return data.length;
@@ -109,7 +109,7 @@ class NetworkStatsInterceptor extends Interceptor {
     }
     try {
       final jsonStr = jsonEncode(data);
-      return utf8.encode(jsonStr).length;
+      return _utf8ByteLength(jsonStr);
     } catch (_) {
       return 0;
     }
@@ -139,16 +139,43 @@ class NetworkStatsInterceptor extends Interceptor {
     }
 
     if (data is String) {
-      return utf8.encode(data).length;
+      return _utf8ByteLength(data);
     }
     if (data is List<int>) {
       return data.length;
     }
     try {
       final jsonStr = jsonEncode(data);
-      return utf8.encode(jsonStr).length;
+      return _utf8ByteLength(jsonStr);
     } catch (_) {
       return 0;
     }
   }
+
+  int _utf8ByteLength(String s) {
+    int length = 0;
+    final len = s.length;
+    for (int i = 0; i < len; i++) {
+      final codeUnit = s.codeUnitAt(i);
+      if (codeUnit < 0x80) {
+        length++;
+      } else if (codeUnit < 0x800) {
+        length += 2;
+      } else if (codeUnit >= 0xd800 && codeUnit <= 0xdbff) {
+        if (i + 1 < len) {
+          final next = s.codeUnitAt(i + 1);
+          if (next >= 0xdc00 && next <= 0xdfff) {
+            length += 4;
+            i++;
+            continue;
+          }
+        }
+        length += 3;
+      } else {
+        length += 3;
+      }
+    }
+    return length;
+  }
 }
+

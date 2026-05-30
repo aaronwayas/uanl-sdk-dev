@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:test/test.dart';
-import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 import 'package:uanl_sdk/src/core/uanl_dio.dart';
 import 'package:uanl_sdk/src/nexus/services/user_service.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';

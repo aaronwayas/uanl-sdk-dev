@@ -1,4 +1,6 @@
 class SiaseParams {
+  static final RegExp _sanitizeRegExp = RegExp(r"""['"]+$""");
+
   final String user;
   final String ctrl;
 
@@ -7,7 +9,7 @@ class SiaseParams {
   factory SiaseParams.empty() => const SiaseParams(user: '', ctrl: '');
 
   factory SiaseParams.fromUrl(String url) {
-    final sanitized = url.trim().replaceAll(RegExp(r"""['"]+$"""), '');
+    final sanitized = url.trim().replaceAll(_sanitizeRegExp, '');
 
     final uri = Uri.tryParse(sanitized);
     if (uri == null || uri.fragment.isEmpty) {

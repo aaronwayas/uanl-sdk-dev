@@ -1,6 +1,31 @@
 import 'package:uanl_sdk/src/siase/models/kardex/kardex_model.dart';
 
 class KardexParser {
+  static final RegExp _alumnoRegExp = RegExp(
+    r'Alumno\s*:&nbsp;&nbsp;([^<]+)',
+    caseSensitive: false,
+  );
+  static final RegExp _carreraRegExp = RegExp(
+    r'Carrera\s*:&nbsp;&nbsp;\s*([^<]+)',
+    caseSensitive: false,
+  );
+  static final RegExp _planRegExp = RegExp(
+    r'Plan de Estudio:\s*(\d+)',
+    caseSensitive: false,
+  );
+  static final RegExp _rowPattern = RegExp(
+    r'<tr\s+bgcolor="#(?:eeefe7|ffffff)">(.*?)</tr>',
+    caseSensitive: false,
+    dotAll: true,
+  );
+  static final RegExp _cellPattern = RegExp(
+    r'<td[^>]*>.*?<b>(.*?)</b>.*?</td>',
+    caseSensitive: false,
+    dotAll: true,
+  );
+  static final RegExp _tagsRegExp = RegExp(r'<[^>]+>');
+  static final RegExp _whitespaceRegExp = RegExp(r'\s+');
+
   static Kardex parse(String html) {
     final alumno = _parseDatosAlumno(html);
     final materias = _parseMaterias(html);
@@ -8,18 +33,9 @@ class KardexParser {
   }
 
   static DatosAlumno _parseDatosAlumno(String html) {
-    final nombre = _extractFirst(
-      html,
-      RegExp(r'Alumno\s*:&nbsp;&nbsp;([^<]+)', caseSensitive: false),
-    );
-    final carrera = _extractFirst(
-      html,
-      RegExp(r'Carrera\s*:&nbsp;&nbsp;\s*([^<]+)', caseSensitive: false),
-    );
-    final plan = _extractFirst(
-      html,
-      RegExp(r'Plan de Estudio:\s*(\d+)', caseSensitive: false),
-    );
+    final nombre = _extractFirst(html, _alumnoRegExp);
+    final carrera = _extractFirst(html, _carreraRegExp);
+    final plan = _extractFirst(html, _planRegExp);
 
     return DatosAlumno(
       nombre: _clean(nombre ?? 'Desconocido'),
@@ -31,21 +47,9 @@ class KardexParser {
   static List<Materia> _parseMaterias(String html) {
     final List<Materia> result = [];
 
-    final rowPattern = RegExp(
-      r'<tr\s+bgcolor="#(?:eeefe7|ffffff)">(.*?)</tr>',
-      caseSensitive: false,
-      dotAll: true,
-    );
-
-    final cellPattern = RegExp(
-      r'<td[^>]*>.*?<b>(.*?)</b>.*?</td>',
-      caseSensitive: false,
-      dotAll: true,
-    );
-
-    for (final rowMatch in rowPattern.allMatches(html)) {
+    for (final rowMatch in _rowPattern.allMatches(html)) {
       final rowHtml = rowMatch.group(1)!;
-      final cells = cellPattern
+      final cells = _cellPattern
           .allMatches(rowHtml)
           .map((m) => _clean(_stripTags(m.group(1) ?? '')))
           .toList();
@@ -94,8 +98,8 @@ class KardexParser {
     return m?.group(1);
   }
 
-  static String _stripTags(String s) => s.replaceAll(RegExp(r'<[^>]+>'), '');
+  static String _stripTags(String s) => s.replaceAll(_tagsRegExp, '');
 
   static String _clean(String s) =>
-      s.replaceAll('&nbsp;', ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+      s.replaceAll('&nbsp;', ' ').replaceAll(_whitespaceRegExp, ' ').trim();
 }

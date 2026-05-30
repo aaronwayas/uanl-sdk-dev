@@ -15,6 +15,21 @@ class SiaseHtmlParser {
     caseSensitive: false,
   );
 
+  static final RegExp _typeRegExp = RegExp(
+    r'type\s*=\s*[\x27"]([^\x27"]*)[\x27"]',
+    caseSensitive: false,
+  );
+
+  static final RegExp _nameRegExp = RegExp(
+    r'name\s*=\s*[\x27"]([^\x27"]*)[\x27"]',
+    caseSensitive: false,
+  );
+
+  static final RegExp _valueRegExp = RegExp(
+    r'value\s*=\s*[\x27"]([^\x27"]*)[\x27"]',
+    caseSensitive: false,
+  );
+
   SiaseResult parse(String html) {
     final hiddenData = _extractHiddenInputs(html);
 
@@ -66,13 +81,20 @@ class SiaseHtmlParser {
   }
 
   String? _getAttr(String tag, String attr) {
-    final regExp = RegExp(
-      '$attr\\s*=\\s*[\\x27"]([^\\x27"]*)[\\x27"]',
-      caseSensitive: false,
-    );
-
-    final match = regExp.firstMatch(tag);
-    return match?.group(1);
+    switch (attr.toLowerCase()) {
+      case 'type':
+        return _typeRegExp.firstMatch(tag)?.group(1);
+      case 'name':
+        return _nameRegExp.firstMatch(tag)?.group(1);
+      case 'value':
+        return _valueRegExp.firstMatch(tag)?.group(1);
+      default:
+        final regExp = RegExp(
+          '$attr\\s*=\\s*[\\x27"]([^\\x27"]*)[\\x27"]',
+          caseSensitive: false,
+        );
+        return regExp.firstMatch(tag)?.group(1);
+    }
   }
 
   String? _extractNexusUrl(String html) {

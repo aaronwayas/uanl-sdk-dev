@@ -1,10 +1,12 @@
+final RegExp _whitespaceRegExp = RegExp(r'\s+');
+
 extension HumanNameExtension on String {
   String toHumanName() {
     const lowercaseWords = {'de', 'del', 'la', 'las', 'los', 'y'};
 
     return trim()
         .toLowerCase()
-        .split(RegExp(r'\s+'))
+        .split(_whitespaceRegExp)
         .map((word) {
           if (word.isEmpty) return word;
 

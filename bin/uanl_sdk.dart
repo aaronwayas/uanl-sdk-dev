@@ -1,7 +1,3 @@
-import 'dart:convert';
-
-import 'package:dio/dio.dart';
-import 'package:uanl_sdk/src/nexus/models/portafolio/nexus_evaluable.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
 class MockData {
@@ -14,7 +10,7 @@ void main() async {
 
   final kardex = await client.siase.kardex.getKardex();
 
-  print(kardex.toJson().toString());
+  print(kardex.promedio);
 
   client.dispose();
 }
