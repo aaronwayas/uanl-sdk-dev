@@ -113,7 +113,7 @@ void main() {
 
       expect(
         () => client.login('my_user', 'my_password'),
-        throwsA(isA<SiaseDeniedException>()),
+        throwsA(isA<SiaseIncorrectPasswordException>()),
       );
     });
 
