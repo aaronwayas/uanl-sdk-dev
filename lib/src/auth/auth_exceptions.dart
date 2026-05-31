@@ -16,6 +16,13 @@ class SiaseDeniedException extends UanlAuthException {
   const SiaseDeniedException([super.message = 'Acceso negado en SIASE.']);
 }
 
+/// Thrown when password is incorrect.
+class SiaseIncorrectPasswordException extends UanlAuthException {
+  const SiaseIncorrectPasswordException([
+    super.message = 'La contraseña es incorrecta.',
+  ]);
+}
+
 /// Thrown when the SIASE user does not exist.
 class SiaseUserNotFoundException extends UanlAuthException {
   const SiaseUserNotFoundException([

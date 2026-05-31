@@ -1,5 +1,6 @@
 export 'src/uanl_client.dart';
 export 'src/auth/auth_exceptions.dart';
+export 'src/auth/auth_models.dart';
 export 'src/nexus/models/profile/nexus_profile.dart';
 export 'src/nexus/models/profile/nexus_generic_profile.dart';
 export 'src/core/interceptors/network_stats_interceptor.dart';
@@ -8,3 +9,5 @@ export 'src/nexus/models/tareas/nexus_tarea.dart';
 export 'src/nexus/models/estructura/nexus_estructura.dart';
 export 'src/nexus/models/portafolio/nexus_evaluable.dart';
 export 'src/nexus/models/bitacora/nexus_bitacora.dart';
+export 'src/siase/models/kardex/kardex_model.dart';
+export 'src/nexus/models/entregas/nexus_entrega.dart';

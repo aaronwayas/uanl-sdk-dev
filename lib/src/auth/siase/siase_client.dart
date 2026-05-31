@@ -59,7 +59,7 @@ class SiaseClient {
     final snippet = body.length > 2000 ? body.substring(0, 2000) : body;
 
     if (snippet.contains('Acceso Negado')) {
-      throw const SiaseDeniedException();
+      throw const SiaseIncorrectPasswordException();
     }
     if (snippet.contains('Usuario capturado no existe')) {
       throw const SiaseUserNotFoundException();

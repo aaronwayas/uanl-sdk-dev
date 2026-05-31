@@ -11,7 +11,8 @@ class PortafolioService extends BaseService {
       data: {"cursoId": cursoId},
       parser: (json) {
         final list = json['ElementosEvaluables'];
-        return (list as List)
+        if (list is! List) return [];
+        return list
             .map((e) => NexusEvaluable.fromJson(Map<String, dynamic>.from(e)))
             .toList();
       },
