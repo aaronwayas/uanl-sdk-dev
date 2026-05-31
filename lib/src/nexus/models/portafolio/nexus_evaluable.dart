@@ -22,6 +22,7 @@ class NexusEvaluable with _$NexusEvaluable {
     @JsonKey(name: 'Valor') required double? valor,
     @JsonKey(name: 'TipoElementoId') required int tipoElementoId,
     @JsonKey(name: 'EquipoId') required int? equipoId,
+    @JsonKey(name: 'ElementoId') required int elementoId,
 
     @JsonKey(name: 'FechaInicio') required DateTime fechaInicio,
     @JsonKey(name: 'FechaFin') required DateTime fechaFin,

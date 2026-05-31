@@ -21,6 +21,7 @@ _$NexusEvaluableImpl _$$NexusEvaluableImplFromJson(Map<String, dynamic> json) =>
       valor: (json['Valor'] as num?)?.toDouble(),
       tipoElementoId: (json['TipoElementoId'] as num).toInt(),
       equipoId: (json['EquipoId'] as num?)?.toInt(),
+      elementoId: (json['ElementoId'] as num).toInt(),
       fechaInicio: DateTime.parse(json['FechaInicio'] as String),
       fechaFin: DateTime.parse(json['FechaFin'] as String),
       fechaLimite: json['FechaLimite'] == null
@@ -49,6 +50,7 @@ Map<String, dynamic> _$$NexusEvaluableImplToJson(
   'Valor': instance.valor,
   'TipoElementoId': instance.tipoElementoId,
   'EquipoId': instance.equipoId,
+  'ElementoId': instance.elementoId,
   'FechaInicio': instance.fechaInicio.toIso8601String(),
   'FechaFin': instance.fechaFin.toIso8601String(),
   'FechaLimite': instance.fechaLimite?.toIso8601String(),

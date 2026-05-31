@@ -39,6 +39,8 @@ mixin _$NexusEvaluable {
   int get tipoElementoId => throw _privateConstructorUsedError;
   @JsonKey(name: 'EquipoId')
   int? get equipoId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'ElementoId')
+  int get elementoId => throw _privateConstructorUsedError;
   @JsonKey(name: 'FechaInicio')
   DateTime get fechaInicio => throw _privateConstructorUsedError;
   @JsonKey(name: 'FechaFin')
@@ -80,6 +82,7 @@ abstract class $NexusEvaluableCopyWith<$Res> {
     @JsonKey(name: 'Valor') double? valor,
     @JsonKey(name: 'TipoElementoId') int tipoElementoId,
     @JsonKey(name: 'EquipoId') int? equipoId,
+    @JsonKey(name: 'ElementoId') int elementoId,
     @JsonKey(name: 'FechaInicio') DateTime fechaInicio,
     @JsonKey(name: 'FechaFin') DateTime fechaFin,
     @JsonKey(name: 'FechaLimite') DateTime? fechaLimite,
@@ -116,6 +119,7 @@ class _$NexusEvaluableCopyWithImpl<$Res, $Val extends NexusEvaluable>
     Object? valor = freezed,
     Object? tipoElementoId = null,
     Object? equipoId = freezed,
+    Object? elementoId = null,
     Object? fechaInicio = null,
     Object? fechaFin = null,
     Object? fechaLimite = freezed,
@@ -161,6 +165,10 @@ class _$NexusEvaluableCopyWithImpl<$Res, $Val extends NexusEvaluable>
                 ? _value.equipoId
                 : equipoId // ignore: cast_nullable_to_non_nullable
                       as int?,
+            elementoId: null == elementoId
+                ? _value.elementoId
+                : elementoId // ignore: cast_nullable_to_non_nullable
+                      as int,
             fechaInicio: null == fechaInicio
                 ? _value.fechaInicio
                 : fechaInicio // ignore: cast_nullable_to_non_nullable
@@ -224,6 +232,7 @@ abstract class _$$NexusEvaluableImplCopyWith<$Res>
     @JsonKey(name: 'Valor') double? valor,
     @JsonKey(name: 'TipoElementoId') int tipoElementoId,
     @JsonKey(name: 'EquipoId') int? equipoId,
+    @JsonKey(name: 'ElementoId') int elementoId,
     @JsonKey(name: 'FechaInicio') DateTime fechaInicio,
     @JsonKey(name: 'FechaFin') DateTime fechaFin,
     @JsonKey(name: 'FechaLimite') DateTime? fechaLimite,
@@ -260,6 +269,7 @@ class __$$NexusEvaluableImplCopyWithImpl<$Res>
     Object? valor = freezed,
     Object? tipoElementoId = null,
     Object? equipoId = freezed,
+    Object? elementoId = null,
     Object? fechaInicio = null,
     Object? fechaFin = null,
     Object? fechaLimite = freezed,
@@ -305,6 +315,10 @@ class __$$NexusEvaluableImplCopyWithImpl<$Res>
             ? _value.equipoId
             : equipoId // ignore: cast_nullable_to_non_nullable
                   as int?,
+        elementoId: null == elementoId
+            ? _value.elementoId
+            : elementoId // ignore: cast_nullable_to_non_nullable
+                  as int,
         fechaInicio: null == fechaInicio
             ? _value.fechaInicio
             : fechaInicio // ignore: cast_nullable_to_non_nullable
@@ -348,6 +362,7 @@ class _$NexusEvaluableImpl extends _NexusEvaluable {
     @JsonKey(name: 'Valor') required this.valor,
     @JsonKey(name: 'TipoElementoId') required this.tipoElementoId,
     @JsonKey(name: 'EquipoId') required this.equipoId,
+    @JsonKey(name: 'ElementoId') required this.elementoId,
     @JsonKey(name: 'FechaInicio') required this.fechaInicio,
     @JsonKey(name: 'FechaFin') required this.fechaFin,
     @JsonKey(name: 'FechaLimite') required this.fechaLimite,
@@ -390,6 +405,9 @@ class _$NexusEvaluableImpl extends _NexusEvaluable {
   @JsonKey(name: 'EquipoId')
   final int? equipoId;
   @override
+  @JsonKey(name: 'ElementoId')
+  final int elementoId;
+  @override
   @JsonKey(name: 'FechaInicio')
   final DateTime fechaInicio;
   @override
@@ -422,7 +440,7 @@ class _$NexusEvaluableImpl extends _NexusEvaluable {
 
   @override
   String toString() {
-    return 'NexusEvaluable(materia: $materia, calificacion: $calificacion, calificacionExamen: $calificacionExamen, etapaId: $etapaId, posicion: $posicion, nombre: $nombre, valor: $valor, tipoElementoId: $tipoElementoId, equipoId: $equipoId, fechaInicio: $fechaInicio, fechaFin: $fechaFin, fechaLimite: $fechaLimite, enEquipo: $enEquipo, entregas: $entregas, retroalimentaciones: $retroalimentaciones)';
+    return 'NexusEvaluable(materia: $materia, calificacion: $calificacion, calificacionExamen: $calificacionExamen, etapaId: $etapaId, posicion: $posicion, nombre: $nombre, valor: $valor, tipoElementoId: $tipoElementoId, equipoId: $equipoId, elementoId: $elementoId, fechaInicio: $fechaInicio, fechaFin: $fechaFin, fechaLimite: $fechaLimite, enEquipo: $enEquipo, entregas: $entregas, retroalimentaciones: $retroalimentaciones)';
   }
 
   @override
@@ -446,6 +464,8 @@ class _$NexusEvaluableImpl extends _NexusEvaluable {
                 other.tipoElementoId == tipoElementoId) &&
             (identical(other.equipoId, equipoId) ||
                 other.equipoId == equipoId) &&
+            (identical(other.elementoId, elementoId) ||
+                other.elementoId == elementoId) &&
             (identical(other.fechaInicio, fechaInicio) ||
                 other.fechaInicio == fechaInicio) &&
             (identical(other.fechaFin, fechaFin) ||
@@ -474,6 +494,7 @@ class _$NexusEvaluableImpl extends _NexusEvaluable {
     valor,
     tipoElementoId,
     equipoId,
+    elementoId,
     fechaInicio,
     fechaFin,
     fechaLimite,
@@ -510,6 +531,7 @@ abstract class _NexusEvaluable extends NexusEvaluable {
     @JsonKey(name: 'Valor') required final double? valor,
     @JsonKey(name: 'TipoElementoId') required final int tipoElementoId,
     @JsonKey(name: 'EquipoId') required final int? equipoId,
+    @JsonKey(name: 'ElementoId') required final int elementoId,
     @JsonKey(name: 'FechaInicio') required final DateTime fechaInicio,
     @JsonKey(name: 'FechaFin') required final DateTime fechaFin,
     @JsonKey(name: 'FechaLimite') required final DateTime? fechaLimite,
@@ -550,6 +572,9 @@ abstract class _NexusEvaluable extends NexusEvaluable {
   @override
   @JsonKey(name: 'EquipoId')
   int? get equipoId;
+  @override
+  @JsonKey(name: 'ElementoId')
+  int get elementoId;
   @override
   @JsonKey(name: 'FechaInicio')
   DateTime get fechaInicio;
