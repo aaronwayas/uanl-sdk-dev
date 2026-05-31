@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
-import 'package:uanl_sdk/src/core/network_stats_interceptor.dart';
+import 'package:uanl_sdk/src/core/interceptors/network_stats_interceptor.dart';
 
 class UanlDio extends DioForNative {
   final NetworkStatsInterceptor networkStatsInterceptor =
