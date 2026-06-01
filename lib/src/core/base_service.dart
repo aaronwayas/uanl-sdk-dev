@@ -29,15 +29,49 @@ class BaseService {
     }
   }
 
-  Future<Map<String, dynamic>> postRaw(String endpoint, dynamic data) async {
+  Future<List<int>> postRaw(
+    String endpoint, {
+    dynamic data,
+    dynamic params,
+    Map<String, String>? headers,
+  }) async {
     try {
-      final response = await client.dio.post(endpoint, data: data);
-      if (response.data is String) {
-        return jsonDecode(response.data);
-      }
+      final response = await client.dio.post(
+        endpoint,
+        data: data,
+        queryParameters: params,
+        options: headers != null
+            ? Options(headers: headers, responseType: ResponseType.bytes)
+            : Options(responseType: ResponseType.bytes),
+      );
+
       return response.data;
     } on DioException catch (e) {
       throw NexusRequestException(e.message ?? "Error en la petición a Nexus");
+    }
+  }
+
+  Future<List<int>> postHtml(
+    String endpoint, {
+    required Map<String, dynamic> data,
+    Map<String, dynamic>? params,
+    Map<String, String>? headers,
+  }) async {
+    try {
+      final response = await client.dio.post<List<int>>(
+        endpoint,
+        queryParameters: params,
+        data: data,
+        options: Options(
+          responseType: ResponseType.bytes,
+          contentType: Headers.formUrlEncodedContentType,
+          headers: headers,
+        ),
+      );
+
+      return response.data ?? [];
+    } on DioException catch (e) {
+      throw NexusRequestException(e.message ?? "Error en la petición HTML");
     }
   }
 
