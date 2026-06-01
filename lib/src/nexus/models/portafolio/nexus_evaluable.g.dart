@@ -6,8 +6,8 @@ part of 'nexus_evaluable.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$NexusEvaluableImpl _$$NexusEvaluableImplFromJson(Map<String, dynamic> json) =>
-    _$NexusEvaluableImpl(
+_NexusEvaluable _$NexusEvaluableFromJson(Map<String, dynamic> json) =>
+    _NexusEvaluable(
       materia: json['Materia'] as String?,
       calificacion: json['Calificacion'] == null
           ? null
@@ -38,25 +38,24 @@ _$NexusEvaluableImpl _$$NexusEvaluableImplFromJson(Map<String, dynamic> json) =>
           .toList(),
     );
 
-Map<String, dynamic> _$$NexusEvaluableImplToJson(
-  _$NexusEvaluableImpl instance,
-) => <String, dynamic>{
-  'Materia': instance.materia,
-  'Calificacion': instance.calificacion?.toJson(),
-  'CalificacionExamen': instance.calificacionExamen,
-  'EtapaId': instance.etapaId,
-  'Posicion': instance.posicion,
-  'Nombre': instance.nombre,
-  'Valor': instance.valor,
-  'TipoElementoId': instance.tipoElementoId,
-  'EquipoId': instance.equipoId,
-  'ElementoId': instance.elementoId,
-  'FechaInicio': instance.fechaInicio.toIso8601String(),
-  'FechaFin': instance.fechaFin.toIso8601String(),
-  'FechaLimite': instance.fechaLimite?.toIso8601String(),
-  'EnEquipo': instance.enEquipo,
-  'Entregas': instance.entregas.map((e) => e.toJson()).toList(),
-  'Retroalimentaciones': instance.retroalimentaciones
-      .map((e) => e.toJson())
-      .toList(),
-};
+Map<String, dynamic> _$NexusEvaluableToJson(_NexusEvaluable instance) =>
+    <String, dynamic>{
+      'Materia': instance.materia,
+      'Calificacion': instance.calificacion?.toJson(),
+      'CalificacionExamen': instance.calificacionExamen,
+      'EtapaId': instance.etapaId,
+      'Posicion': instance.posicion,
+      'Nombre': instance.nombre,
+      'Valor': instance.valor,
+      'TipoElementoId': instance.tipoElementoId,
+      'EquipoId': instance.equipoId,
+      'ElementoId': instance.elementoId,
+      'FechaInicio': instance.fechaInicio.toIso8601String(),
+      'FechaFin': instance.fechaFin.toIso8601String(),
+      'FechaLimite': instance.fechaLimite?.toIso8601String(),
+      'EnEquipo': instance.enEquipo,
+      'Entregas': instance.entregas.map((e) => e.toJson()).toList(),
+      'Retroalimentaciones': instance.retroalimentaciones
+          .map((e) => e.toJson())
+          .toList(),
+    };

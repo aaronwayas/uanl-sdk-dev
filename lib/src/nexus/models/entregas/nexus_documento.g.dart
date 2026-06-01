@@ -6,8 +6,8 @@ part of 'nexus_documento.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$NexusDocumentoImpl _$$NexusDocumentoImplFromJson(Map<String, dynamic> json) =>
-    _$NexusDocumentoImpl(
+_NexusDocumento _$NexusDocumentoFromJson(Map<String, dynamic> json) =>
+    _NexusDocumento(
       documentoId: (json['DocumentoId'] as num).toInt(),
       nombre: json['Nombre'] as String,
       extension: json['Extension'] as String,
@@ -19,16 +19,15 @@ _$NexusDocumentoImpl _$$NexusDocumentoImplFromJson(Map<String, dynamic> json) =>
       fechaModificacion: DateTime.parse(json['FechaModificacion'] as String),
     );
 
-Map<String, dynamic> _$$NexusDocumentoImplToJson(
-  _$NexusDocumentoImpl instance,
-) => <String, dynamic>{
-  'DocumentoId': instance.documentoId,
-  'Nombre': instance.nombre,
-  'Extension': instance.extension,
-  'Peso': instance.peso,
-  'URL': instance.url,
-  'TipoDocumentoId': instance.tipoDocumentoId,
-  'Descargable': instance.descargable,
-  'FechaCreacion': instance.fechaCreacion.toIso8601String(),
-  'FechaModificacion': instance.fechaModificacion.toIso8601String(),
-};
+Map<String, dynamic> _$NexusDocumentoToJson(_NexusDocumento instance) =>
+    <String, dynamic>{
+      'DocumentoId': instance.documentoId,
+      'Nombre': instance.nombre,
+      'Extension': instance.extension,
+      'Peso': instance.peso,
+      'URL': instance.url,
+      'TipoDocumentoId': instance.tipoDocumentoId,
+      'Descargable': instance.descargable,
+      'FechaCreacion': instance.fechaCreacion.toIso8601String(),
+      'FechaModificacion': instance.fechaModificacion.toIso8601String(),
+    };

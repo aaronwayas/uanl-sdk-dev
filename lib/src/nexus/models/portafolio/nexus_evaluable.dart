@@ -7,7 +7,7 @@ part 'nexus_evaluable.freezed.dart';
 part 'nexus_evaluable.g.dart';
 
 @freezed
-class NexusEvaluable with _$NexusEvaluable {
+abstract class NexusEvaluable with _$NexusEvaluable {
   const NexusEvaluable._();
 
   @JsonSerializable(explicitToJson: true)

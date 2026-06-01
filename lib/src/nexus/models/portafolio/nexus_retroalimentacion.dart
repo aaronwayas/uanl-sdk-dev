@@ -5,7 +5,7 @@ part 'nexus_retroalimentacion.freezed.dart';
 part 'nexus_retroalimentacion.g.dart';
 
 @freezed
-class NexusRetroalimentacion with _$NexusRetroalimentacion {
+abstract class NexusRetroalimentacion with _$NexusRetroalimentacion {
   const NexusRetroalimentacion._();
 
   @JsonSerializable(explicitToJson: true)

@@ -4,7 +4,7 @@ part 'nexus_calificacion.freezed.dart';
 part 'nexus_calificacion.g.dart';
 
 @freezed
-class NexusCalificacion with _$NexusCalificacion {
+abstract class NexusCalificacion with _$NexusCalificacion {
   const NexusCalificacion._();
 
   @JsonSerializable(explicitToJson: true)

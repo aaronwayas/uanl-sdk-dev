@@ -4,10 +4,9 @@ part 'kardex_model.freezed.dart';
 part 'kardex_model.g.dart';
 
 @freezed
-class Oportunidad with _$Oportunidad {
+abstract class Oportunidad with _$Oportunidad {
   const Oportunidad._();
 
-  @JsonSerializable(explicitToJson: true)
   const factory Oportunidad({
     required int numero,
     @JsonKey(name: 'calificacion') int? value,
@@ -21,10 +20,9 @@ class Oportunidad with _$Oportunidad {
 }
 
 @freezed
-class Materia with _$Materia {
+abstract class Materia with _$Materia {
   const Materia._();
 
-  @JsonSerializable(explicitToJson: true)
   const factory Materia({
     required int semestre,
     required int modulo,
@@ -52,10 +50,9 @@ class Materia with _$Materia {
 }
 
 @freezed
-class DatosAlumno with _$DatosAlumno {
+abstract class DatosAlumno with _$DatosAlumno {
   const DatosAlumno._();
 
-  @JsonSerializable(explicitToJson: true)
   const factory DatosAlumno({
     required String nombre,
     required String carrera,
@@ -71,10 +68,9 @@ class DatosAlumno with _$DatosAlumno {
 }
 
 @freezed
-class Kardex with _$Kardex {
+abstract class Kardex with _$Kardex {
   const Kardex._();
 
-  @JsonSerializable(explicitToJson: true)
   const factory Kardex({
     required DatosAlumno alumno,
     required List<Materia> materias,
@@ -84,9 +80,11 @@ class Kardex with _$Kardex {
 
   Map<int, List<Materia>> get porSemestre {
     final result = <int, List<Materia>>{};
+
     for (final materia in materias) {
       result.putIfAbsent(materia.semestre, () => []).add(materia);
     }
+
     return result;
   }
 

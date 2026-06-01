@@ -3,7 +3,7 @@ part 'nexus_pia.freezed.dart';
 part 'nexus_pia.g.dart';
 
 @freezed
-class NexusProductoIntegrador with _$NexusProductoIntegrador {
+abstract class NexusProductoIntegrador with _$NexusProductoIntegrador {
   const NexusProductoIntegrador._();
 
   @JsonSerializable(explicitToJson: true)
@@ -30,7 +30,7 @@ class NexusProductoIntegrador with _$NexusProductoIntegrador {
 }
 
 @freezed
-class NexusProductoIntegradorContenido with _$NexusProductoIntegradorContenido {
+abstract class NexusProductoIntegradorContenido with _$NexusProductoIntegradorContenido {
   const NexusProductoIntegradorContenido._();
 
   @JsonSerializable(explicitToJson: true)

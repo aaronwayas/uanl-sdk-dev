@@ -6,7 +6,7 @@ part 'nexus_estructura.freezed.dart';
 part 'nexus_estructura.g.dart';
 
 @freezed
-class NexusEstructura with _$NexusEstructura {
+abstract class NexusEstructura with _$NexusEstructura {
   const NexusEstructura._();
 
   @JsonSerializable(explicitToJson: true)
@@ -26,7 +26,7 @@ class NexusEstructura with _$NexusEstructura {
 }
 
 @freezed
-class NexusEtapa with _$NexusEtapa {
+abstract class NexusEtapa with _$NexusEtapa {
   const NexusEtapa._();
 
   @JsonSerializable(explicitToJson: true)
@@ -48,7 +48,7 @@ class NexusEtapa with _$NexusEtapa {
 }
 
 @freezed
-class NexusEtapaExamen with _$NexusEtapaExamen {
+abstract class NexusEtapaExamen with _$NexusEtapaExamen {
   const NexusEtapaExamen._();
 
   @JsonSerializable(explicitToJson: true)
@@ -68,7 +68,7 @@ class NexusEtapaExamen with _$NexusEtapaExamen {
 }
 
 @freezed
-class NexusExamen with _$NexusExamen {
+abstract class NexusExamen with _$NexusExamen {
   const NexusExamen._();
 
   @JsonSerializable(explicitToJson: true)

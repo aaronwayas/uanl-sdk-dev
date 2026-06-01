@@ -6,9 +6,9 @@ part of 'nexus_retroalimentacion.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$NexusRetroalimentacionImpl _$$NexusRetroalimentacionImplFromJson(
+_NexusRetroalimentacion _$NexusRetroalimentacionFromJson(
   Map<String, dynamic> json,
-) => _$NexusRetroalimentacionImpl(
+) => _NexusRetroalimentacion(
   retroalimentacionId: (json['RetroalimentacionId'] as num).toInt(),
   descripcion: json['Descripcion'] as String,
   estudiantes: (json['Estudiantes'] as List<dynamic>)
@@ -19,8 +19,8 @@ _$NexusRetroalimentacionImpl _$$NexusRetroalimentacionImplFromJson(
   fechaModificacion: DateTime.parse(json['FechaModificacion'] as String),
 );
 
-Map<String, dynamic> _$$NexusRetroalimentacionImplToJson(
-  _$NexusRetroalimentacionImpl instance,
+Map<String, dynamic> _$NexusRetroalimentacionToJson(
+  _NexusRetroalimentacion instance,
 ) => <String, dynamic>{
   'RetroalimentacionId': instance.retroalimentacionId,
   'Descripcion': instance.descripcion,

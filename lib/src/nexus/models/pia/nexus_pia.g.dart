@@ -6,9 +6,9 @@ part of 'nexus_pia.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$NexusProductoIntegradorImpl _$$NexusProductoIntegradorImplFromJson(
+_NexusProductoIntegrador _$NexusProductoIntegradorFromJson(
   Map<String, dynamic> json,
-) => _$NexusProductoIntegradorImpl(
+) => _NexusProductoIntegrador(
   productoIntegradorId: (json['ProductoIntegradorId'] as num).toInt(),
   estructuraId: (json['EstructuraId'] as num).toInt(),
   descripcion: json['Descripcion'] as String,
@@ -28,8 +28,8 @@ _$NexusProductoIntegradorImpl _$$NexusProductoIntegradorImplFromJson(
   esBloqueado: json['EsBloqueado'] as bool,
 );
 
-Map<String, dynamic> _$$NexusProductoIntegradorImplToJson(
-  _$NexusProductoIntegradorImpl instance,
+Map<String, dynamic> _$NexusProductoIntegradorToJson(
+  _NexusProductoIntegrador instance,
 ) => <String, dynamic>{
   'ProductoIntegradorId': instance.productoIntegradorId,
   'EstructuraId': instance.estructuraId,
@@ -44,20 +44,20 @@ Map<String, dynamic> _$$NexusProductoIntegradorImplToJson(
   'EsBloqueado': instance.esBloqueado,
 };
 
-_$NexusProductoIntegradorContenidoImpl
-_$$NexusProductoIntegradorContenidoImplFromJson(Map<String, dynamic> json) =>
-    _$NexusProductoIntegradorContenidoImpl(
-      fechaModificacion: DateTime.parse(json['FechaModificacion'] as String),
-      posicion: (json['Posicion'] as num).toInt(),
-      contenidoProductoIntegradorId:
-          (json['ContenidoProductoIntegradorId'] as num).toInt(),
-      titulo: json['Titulo'] as String,
-      descripcion: json['Descripcion'] as String,
-      tipoContenidoId: (json['TipoContenidoId'] as num).toInt(),
-    );
+_NexusProductoIntegradorContenido _$NexusProductoIntegradorContenidoFromJson(
+  Map<String, dynamic> json,
+) => _NexusProductoIntegradorContenido(
+  fechaModificacion: DateTime.parse(json['FechaModificacion'] as String),
+  posicion: (json['Posicion'] as num).toInt(),
+  contenidoProductoIntegradorId: (json['ContenidoProductoIntegradorId'] as num)
+      .toInt(),
+  titulo: json['Titulo'] as String,
+  descripcion: json['Descripcion'] as String,
+  tipoContenidoId: (json['TipoContenidoId'] as num).toInt(),
+);
 
-Map<String, dynamic> _$$NexusProductoIntegradorContenidoImplToJson(
-  _$NexusProductoIntegradorContenidoImpl instance,
+Map<String, dynamic> _$NexusProductoIntegradorContenidoToJson(
+  _NexusProductoIntegradorContenido instance,
 ) => <String, dynamic>{
   'FechaModificacion': instance.fechaModificacion.toIso8601String(),
   'Posicion': instance.posicion,

@@ -5,7 +5,7 @@ part 'nexus_materia.freezed.dart';
 part 'nexus_materia.g.dart';
 
 @freezed
-class NexusMateria with _$NexusMateria {
+abstract class NexusMateria with _$NexusMateria {
   const NexusMateria._();
 
   @JsonSerializable(explicitToJson: true)
@@ -28,7 +28,7 @@ class NexusMateria with _$NexusMateria {
 }
 
 @freezed
-class NexusModalidad with _$NexusModalidad {
+abstract class NexusModalidad with _$NexusModalidad {
   const NexusModalidad._();
 
   @JsonSerializable(explicitToJson: true)
@@ -46,7 +46,7 @@ class NexusModalidad with _$NexusModalidad {
 }
 
 @freezed
-class NexusGrupo with _$NexusGrupo {
+abstract class NexusGrupo with _$NexusGrupo {
   const NexusGrupo._();
 
   @JsonSerializable(explicitToJson: true)

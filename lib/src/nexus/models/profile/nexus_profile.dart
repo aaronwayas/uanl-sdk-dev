@@ -5,7 +5,7 @@ part 'nexus_profile.freezed.dart';
 part 'nexus_profile.g.dart';
 
 @freezed
-class NexusPersona with _$NexusPersona {
+abstract class NexusPersona with _$NexusPersona {
   const NexusPersona._();
 
   @JsonSerializable(explicitToJson: true)
@@ -25,7 +25,7 @@ class NexusPersona with _$NexusPersona {
 }
 
 @freezed
-class NexusCuenta with _$NexusCuenta {
+abstract class NexusCuenta with _$NexusCuenta {
   const NexusCuenta._();
 
   @JsonSerializable(explicitToJson: true)
@@ -44,7 +44,7 @@ class NexusCuenta with _$NexusCuenta {
 }
 
 @freezed
-class NexusAreaAcademicaRel with _$NexusAreaAcademicaRel {
+abstract class NexusAreaAcademicaRel with _$NexusAreaAcademicaRel {
   const NexusAreaAcademicaRel._();
 
   @JsonSerializable(explicitToJson: true)
@@ -61,7 +61,7 @@ class NexusAreaAcademicaRel with _$NexusAreaAcademicaRel {
 }
 
 @freezed
-class NexusAreaAcademica with _$NexusAreaAcademica {
+abstract class NexusAreaAcademica with _$NexusAreaAcademica {
   const NexusAreaAcademica._();
 
   @JsonSerializable(explicitToJson: true)
@@ -81,7 +81,7 @@ class NexusAreaAcademica with _$NexusAreaAcademica {
 }
 
 @freezed
-class NexusDependencia with _$NexusDependencia {
+abstract class NexusDependencia with _$NexusDependencia {
   const NexusDependencia._();
 
   @JsonSerializable(explicitToJson: true)
@@ -99,7 +99,7 @@ class NexusDependencia with _$NexusDependencia {
 }
 
 @freezed
-class NexusNivelAcademico with _$NexusNivelAcademico {
+abstract class NexusNivelAcademico with _$NexusNivelAcademico {
   const NexusNivelAcademico._();
 
   @JsonSerializable(explicitToJson: true)
@@ -117,7 +117,7 @@ class NexusNivelAcademico with _$NexusNivelAcademico {
 }
 
 @freezed
-class NexusRol with _$NexusRol {
+abstract class NexusRol with _$NexusRol {
   const NexusRol._();
 
   @JsonSerializable(explicitToJson: true)

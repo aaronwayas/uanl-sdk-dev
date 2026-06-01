@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,1581 +9,1905 @@ part of 'nexus_profile.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-NexusPersona _$NexusPersonaFromJson(Map<String, dynamic> json) {
-  return _NexusPersona.fromJson(json);
-}
 
 /// @nodoc
 mixin _$NexusPersona {
-  @JsonKey(name: 'PersonaId')
-  int get personaId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Nombre')
-  String get nombre => throw _privateConstructorUsedError;
-  @JsonKey(name: 'ApellidoPaterno')
-  String get apellidoPaterno => throw _privateConstructorUsedError;
-  @JsonKey(name: 'ApellidoMaterno')
-  String get apellidoMaterno => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Cuentas')
-  List<NexusCuenta> get cuentas => throw _privateConstructorUsedError;
+
+@JsonKey(name: 'PersonaId') int get personaId;@JsonKey(name: 'Nombre') String get nombre;@JsonKey(name: 'ApellidoPaterno') String get apellidoPaterno;@JsonKey(name: 'ApellidoMaterno') String get apellidoMaterno;@JsonKey(name: 'Cuentas') List<NexusCuenta> get cuentas;
+/// Create a copy of NexusPersona
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$NexusPersonaCopyWith<NexusPersona> get copyWith => _$NexusPersonaCopyWithImpl<NexusPersona>(this as NexusPersona, _$identity);
 
   /// Serializes this NexusPersona to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of NexusPersona
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $NexusPersonaCopyWith<NexusPersona> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NexusPersona&&(identical(other.personaId, personaId) || other.personaId == personaId)&&(identical(other.nombre, nombre) || other.nombre == nombre)&&(identical(other.apellidoPaterno, apellidoPaterno) || other.apellidoPaterno == apellidoPaterno)&&(identical(other.apellidoMaterno, apellidoMaterno) || other.apellidoMaterno == apellidoMaterno)&&const DeepCollectionEquality().equals(other.cuentas, cuentas));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,personaId,nombre,apellidoPaterno,apellidoMaterno,const DeepCollectionEquality().hash(cuentas));
+
+
+
 }
 
 /// @nodoc
-abstract class $NexusPersonaCopyWith<$Res> {
-  factory $NexusPersonaCopyWith(
-    NexusPersona value,
-    $Res Function(NexusPersona) then,
-  ) = _$NexusPersonaCopyWithImpl<$Res, NexusPersona>;
-  @useResult
-  $Res call({
-    @JsonKey(name: 'PersonaId') int personaId,
-    @JsonKey(name: 'Nombre') String nombre,
-    @JsonKey(name: 'ApellidoPaterno') String apellidoPaterno,
-    @JsonKey(name: 'ApellidoMaterno') String apellidoMaterno,
-    @JsonKey(name: 'Cuentas') List<NexusCuenta> cuentas,
-  });
-}
+abstract mixin class $NexusPersonaCopyWith<$Res>  {
+  factory $NexusPersonaCopyWith(NexusPersona value, $Res Function(NexusPersona) _then) = _$NexusPersonaCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'PersonaId') int personaId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'ApellidoPaterno') String apellidoPaterno,@JsonKey(name: 'ApellidoMaterno') String apellidoMaterno,@JsonKey(name: 'Cuentas') List<NexusCuenta> cuentas
+});
 
+
+
+
+}
 /// @nodoc
-class _$NexusPersonaCopyWithImpl<$Res, $Val extends NexusPersona>
+class _$NexusPersonaCopyWithImpl<$Res>
     implements $NexusPersonaCopyWith<$Res> {
-  _$NexusPersonaCopyWithImpl(this._value, this._then);
+  _$NexusPersonaCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final NexusPersona _self;
+  final $Res Function(NexusPersona) _then;
 
-  /// Create a copy of NexusPersona
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? personaId = null,
-    Object? nombre = null,
-    Object? apellidoPaterno = null,
-    Object? apellidoMaterno = null,
-    Object? cuentas = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            personaId: null == personaId
-                ? _value.personaId
-                : personaId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            nombre: null == nombre
-                ? _value.nombre
-                : nombre // ignore: cast_nullable_to_non_nullable
-                      as String,
-            apellidoPaterno: null == apellidoPaterno
-                ? _value.apellidoPaterno
-                : apellidoPaterno // ignore: cast_nullable_to_non_nullable
-                      as String,
-            apellidoMaterno: null == apellidoMaterno
-                ? _value.apellidoMaterno
-                : apellidoMaterno // ignore: cast_nullable_to_non_nullable
-                      as String,
-            cuentas: null == cuentas
-                ? _value.cuentas
-                : cuentas // ignore: cast_nullable_to_non_nullable
-                      as List<NexusCuenta>,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of NexusPersona
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? personaId = null,Object? nombre = null,Object? apellidoPaterno = null,Object? apellidoMaterno = null,Object? cuentas = null,}) {
+  return _then(_self.copyWith(
+personaId: null == personaId ? _self.personaId : personaId // ignore: cast_nullable_to_non_nullable
+as int,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
+as String,apellidoPaterno: null == apellidoPaterno ? _self.apellidoPaterno : apellidoPaterno // ignore: cast_nullable_to_non_nullable
+as String,apellidoMaterno: null == apellidoMaterno ? _self.apellidoMaterno : apellidoMaterno // ignore: cast_nullable_to_non_nullable
+as String,cuentas: null == cuentas ? _self.cuentas : cuentas // ignore: cast_nullable_to_non_nullable
+as List<NexusCuenta>,
+  ));
 }
 
-/// @nodoc
-abstract class _$$NexusPersonaImplCopyWith<$Res>
-    implements $NexusPersonaCopyWith<$Res> {
-  factory _$$NexusPersonaImplCopyWith(
-    _$NexusPersonaImpl value,
-    $Res Function(_$NexusPersonaImpl) then,
-  ) = __$$NexusPersonaImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: 'PersonaId') int personaId,
-    @JsonKey(name: 'Nombre') String nombre,
-    @JsonKey(name: 'ApellidoPaterno') String apellidoPaterno,
-    @JsonKey(name: 'ApellidoMaterno') String apellidoMaterno,
-    @JsonKey(name: 'Cuentas') List<NexusCuenta> cuentas,
-  });
 }
 
-/// @nodoc
-class __$$NexusPersonaImplCopyWithImpl<$Res>
-    extends _$NexusPersonaCopyWithImpl<$Res, _$NexusPersonaImpl>
-    implements _$$NexusPersonaImplCopyWith<$Res> {
-  __$$NexusPersonaImplCopyWithImpl(
-    _$NexusPersonaImpl _value,
-    $Res Function(_$NexusPersonaImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of NexusPersona
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? personaId = null,
-    Object? nombre = null,
-    Object? apellidoPaterno = null,
-    Object? apellidoMaterno = null,
-    Object? cuentas = null,
-  }) {
-    return _then(
-      _$NexusPersonaImpl(
-        personaId: null == personaId
-            ? _value.personaId
-            : personaId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        nombre: null == nombre
-            ? _value.nombre
-            : nombre // ignore: cast_nullable_to_non_nullable
-                  as String,
-        apellidoPaterno: null == apellidoPaterno
-            ? _value.apellidoPaterno
-            : apellidoPaterno // ignore: cast_nullable_to_non_nullable
-                  as String,
-        apellidoMaterno: null == apellidoMaterno
-            ? _value.apellidoMaterno
-            : apellidoMaterno // ignore: cast_nullable_to_non_nullable
-                  as String,
-        cuentas: null == cuentas
-            ? _value._cuentas
-            : cuentas // ignore: cast_nullable_to_non_nullable
-                  as List<NexusCuenta>,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [NexusPersona].
+extension NexusPersonaPatterns on NexusPersona {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _NexusPersona value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _NexusPersona() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _NexusPersona value)  $default,){
+final _that = this;
+switch (_that) {
+case _NexusPersona():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _NexusPersona value)?  $default,){
+final _that = this;
+switch (_that) {
+case _NexusPersona() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'PersonaId')  int personaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'ApellidoPaterno')  String apellidoPaterno, @JsonKey(name: 'ApellidoMaterno')  String apellidoMaterno, @JsonKey(name: 'Cuentas')  List<NexusCuenta> cuentas)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _NexusPersona() when $default != null:
+return $default(_that.personaId,_that.nombre,_that.apellidoPaterno,_that.apellidoMaterno,_that.cuentas);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'PersonaId')  int personaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'ApellidoPaterno')  String apellidoPaterno, @JsonKey(name: 'ApellidoMaterno')  String apellidoMaterno, @JsonKey(name: 'Cuentas')  List<NexusCuenta> cuentas)  $default,) {final _that = this;
+switch (_that) {
+case _NexusPersona():
+return $default(_that.personaId,_that.nombre,_that.apellidoPaterno,_that.apellidoMaterno,_that.cuentas);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'PersonaId')  int personaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'ApellidoPaterno')  String apellidoPaterno, @JsonKey(name: 'ApellidoMaterno')  String apellidoMaterno, @JsonKey(name: 'Cuentas')  List<NexusCuenta> cuentas)?  $default,) {final _that = this;
+switch (_that) {
+case _NexusPersona() when $default != null:
+return $default(_that.personaId,_that.nombre,_that.apellidoPaterno,_that.apellidoMaterno,_that.cuentas);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 
 @JsonSerializable(explicitToJson: true)
-class _$NexusPersonaImpl extends _NexusPersona {
-  const _$NexusPersonaImpl({
-    @JsonKey(name: 'PersonaId') required this.personaId,
-    @JsonKey(name: 'Nombre') required this.nombre,
-    @JsonKey(name: 'ApellidoPaterno') required this.apellidoPaterno,
-    @JsonKey(name: 'ApellidoMaterno') required this.apellidoMaterno,
-    @JsonKey(name: 'Cuentas') required final List<NexusCuenta> cuentas,
-  }) : _cuentas = cuentas,
-       super._();
+class _NexusPersona extends NexusPersona {
+  const _NexusPersona({@JsonKey(name: 'PersonaId') required this.personaId, @JsonKey(name: 'Nombre') required this.nombre, @JsonKey(name: 'ApellidoPaterno') required this.apellidoPaterno, @JsonKey(name: 'ApellidoMaterno') required this.apellidoMaterno, @JsonKey(name: 'Cuentas') required final  List<NexusCuenta> cuentas}): _cuentas = cuentas,super._();
+  factory _NexusPersona.fromJson(Map<String, dynamic> json) => _$NexusPersonaFromJson(json);
 
-  factory _$NexusPersonaImpl.fromJson(Map<String, dynamic> json) =>
-      _$$NexusPersonaImplFromJson(json);
-
-  @override
-  @JsonKey(name: 'PersonaId')
-  final int personaId;
-  @override
-  @JsonKey(name: 'Nombre')
-  final String nombre;
-  @override
-  @JsonKey(name: 'ApellidoPaterno')
-  final String apellidoPaterno;
-  @override
-  @JsonKey(name: 'ApellidoMaterno')
-  final String apellidoMaterno;
-  final List<NexusCuenta> _cuentas;
-  @override
-  @JsonKey(name: 'Cuentas')
-  List<NexusCuenta> get cuentas {
-    if (_cuentas is EqualUnmodifiableListView) return _cuentas;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_cuentas);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$NexusPersonaImpl &&
-            (identical(other.personaId, personaId) ||
-                other.personaId == personaId) &&
-            (identical(other.nombre, nombre) || other.nombre == nombre) &&
-            (identical(other.apellidoPaterno, apellidoPaterno) ||
-                other.apellidoPaterno == apellidoPaterno) &&
-            (identical(other.apellidoMaterno, apellidoMaterno) ||
-                other.apellidoMaterno == apellidoMaterno) &&
-            const DeepCollectionEquality().equals(other._cuentas, _cuentas));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    personaId,
-    nombre,
-    apellidoPaterno,
-    apellidoMaterno,
-    const DeepCollectionEquality().hash(_cuentas),
-  );
-
-  /// Create a copy of NexusPersona
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$NexusPersonaImplCopyWith<_$NexusPersonaImpl> get copyWith =>
-      __$$NexusPersonaImplCopyWithImpl<_$NexusPersonaImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$NexusPersonaImplToJson(this);
-  }
+@override@JsonKey(name: 'PersonaId') final  int personaId;
+@override@JsonKey(name: 'Nombre') final  String nombre;
+@override@JsonKey(name: 'ApellidoPaterno') final  String apellidoPaterno;
+@override@JsonKey(name: 'ApellidoMaterno') final  String apellidoMaterno;
+ final  List<NexusCuenta> _cuentas;
+@override@JsonKey(name: 'Cuentas') List<NexusCuenta> get cuentas {
+  if (_cuentas is EqualUnmodifiableListView) return _cuentas;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_cuentas);
 }
 
-abstract class _NexusPersona extends NexusPersona {
-  const factory _NexusPersona({
-    @JsonKey(name: 'PersonaId') required final int personaId,
-    @JsonKey(name: 'Nombre') required final String nombre,
-    @JsonKey(name: 'ApellidoPaterno') required final String apellidoPaterno,
-    @JsonKey(name: 'ApellidoMaterno') required final String apellidoMaterno,
-    @JsonKey(name: 'Cuentas') required final List<NexusCuenta> cuentas,
-  }) = _$NexusPersonaImpl;
-  const _NexusPersona._() : super._();
 
-  factory _NexusPersona.fromJson(Map<String, dynamic> json) =
-      _$NexusPersonaImpl.fromJson;
+/// Create a copy of NexusPersona
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$NexusPersonaCopyWith<_NexusPersona> get copyWith => __$NexusPersonaCopyWithImpl<_NexusPersona>(this, _$identity);
 
-  @override
-  @JsonKey(name: 'PersonaId')
-  int get personaId;
-  @override
-  @JsonKey(name: 'Nombre')
-  String get nombre;
-  @override
-  @JsonKey(name: 'ApellidoPaterno')
-  String get apellidoPaterno;
-  @override
-  @JsonKey(name: 'ApellidoMaterno')
-  String get apellidoMaterno;
-  @override
-  @JsonKey(name: 'Cuentas')
-  List<NexusCuenta> get cuentas;
-
-  /// Create a copy of NexusPersona
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$NexusPersonaImplCopyWith<_$NexusPersonaImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+Map<String, dynamic> toJson() {
+  return _$NexusPersonaToJson(this, );
 }
 
-NexusCuenta _$NexusCuentaFromJson(Map<String, dynamic> json) {
-  return _NexusCuenta.fromJson(json);
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NexusPersona&&(identical(other.personaId, personaId) || other.personaId == personaId)&&(identical(other.nombre, nombre) || other.nombre == nombre)&&(identical(other.apellidoPaterno, apellidoPaterno) || other.apellidoPaterno == apellidoPaterno)&&(identical(other.apellidoMaterno, apellidoMaterno) || other.apellidoMaterno == apellidoMaterno)&&const DeepCollectionEquality().equals(other._cuentas, _cuentas));
 }
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,personaId,nombre,apellidoPaterno,apellidoMaterno,const DeepCollectionEquality().hash(_cuentas));
+
+
+
+}
+
+/// @nodoc
+abstract mixin class _$NexusPersonaCopyWith<$Res> implements $NexusPersonaCopyWith<$Res> {
+  factory _$NexusPersonaCopyWith(_NexusPersona value, $Res Function(_NexusPersona) _then) = __$NexusPersonaCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'PersonaId') int personaId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'ApellidoPaterno') String apellidoPaterno,@JsonKey(name: 'ApellidoMaterno') String apellidoMaterno,@JsonKey(name: 'Cuentas') List<NexusCuenta> cuentas
+});
+
+
+
+
+}
+/// @nodoc
+class __$NexusPersonaCopyWithImpl<$Res>
+    implements _$NexusPersonaCopyWith<$Res> {
+  __$NexusPersonaCopyWithImpl(this._self, this._then);
+
+  final _NexusPersona _self;
+  final $Res Function(_NexusPersona) _then;
+
+/// Create a copy of NexusPersona
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? personaId = null,Object? nombre = null,Object? apellidoPaterno = null,Object? apellidoMaterno = null,Object? cuentas = null,}) {
+  return _then(_NexusPersona(
+personaId: null == personaId ? _self.personaId : personaId // ignore: cast_nullable_to_non_nullable
+as int,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
+as String,apellidoPaterno: null == apellidoPaterno ? _self.apellidoPaterno : apellidoPaterno // ignore: cast_nullable_to_non_nullable
+as String,apellidoMaterno: null == apellidoMaterno ? _self.apellidoMaterno : apellidoMaterno // ignore: cast_nullable_to_non_nullable
+as String,cuentas: null == cuentas ? _self._cuentas : cuentas // ignore: cast_nullable_to_non_nullable
+as List<NexusCuenta>,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$NexusCuenta {
-  @JsonKey(name: 'NombreUsuario')
-  String get nombreUsuario => throw _privateConstructorUsedError;
-  @JsonKey(name: 'CorreoUniversitario')
-  String get correoUniversitario => throw _privateConstructorUsedError;
-  @JsonKey(name: 'AreasAcademicas')
-  List<NexusAreaAcademicaRel> get areasAcademicas =>
-      throw _privateConstructorUsedError;
+
+@JsonKey(name: 'NombreUsuario') String get nombreUsuario;@JsonKey(name: 'CorreoUniversitario') String get correoUniversitario;@JsonKey(name: 'AreasAcademicas') List<NexusAreaAcademicaRel> get areasAcademicas;
+/// Create a copy of NexusCuenta
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$NexusCuentaCopyWith<NexusCuenta> get copyWith => _$NexusCuentaCopyWithImpl<NexusCuenta>(this as NexusCuenta, _$identity);
 
   /// Serializes this NexusCuenta to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of NexusCuenta
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $NexusCuentaCopyWith<NexusCuenta> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NexusCuenta&&(identical(other.nombreUsuario, nombreUsuario) || other.nombreUsuario == nombreUsuario)&&(identical(other.correoUniversitario, correoUniversitario) || other.correoUniversitario == correoUniversitario)&&const DeepCollectionEquality().equals(other.areasAcademicas, areasAcademicas));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,nombreUsuario,correoUniversitario,const DeepCollectionEquality().hash(areasAcademicas));
+
+
+
 }
 
 /// @nodoc
-abstract class $NexusCuentaCopyWith<$Res> {
-  factory $NexusCuentaCopyWith(
-    NexusCuenta value,
-    $Res Function(NexusCuenta) then,
-  ) = _$NexusCuentaCopyWithImpl<$Res, NexusCuenta>;
-  @useResult
-  $Res call({
-    @JsonKey(name: 'NombreUsuario') String nombreUsuario,
-    @JsonKey(name: 'CorreoUniversitario') String correoUniversitario,
-    @JsonKey(name: 'AreasAcademicas')
-    List<NexusAreaAcademicaRel> areasAcademicas,
-  });
-}
+abstract mixin class $NexusCuentaCopyWith<$Res>  {
+  factory $NexusCuentaCopyWith(NexusCuenta value, $Res Function(NexusCuenta) _then) = _$NexusCuentaCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'NombreUsuario') String nombreUsuario,@JsonKey(name: 'CorreoUniversitario') String correoUniversitario,@JsonKey(name: 'AreasAcademicas') List<NexusAreaAcademicaRel> areasAcademicas
+});
 
+
+
+
+}
 /// @nodoc
-class _$NexusCuentaCopyWithImpl<$Res, $Val extends NexusCuenta>
+class _$NexusCuentaCopyWithImpl<$Res>
     implements $NexusCuentaCopyWith<$Res> {
-  _$NexusCuentaCopyWithImpl(this._value, this._then);
+  _$NexusCuentaCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final NexusCuenta _self;
+  final $Res Function(NexusCuenta) _then;
 
-  /// Create a copy of NexusCuenta
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? nombreUsuario = null,
-    Object? correoUniversitario = null,
-    Object? areasAcademicas = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            nombreUsuario: null == nombreUsuario
-                ? _value.nombreUsuario
-                : nombreUsuario // ignore: cast_nullable_to_non_nullable
-                      as String,
-            correoUniversitario: null == correoUniversitario
-                ? _value.correoUniversitario
-                : correoUniversitario // ignore: cast_nullable_to_non_nullable
-                      as String,
-            areasAcademicas: null == areasAcademicas
-                ? _value.areasAcademicas
-                : areasAcademicas // ignore: cast_nullable_to_non_nullable
-                      as List<NexusAreaAcademicaRel>,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of NexusCuenta
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? nombreUsuario = null,Object? correoUniversitario = null,Object? areasAcademicas = null,}) {
+  return _then(_self.copyWith(
+nombreUsuario: null == nombreUsuario ? _self.nombreUsuario : nombreUsuario // ignore: cast_nullable_to_non_nullable
+as String,correoUniversitario: null == correoUniversitario ? _self.correoUniversitario : correoUniversitario // ignore: cast_nullable_to_non_nullable
+as String,areasAcademicas: null == areasAcademicas ? _self.areasAcademicas : areasAcademicas // ignore: cast_nullable_to_non_nullable
+as List<NexusAreaAcademicaRel>,
+  ));
 }
 
-/// @nodoc
-abstract class _$$NexusCuentaImplCopyWith<$Res>
-    implements $NexusCuentaCopyWith<$Res> {
-  factory _$$NexusCuentaImplCopyWith(
-    _$NexusCuentaImpl value,
-    $Res Function(_$NexusCuentaImpl) then,
-  ) = __$$NexusCuentaImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: 'NombreUsuario') String nombreUsuario,
-    @JsonKey(name: 'CorreoUniversitario') String correoUniversitario,
-    @JsonKey(name: 'AreasAcademicas')
-    List<NexusAreaAcademicaRel> areasAcademicas,
-  });
 }
 
-/// @nodoc
-class __$$NexusCuentaImplCopyWithImpl<$Res>
-    extends _$NexusCuentaCopyWithImpl<$Res, _$NexusCuentaImpl>
-    implements _$$NexusCuentaImplCopyWith<$Res> {
-  __$$NexusCuentaImplCopyWithImpl(
-    _$NexusCuentaImpl _value,
-    $Res Function(_$NexusCuentaImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of NexusCuenta
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? nombreUsuario = null,
-    Object? correoUniversitario = null,
-    Object? areasAcademicas = null,
-  }) {
-    return _then(
-      _$NexusCuentaImpl(
-        nombreUsuario: null == nombreUsuario
-            ? _value.nombreUsuario
-            : nombreUsuario // ignore: cast_nullable_to_non_nullable
-                  as String,
-        correoUniversitario: null == correoUniversitario
-            ? _value.correoUniversitario
-            : correoUniversitario // ignore: cast_nullable_to_non_nullable
-                  as String,
-        areasAcademicas: null == areasAcademicas
-            ? _value._areasAcademicas
-            : areasAcademicas // ignore: cast_nullable_to_non_nullable
-                  as List<NexusAreaAcademicaRel>,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [NexusCuenta].
+extension NexusCuentaPatterns on NexusCuenta {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _NexusCuenta value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _NexusCuenta() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _NexusCuenta value)  $default,){
+final _that = this;
+switch (_that) {
+case _NexusCuenta():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _NexusCuenta value)?  $default,){
+final _that = this;
+switch (_that) {
+case _NexusCuenta() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'NombreUsuario')  String nombreUsuario, @JsonKey(name: 'CorreoUniversitario')  String correoUniversitario, @JsonKey(name: 'AreasAcademicas')  List<NexusAreaAcademicaRel> areasAcademicas)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _NexusCuenta() when $default != null:
+return $default(_that.nombreUsuario,_that.correoUniversitario,_that.areasAcademicas);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'NombreUsuario')  String nombreUsuario, @JsonKey(name: 'CorreoUniversitario')  String correoUniversitario, @JsonKey(name: 'AreasAcademicas')  List<NexusAreaAcademicaRel> areasAcademicas)  $default,) {final _that = this;
+switch (_that) {
+case _NexusCuenta():
+return $default(_that.nombreUsuario,_that.correoUniversitario,_that.areasAcademicas);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'NombreUsuario')  String nombreUsuario, @JsonKey(name: 'CorreoUniversitario')  String correoUniversitario, @JsonKey(name: 'AreasAcademicas')  List<NexusAreaAcademicaRel> areasAcademicas)?  $default,) {final _that = this;
+switch (_that) {
+case _NexusCuenta() when $default != null:
+return $default(_that.nombreUsuario,_that.correoUniversitario,_that.areasAcademicas);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 
 @JsonSerializable(explicitToJson: true)
-class _$NexusCuentaImpl extends _NexusCuenta {
-  const _$NexusCuentaImpl({
-    @JsonKey(name: 'NombreUsuario') required this.nombreUsuario,
-    @JsonKey(name: 'CorreoUniversitario') required this.correoUniversitario,
-    @JsonKey(name: 'AreasAcademicas')
-    required final List<NexusAreaAcademicaRel> areasAcademicas,
-  }) : _areasAcademicas = areasAcademicas,
-       super._();
+class _NexusCuenta extends NexusCuenta {
+  const _NexusCuenta({@JsonKey(name: 'NombreUsuario') required this.nombreUsuario, @JsonKey(name: 'CorreoUniversitario') required this.correoUniversitario, @JsonKey(name: 'AreasAcademicas') required final  List<NexusAreaAcademicaRel> areasAcademicas}): _areasAcademicas = areasAcademicas,super._();
+  factory _NexusCuenta.fromJson(Map<String, dynamic> json) => _$NexusCuentaFromJson(json);
 
-  factory _$NexusCuentaImpl.fromJson(Map<String, dynamic> json) =>
-      _$$NexusCuentaImplFromJson(json);
-
-  @override
-  @JsonKey(name: 'NombreUsuario')
-  final String nombreUsuario;
-  @override
-  @JsonKey(name: 'CorreoUniversitario')
-  final String correoUniversitario;
-  final List<NexusAreaAcademicaRel> _areasAcademicas;
-  @override
-  @JsonKey(name: 'AreasAcademicas')
-  List<NexusAreaAcademicaRel> get areasAcademicas {
-    if (_areasAcademicas is EqualUnmodifiableListView) return _areasAcademicas;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_areasAcademicas);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$NexusCuentaImpl &&
-            (identical(other.nombreUsuario, nombreUsuario) ||
-                other.nombreUsuario == nombreUsuario) &&
-            (identical(other.correoUniversitario, correoUniversitario) ||
-                other.correoUniversitario == correoUniversitario) &&
-            const DeepCollectionEquality().equals(
-              other._areasAcademicas,
-              _areasAcademicas,
-            ));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    nombreUsuario,
-    correoUniversitario,
-    const DeepCollectionEquality().hash(_areasAcademicas),
-  );
-
-  /// Create a copy of NexusCuenta
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$NexusCuentaImplCopyWith<_$NexusCuentaImpl> get copyWith =>
-      __$$NexusCuentaImplCopyWithImpl<_$NexusCuentaImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$NexusCuentaImplToJson(this);
-  }
+@override@JsonKey(name: 'NombreUsuario') final  String nombreUsuario;
+@override@JsonKey(name: 'CorreoUniversitario') final  String correoUniversitario;
+ final  List<NexusAreaAcademicaRel> _areasAcademicas;
+@override@JsonKey(name: 'AreasAcademicas') List<NexusAreaAcademicaRel> get areasAcademicas {
+  if (_areasAcademicas is EqualUnmodifiableListView) return _areasAcademicas;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_areasAcademicas);
 }
 
-abstract class _NexusCuenta extends NexusCuenta {
-  const factory _NexusCuenta({
-    @JsonKey(name: 'NombreUsuario') required final String nombreUsuario,
-    @JsonKey(name: 'CorreoUniversitario')
-    required final String correoUniversitario,
-    @JsonKey(name: 'AreasAcademicas')
-    required final List<NexusAreaAcademicaRel> areasAcademicas,
-  }) = _$NexusCuentaImpl;
-  const _NexusCuenta._() : super._();
 
-  factory _NexusCuenta.fromJson(Map<String, dynamic> json) =
-      _$NexusCuentaImpl.fromJson;
+/// Create a copy of NexusCuenta
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$NexusCuentaCopyWith<_NexusCuenta> get copyWith => __$NexusCuentaCopyWithImpl<_NexusCuenta>(this, _$identity);
 
-  @override
-  @JsonKey(name: 'NombreUsuario')
-  String get nombreUsuario;
-  @override
-  @JsonKey(name: 'CorreoUniversitario')
-  String get correoUniversitario;
-  @override
-  @JsonKey(name: 'AreasAcademicas')
-  List<NexusAreaAcademicaRel> get areasAcademicas;
-
-  /// Create a copy of NexusCuenta
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$NexusCuentaImplCopyWith<_$NexusCuentaImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+Map<String, dynamic> toJson() {
+  return _$NexusCuentaToJson(this, );
 }
 
-NexusAreaAcademicaRel _$NexusAreaAcademicaRelFromJson(
-  Map<String, dynamic> json,
-) {
-  return _NexusAreaAcademicaRel.fromJson(json);
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NexusCuenta&&(identical(other.nombreUsuario, nombreUsuario) || other.nombreUsuario == nombreUsuario)&&(identical(other.correoUniversitario, correoUniversitario) || other.correoUniversitario == correoUniversitario)&&const DeepCollectionEquality().equals(other._areasAcademicas, _areasAcademicas));
 }
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,nombreUsuario,correoUniversitario,const DeepCollectionEquality().hash(_areasAcademicas));
+
+
+
+}
+
+/// @nodoc
+abstract mixin class _$NexusCuentaCopyWith<$Res> implements $NexusCuentaCopyWith<$Res> {
+  factory _$NexusCuentaCopyWith(_NexusCuenta value, $Res Function(_NexusCuenta) _then) = __$NexusCuentaCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'NombreUsuario') String nombreUsuario,@JsonKey(name: 'CorreoUniversitario') String correoUniversitario,@JsonKey(name: 'AreasAcademicas') List<NexusAreaAcademicaRel> areasAcademicas
+});
+
+
+
+
+}
+/// @nodoc
+class __$NexusCuentaCopyWithImpl<$Res>
+    implements _$NexusCuentaCopyWith<$Res> {
+  __$NexusCuentaCopyWithImpl(this._self, this._then);
+
+  final _NexusCuenta _self;
+  final $Res Function(_NexusCuenta) _then;
+
+/// Create a copy of NexusCuenta
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? nombreUsuario = null,Object? correoUniversitario = null,Object? areasAcademicas = null,}) {
+  return _then(_NexusCuenta(
+nombreUsuario: null == nombreUsuario ? _self.nombreUsuario : nombreUsuario // ignore: cast_nullable_to_non_nullable
+as String,correoUniversitario: null == correoUniversitario ? _self.correoUniversitario : correoUniversitario // ignore: cast_nullable_to_non_nullable
+as String,areasAcademicas: null == areasAcademicas ? _self._areasAcademicas : areasAcademicas // ignore: cast_nullable_to_non_nullable
+as List<NexusAreaAcademicaRel>,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$NexusAreaAcademicaRel {
-  @JsonKey(name: 'AreaAcademica')
-  NexusAreaAcademica get areaAcademica => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Roles')
-  List<NexusRol> get roles => throw _privateConstructorUsedError;
+
+@JsonKey(name: 'AreaAcademica') NexusAreaAcademica get areaAcademica;@JsonKey(name: 'Roles') List<NexusRol> get roles;
+/// Create a copy of NexusAreaAcademicaRel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$NexusAreaAcademicaRelCopyWith<NexusAreaAcademicaRel> get copyWith => _$NexusAreaAcademicaRelCopyWithImpl<NexusAreaAcademicaRel>(this as NexusAreaAcademicaRel, _$identity);
 
   /// Serializes this NexusAreaAcademicaRel to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of NexusAreaAcademicaRel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $NexusAreaAcademicaRelCopyWith<NexusAreaAcademicaRel> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NexusAreaAcademicaRel&&(identical(other.areaAcademica, areaAcademica) || other.areaAcademica == areaAcademica)&&const DeepCollectionEquality().equals(other.roles, roles));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,areaAcademica,const DeepCollectionEquality().hash(roles));
+
+
+
 }
 
 /// @nodoc
-abstract class $NexusAreaAcademicaRelCopyWith<$Res> {
-  factory $NexusAreaAcademicaRelCopyWith(
-    NexusAreaAcademicaRel value,
-    $Res Function(NexusAreaAcademicaRel) then,
-  ) = _$NexusAreaAcademicaRelCopyWithImpl<$Res, NexusAreaAcademicaRel>;
-  @useResult
-  $Res call({
-    @JsonKey(name: 'AreaAcademica') NexusAreaAcademica areaAcademica,
-    @JsonKey(name: 'Roles') List<NexusRol> roles,
-  });
+abstract mixin class $NexusAreaAcademicaRelCopyWith<$Res>  {
+  factory $NexusAreaAcademicaRelCopyWith(NexusAreaAcademicaRel value, $Res Function(NexusAreaAcademicaRel) _then) = _$NexusAreaAcademicaRelCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'AreaAcademica') NexusAreaAcademica areaAcademica,@JsonKey(name: 'Roles') List<NexusRol> roles
+});
 
-  $NexusAreaAcademicaCopyWith<$Res> get areaAcademica;
+
+$NexusAreaAcademicaCopyWith<$Res> get areaAcademica;
+
 }
-
 /// @nodoc
-class _$NexusAreaAcademicaRelCopyWithImpl<
-  $Res,
-  $Val extends NexusAreaAcademicaRel
->
+class _$NexusAreaAcademicaRelCopyWithImpl<$Res>
     implements $NexusAreaAcademicaRelCopyWith<$Res> {
-  _$NexusAreaAcademicaRelCopyWithImpl(this._value, this._then);
+  _$NexusAreaAcademicaRelCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final NexusAreaAcademicaRel _self;
+  final $Res Function(NexusAreaAcademicaRel) _then;
 
-  /// Create a copy of NexusAreaAcademicaRel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? areaAcademica = null, Object? roles = null}) {
-    return _then(
-      _value.copyWith(
-            areaAcademica: null == areaAcademica
-                ? _value.areaAcademica
-                : areaAcademica // ignore: cast_nullable_to_non_nullable
-                      as NexusAreaAcademica,
-            roles: null == roles
-                ? _value.roles
-                : roles // ignore: cast_nullable_to_non_nullable
-                      as List<NexusRol>,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of NexusAreaAcademicaRel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $NexusAreaAcademicaCopyWith<$Res> get areaAcademica {
-    return $NexusAreaAcademicaCopyWith<$Res>(_value.areaAcademica, (value) {
-      return _then(_value.copyWith(areaAcademica: value) as $Val);
-    });
-  }
+/// Create a copy of NexusAreaAcademicaRel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? areaAcademica = null,Object? roles = null,}) {
+  return _then(_self.copyWith(
+areaAcademica: null == areaAcademica ? _self.areaAcademica : areaAcademica // ignore: cast_nullable_to_non_nullable
+as NexusAreaAcademica,roles: null == roles ? _self.roles : roles // ignore: cast_nullable_to_non_nullable
+as List<NexusRol>,
+  ));
 }
-
-/// @nodoc
-abstract class _$$NexusAreaAcademicaRelImplCopyWith<$Res>
-    implements $NexusAreaAcademicaRelCopyWith<$Res> {
-  factory _$$NexusAreaAcademicaRelImplCopyWith(
-    _$NexusAreaAcademicaRelImpl value,
-    $Res Function(_$NexusAreaAcademicaRelImpl) then,
-  ) = __$$NexusAreaAcademicaRelImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: 'AreaAcademica') NexusAreaAcademica areaAcademica,
-    @JsonKey(name: 'Roles') List<NexusRol> roles,
+/// Create a copy of NexusAreaAcademicaRel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NexusAreaAcademicaCopyWith<$Res> get areaAcademica {
+  
+  return $NexusAreaAcademicaCopyWith<$Res>(_self.areaAcademica, (value) {
+    return _then(_self.copyWith(areaAcademica: value));
   });
-
-  @override
-  $NexusAreaAcademicaCopyWith<$Res> get areaAcademica;
+}
 }
 
-/// @nodoc
-class __$$NexusAreaAcademicaRelImplCopyWithImpl<$Res>
-    extends
-        _$NexusAreaAcademicaRelCopyWithImpl<$Res, _$NexusAreaAcademicaRelImpl>
-    implements _$$NexusAreaAcademicaRelImplCopyWith<$Res> {
-  __$$NexusAreaAcademicaRelImplCopyWithImpl(
-    _$NexusAreaAcademicaRelImpl _value,
-    $Res Function(_$NexusAreaAcademicaRelImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of NexusAreaAcademicaRel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? areaAcademica = null, Object? roles = null}) {
-    return _then(
-      _$NexusAreaAcademicaRelImpl(
-        areaAcademica: null == areaAcademica
-            ? _value.areaAcademica
-            : areaAcademica // ignore: cast_nullable_to_non_nullable
-                  as NexusAreaAcademica,
-        roles: null == roles
-            ? _value._roles
-            : roles // ignore: cast_nullable_to_non_nullable
-                  as List<NexusRol>,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [NexusAreaAcademicaRel].
+extension NexusAreaAcademicaRelPatterns on NexusAreaAcademicaRel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _NexusAreaAcademicaRel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _NexusAreaAcademicaRel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _NexusAreaAcademicaRel value)  $default,){
+final _that = this;
+switch (_that) {
+case _NexusAreaAcademicaRel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _NexusAreaAcademicaRel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _NexusAreaAcademicaRel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'AreaAcademica')  NexusAreaAcademica areaAcademica, @JsonKey(name: 'Roles')  List<NexusRol> roles)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _NexusAreaAcademicaRel() when $default != null:
+return $default(_that.areaAcademica,_that.roles);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'AreaAcademica')  NexusAreaAcademica areaAcademica, @JsonKey(name: 'Roles')  List<NexusRol> roles)  $default,) {final _that = this;
+switch (_that) {
+case _NexusAreaAcademicaRel():
+return $default(_that.areaAcademica,_that.roles);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'AreaAcademica')  NexusAreaAcademica areaAcademica, @JsonKey(name: 'Roles')  List<NexusRol> roles)?  $default,) {final _that = this;
+switch (_that) {
+case _NexusAreaAcademicaRel() when $default != null:
+return $default(_that.areaAcademica,_that.roles);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 
 @JsonSerializable(explicitToJson: true)
-class _$NexusAreaAcademicaRelImpl extends _NexusAreaAcademicaRel {
-  const _$NexusAreaAcademicaRelImpl({
-    @JsonKey(name: 'AreaAcademica') required this.areaAcademica,
-    @JsonKey(name: 'Roles') required final List<NexusRol> roles,
-  }) : _roles = roles,
-       super._();
+class _NexusAreaAcademicaRel extends NexusAreaAcademicaRel {
+  const _NexusAreaAcademicaRel({@JsonKey(name: 'AreaAcademica') required this.areaAcademica, @JsonKey(name: 'Roles') required final  List<NexusRol> roles}): _roles = roles,super._();
+  factory _NexusAreaAcademicaRel.fromJson(Map<String, dynamic> json) => _$NexusAreaAcademicaRelFromJson(json);
 
-  factory _$NexusAreaAcademicaRelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$NexusAreaAcademicaRelImplFromJson(json);
-
-  @override
-  @JsonKey(name: 'AreaAcademica')
-  final NexusAreaAcademica areaAcademica;
-  final List<NexusRol> _roles;
-  @override
-  @JsonKey(name: 'Roles')
-  List<NexusRol> get roles {
-    if (_roles is EqualUnmodifiableListView) return _roles;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_roles);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$NexusAreaAcademicaRelImpl &&
-            (identical(other.areaAcademica, areaAcademica) ||
-                other.areaAcademica == areaAcademica) &&
-            const DeepCollectionEquality().equals(other._roles, _roles));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    areaAcademica,
-    const DeepCollectionEquality().hash(_roles),
-  );
-
-  /// Create a copy of NexusAreaAcademicaRel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$NexusAreaAcademicaRelImplCopyWith<_$NexusAreaAcademicaRelImpl>
-  get copyWith =>
-      __$$NexusAreaAcademicaRelImplCopyWithImpl<_$NexusAreaAcademicaRelImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$NexusAreaAcademicaRelImplToJson(this);
-  }
+@override@JsonKey(name: 'AreaAcademica') final  NexusAreaAcademica areaAcademica;
+ final  List<NexusRol> _roles;
+@override@JsonKey(name: 'Roles') List<NexusRol> get roles {
+  if (_roles is EqualUnmodifiableListView) return _roles;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_roles);
 }
 
-abstract class _NexusAreaAcademicaRel extends NexusAreaAcademicaRel {
-  const factory _NexusAreaAcademicaRel({
-    @JsonKey(name: 'AreaAcademica')
-    required final NexusAreaAcademica areaAcademica,
-    @JsonKey(name: 'Roles') required final List<NexusRol> roles,
-  }) = _$NexusAreaAcademicaRelImpl;
-  const _NexusAreaAcademicaRel._() : super._();
 
-  factory _NexusAreaAcademicaRel.fromJson(Map<String, dynamic> json) =
-      _$NexusAreaAcademicaRelImpl.fromJson;
+/// Create a copy of NexusAreaAcademicaRel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$NexusAreaAcademicaRelCopyWith<_NexusAreaAcademicaRel> get copyWith => __$NexusAreaAcademicaRelCopyWithImpl<_NexusAreaAcademicaRel>(this, _$identity);
 
-  @override
-  @JsonKey(name: 'AreaAcademica')
-  NexusAreaAcademica get areaAcademica;
-  @override
-  @JsonKey(name: 'Roles')
-  List<NexusRol> get roles;
-
-  /// Create a copy of NexusAreaAcademicaRel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$NexusAreaAcademicaRelImplCopyWith<_$NexusAreaAcademicaRelImpl>
-  get copyWith => throw _privateConstructorUsedError;
+@override
+Map<String, dynamic> toJson() {
+  return _$NexusAreaAcademicaRelToJson(this, );
 }
 
-NexusAreaAcademica _$NexusAreaAcademicaFromJson(Map<String, dynamic> json) {
-  return _NexusAreaAcademica.fromJson(json);
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NexusAreaAcademicaRel&&(identical(other.areaAcademica, areaAcademica) || other.areaAcademica == areaAcademica)&&const DeepCollectionEquality().equals(other._roles, _roles));
 }
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,areaAcademica,const DeepCollectionEquality().hash(_roles));
+
+
+
+}
+
+/// @nodoc
+abstract mixin class _$NexusAreaAcademicaRelCopyWith<$Res> implements $NexusAreaAcademicaRelCopyWith<$Res> {
+  factory _$NexusAreaAcademicaRelCopyWith(_NexusAreaAcademicaRel value, $Res Function(_NexusAreaAcademicaRel) _then) = __$NexusAreaAcademicaRelCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'AreaAcademica') NexusAreaAcademica areaAcademica,@JsonKey(name: 'Roles') List<NexusRol> roles
+});
+
+
+@override $NexusAreaAcademicaCopyWith<$Res> get areaAcademica;
+
+}
+/// @nodoc
+class __$NexusAreaAcademicaRelCopyWithImpl<$Res>
+    implements _$NexusAreaAcademicaRelCopyWith<$Res> {
+  __$NexusAreaAcademicaRelCopyWithImpl(this._self, this._then);
+
+  final _NexusAreaAcademicaRel _self;
+  final $Res Function(_NexusAreaAcademicaRel) _then;
+
+/// Create a copy of NexusAreaAcademicaRel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? areaAcademica = null,Object? roles = null,}) {
+  return _then(_NexusAreaAcademicaRel(
+areaAcademica: null == areaAcademica ? _self.areaAcademica : areaAcademica // ignore: cast_nullable_to_non_nullable
+as NexusAreaAcademica,roles: null == roles ? _self._roles : roles // ignore: cast_nullable_to_non_nullable
+as List<NexusRol>,
+  ));
+}
+
+/// Create a copy of NexusAreaAcademicaRel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NexusAreaAcademicaCopyWith<$Res> get areaAcademica {
+  
+  return $NexusAreaAcademicaCopyWith<$Res>(_self.areaAcademica, (value) {
+    return _then(_self.copyWith(areaAcademica: value));
+  });
+}
+}
+
 
 /// @nodoc
 mixin _$NexusAreaAcademica {
-  @JsonKey(name: 'AreaAcademicaId')
-  int get areaAcademicaId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Nombre')
-  String get nombre => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Dependencia')
-  NexusDependencia get dependencia => throw _privateConstructorUsedError;
-  @JsonKey(name: 'NivelAcademico')
-  NexusNivelAcademico get nivelAcademico => throw _privateConstructorUsedError;
+
+@JsonKey(name: 'AreaAcademicaId') int get areaAcademicaId;@JsonKey(name: 'Nombre') String get nombre;@JsonKey(name: 'Dependencia') NexusDependencia get dependencia;@JsonKey(name: 'NivelAcademico') NexusNivelAcademico get nivelAcademico;
+/// Create a copy of NexusAreaAcademica
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$NexusAreaAcademicaCopyWith<NexusAreaAcademica> get copyWith => _$NexusAreaAcademicaCopyWithImpl<NexusAreaAcademica>(this as NexusAreaAcademica, _$identity);
 
   /// Serializes this NexusAreaAcademica to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of NexusAreaAcademica
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $NexusAreaAcademicaCopyWith<NexusAreaAcademica> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NexusAreaAcademica&&(identical(other.areaAcademicaId, areaAcademicaId) || other.areaAcademicaId == areaAcademicaId)&&(identical(other.nombre, nombre) || other.nombre == nombre)&&(identical(other.dependencia, dependencia) || other.dependencia == dependencia)&&(identical(other.nivelAcademico, nivelAcademico) || other.nivelAcademico == nivelAcademico));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,areaAcademicaId,nombre,dependencia,nivelAcademico);
+
+
+
 }
 
 /// @nodoc
-abstract class $NexusAreaAcademicaCopyWith<$Res> {
-  factory $NexusAreaAcademicaCopyWith(
-    NexusAreaAcademica value,
-    $Res Function(NexusAreaAcademica) then,
-  ) = _$NexusAreaAcademicaCopyWithImpl<$Res, NexusAreaAcademica>;
-  @useResult
-  $Res call({
-    @JsonKey(name: 'AreaAcademicaId') int areaAcademicaId,
-    @JsonKey(name: 'Nombre') String nombre,
-    @JsonKey(name: 'Dependencia') NexusDependencia dependencia,
-    @JsonKey(name: 'NivelAcademico') NexusNivelAcademico nivelAcademico,
-  });
+abstract mixin class $NexusAreaAcademicaCopyWith<$Res>  {
+  factory $NexusAreaAcademicaCopyWith(NexusAreaAcademica value, $Res Function(NexusAreaAcademica) _then) = _$NexusAreaAcademicaCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'AreaAcademicaId') int areaAcademicaId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'Dependencia') NexusDependencia dependencia,@JsonKey(name: 'NivelAcademico') NexusNivelAcademico nivelAcademico
+});
 
-  $NexusDependenciaCopyWith<$Res> get dependencia;
-  $NexusNivelAcademicoCopyWith<$Res> get nivelAcademico;
+
+$NexusDependenciaCopyWith<$Res> get dependencia;$NexusNivelAcademicoCopyWith<$Res> get nivelAcademico;
+
 }
-
 /// @nodoc
-class _$NexusAreaAcademicaCopyWithImpl<$Res, $Val extends NexusAreaAcademica>
+class _$NexusAreaAcademicaCopyWithImpl<$Res>
     implements $NexusAreaAcademicaCopyWith<$Res> {
-  _$NexusAreaAcademicaCopyWithImpl(this._value, this._then);
+  _$NexusAreaAcademicaCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final NexusAreaAcademica _self;
+  final $Res Function(NexusAreaAcademica) _then;
 
-  /// Create a copy of NexusAreaAcademica
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? areaAcademicaId = null,
-    Object? nombre = null,
-    Object? dependencia = null,
-    Object? nivelAcademico = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            areaAcademicaId: null == areaAcademicaId
-                ? _value.areaAcademicaId
-                : areaAcademicaId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            nombre: null == nombre
-                ? _value.nombre
-                : nombre // ignore: cast_nullable_to_non_nullable
-                      as String,
-            dependencia: null == dependencia
-                ? _value.dependencia
-                : dependencia // ignore: cast_nullable_to_non_nullable
-                      as NexusDependencia,
-            nivelAcademico: null == nivelAcademico
-                ? _value.nivelAcademico
-                : nivelAcademico // ignore: cast_nullable_to_non_nullable
-                      as NexusNivelAcademico,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of NexusAreaAcademica
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $NexusDependenciaCopyWith<$Res> get dependencia {
-    return $NexusDependenciaCopyWith<$Res>(_value.dependencia, (value) {
-      return _then(_value.copyWith(dependencia: value) as $Val);
-    });
-  }
-
-  /// Create a copy of NexusAreaAcademica
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $NexusNivelAcademicoCopyWith<$Res> get nivelAcademico {
-    return $NexusNivelAcademicoCopyWith<$Res>(_value.nivelAcademico, (value) {
-      return _then(_value.copyWith(nivelAcademico: value) as $Val);
-    });
-  }
+/// Create a copy of NexusAreaAcademica
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? areaAcademicaId = null,Object? nombre = null,Object? dependencia = null,Object? nivelAcademico = null,}) {
+  return _then(_self.copyWith(
+areaAcademicaId: null == areaAcademicaId ? _self.areaAcademicaId : areaAcademicaId // ignore: cast_nullable_to_non_nullable
+as int,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
+as String,dependencia: null == dependencia ? _self.dependencia : dependencia // ignore: cast_nullable_to_non_nullable
+as NexusDependencia,nivelAcademico: null == nivelAcademico ? _self.nivelAcademico : nivelAcademico // ignore: cast_nullable_to_non_nullable
+as NexusNivelAcademico,
+  ));
 }
-
-/// @nodoc
-abstract class _$$NexusAreaAcademicaImplCopyWith<$Res>
-    implements $NexusAreaAcademicaCopyWith<$Res> {
-  factory _$$NexusAreaAcademicaImplCopyWith(
-    _$NexusAreaAcademicaImpl value,
-    $Res Function(_$NexusAreaAcademicaImpl) then,
-  ) = __$$NexusAreaAcademicaImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: 'AreaAcademicaId') int areaAcademicaId,
-    @JsonKey(name: 'Nombre') String nombre,
-    @JsonKey(name: 'Dependencia') NexusDependencia dependencia,
-    @JsonKey(name: 'NivelAcademico') NexusNivelAcademico nivelAcademico,
+/// Create a copy of NexusAreaAcademica
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NexusDependenciaCopyWith<$Res> get dependencia {
+  
+  return $NexusDependenciaCopyWith<$Res>(_self.dependencia, (value) {
+    return _then(_self.copyWith(dependencia: value));
   });
-
-  @override
-  $NexusDependenciaCopyWith<$Res> get dependencia;
-  @override
-  $NexusNivelAcademicoCopyWith<$Res> get nivelAcademico;
+}/// Create a copy of NexusAreaAcademica
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NexusNivelAcademicoCopyWith<$Res> get nivelAcademico {
+  
+  return $NexusNivelAcademicoCopyWith<$Res>(_self.nivelAcademico, (value) {
+    return _then(_self.copyWith(nivelAcademico: value));
+  });
+}
 }
 
-/// @nodoc
-class __$$NexusAreaAcademicaImplCopyWithImpl<$Res>
-    extends _$NexusAreaAcademicaCopyWithImpl<$Res, _$NexusAreaAcademicaImpl>
-    implements _$$NexusAreaAcademicaImplCopyWith<$Res> {
-  __$$NexusAreaAcademicaImplCopyWithImpl(
-    _$NexusAreaAcademicaImpl _value,
-    $Res Function(_$NexusAreaAcademicaImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of NexusAreaAcademica
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? areaAcademicaId = null,
-    Object? nombre = null,
-    Object? dependencia = null,
-    Object? nivelAcademico = null,
-  }) {
-    return _then(
-      _$NexusAreaAcademicaImpl(
-        areaAcademicaId: null == areaAcademicaId
-            ? _value.areaAcademicaId
-            : areaAcademicaId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        nombre: null == nombre
-            ? _value.nombre
-            : nombre // ignore: cast_nullable_to_non_nullable
-                  as String,
-        dependencia: null == dependencia
-            ? _value.dependencia
-            : dependencia // ignore: cast_nullable_to_non_nullable
-                  as NexusDependencia,
-        nivelAcademico: null == nivelAcademico
-            ? _value.nivelAcademico
-            : nivelAcademico // ignore: cast_nullable_to_non_nullable
-                  as NexusNivelAcademico,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [NexusAreaAcademica].
+extension NexusAreaAcademicaPatterns on NexusAreaAcademica {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _NexusAreaAcademica value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _NexusAreaAcademica() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _NexusAreaAcademica value)  $default,){
+final _that = this;
+switch (_that) {
+case _NexusAreaAcademica():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _NexusAreaAcademica value)?  $default,){
+final _that = this;
+switch (_that) {
+case _NexusAreaAcademica() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'AreaAcademicaId')  int areaAcademicaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'Dependencia')  NexusDependencia dependencia, @JsonKey(name: 'NivelAcademico')  NexusNivelAcademico nivelAcademico)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _NexusAreaAcademica() when $default != null:
+return $default(_that.areaAcademicaId,_that.nombre,_that.dependencia,_that.nivelAcademico);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'AreaAcademicaId')  int areaAcademicaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'Dependencia')  NexusDependencia dependencia, @JsonKey(name: 'NivelAcademico')  NexusNivelAcademico nivelAcademico)  $default,) {final _that = this;
+switch (_that) {
+case _NexusAreaAcademica():
+return $default(_that.areaAcademicaId,_that.nombre,_that.dependencia,_that.nivelAcademico);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'AreaAcademicaId')  int areaAcademicaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'Dependencia')  NexusDependencia dependencia, @JsonKey(name: 'NivelAcademico')  NexusNivelAcademico nivelAcademico)?  $default,) {final _that = this;
+switch (_that) {
+case _NexusAreaAcademica() when $default != null:
+return $default(_that.areaAcademicaId,_that.nombre,_that.dependencia,_that.nivelAcademico);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 
 @JsonSerializable(explicitToJson: true)
-class _$NexusAreaAcademicaImpl extends _NexusAreaAcademica {
-  const _$NexusAreaAcademicaImpl({
-    @JsonKey(name: 'AreaAcademicaId') required this.areaAcademicaId,
-    @JsonKey(name: 'Nombre') required this.nombre,
-    @JsonKey(name: 'Dependencia') required this.dependencia,
-    @JsonKey(name: 'NivelAcademico') required this.nivelAcademico,
-  }) : super._();
+class _NexusAreaAcademica extends NexusAreaAcademica {
+  const _NexusAreaAcademica({@JsonKey(name: 'AreaAcademicaId') required this.areaAcademicaId, @JsonKey(name: 'Nombre') required this.nombre, @JsonKey(name: 'Dependencia') required this.dependencia, @JsonKey(name: 'NivelAcademico') required this.nivelAcademico}): super._();
+  factory _NexusAreaAcademica.fromJson(Map<String, dynamic> json) => _$NexusAreaAcademicaFromJson(json);
 
-  factory _$NexusAreaAcademicaImpl.fromJson(Map<String, dynamic> json) =>
-      _$$NexusAreaAcademicaImplFromJson(json);
+@override@JsonKey(name: 'AreaAcademicaId') final  int areaAcademicaId;
+@override@JsonKey(name: 'Nombre') final  String nombre;
+@override@JsonKey(name: 'Dependencia') final  NexusDependencia dependencia;
+@override@JsonKey(name: 'NivelAcademico') final  NexusNivelAcademico nivelAcademico;
 
-  @override
-  @JsonKey(name: 'AreaAcademicaId')
-  final int areaAcademicaId;
-  @override
-  @JsonKey(name: 'Nombre')
-  final String nombre;
-  @override
-  @JsonKey(name: 'Dependencia')
-  final NexusDependencia dependencia;
-  @override
-  @JsonKey(name: 'NivelAcademico')
-  final NexusNivelAcademico nivelAcademico;
+/// Create a copy of NexusAreaAcademica
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$NexusAreaAcademicaCopyWith<_NexusAreaAcademica> get copyWith => __$NexusAreaAcademicaCopyWithImpl<_NexusAreaAcademica>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$NexusAreaAcademicaImpl &&
-            (identical(other.areaAcademicaId, areaAcademicaId) ||
-                other.areaAcademicaId == areaAcademicaId) &&
-            (identical(other.nombre, nombre) || other.nombre == nombre) &&
-            (identical(other.dependencia, dependencia) ||
-                other.dependencia == dependencia) &&
-            (identical(other.nivelAcademico, nivelAcademico) ||
-                other.nivelAcademico == nivelAcademico));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    areaAcademicaId,
-    nombre,
-    dependencia,
-    nivelAcademico,
-  );
-
-  /// Create a copy of NexusAreaAcademica
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$NexusAreaAcademicaImplCopyWith<_$NexusAreaAcademicaImpl> get copyWith =>
-      __$$NexusAreaAcademicaImplCopyWithImpl<_$NexusAreaAcademicaImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$NexusAreaAcademicaImplToJson(this);
-  }
+@override
+Map<String, dynamic> toJson() {
+  return _$NexusAreaAcademicaToJson(this, );
 }
 
-abstract class _NexusAreaAcademica extends NexusAreaAcademica {
-  const factory _NexusAreaAcademica({
-    @JsonKey(name: 'AreaAcademicaId') required final int areaAcademicaId,
-    @JsonKey(name: 'Nombre') required final String nombre,
-    @JsonKey(name: 'Dependencia') required final NexusDependencia dependencia,
-    @JsonKey(name: 'NivelAcademico')
-    required final NexusNivelAcademico nivelAcademico,
-  }) = _$NexusAreaAcademicaImpl;
-  const _NexusAreaAcademica._() : super._();
-
-  factory _NexusAreaAcademica.fromJson(Map<String, dynamic> json) =
-      _$NexusAreaAcademicaImpl.fromJson;
-
-  @override
-  @JsonKey(name: 'AreaAcademicaId')
-  int get areaAcademicaId;
-  @override
-  @JsonKey(name: 'Nombre')
-  String get nombre;
-  @override
-  @JsonKey(name: 'Dependencia')
-  NexusDependencia get dependencia;
-  @override
-  @JsonKey(name: 'NivelAcademico')
-  NexusNivelAcademico get nivelAcademico;
-
-  /// Create a copy of NexusAreaAcademica
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$NexusAreaAcademicaImplCopyWith<_$NexusAreaAcademicaImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NexusAreaAcademica&&(identical(other.areaAcademicaId, areaAcademicaId) || other.areaAcademicaId == areaAcademicaId)&&(identical(other.nombre, nombre) || other.nombre == nombre)&&(identical(other.dependencia, dependencia) || other.dependencia == dependencia)&&(identical(other.nivelAcademico, nivelAcademico) || other.nivelAcademico == nivelAcademico));
 }
 
-NexusDependencia _$NexusDependenciaFromJson(Map<String, dynamic> json) {
-  return _NexusDependencia.fromJson(json);
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,areaAcademicaId,nombre,dependencia,nivelAcademico);
+
+
+
 }
+
+/// @nodoc
+abstract mixin class _$NexusAreaAcademicaCopyWith<$Res> implements $NexusAreaAcademicaCopyWith<$Res> {
+  factory _$NexusAreaAcademicaCopyWith(_NexusAreaAcademica value, $Res Function(_NexusAreaAcademica) _then) = __$NexusAreaAcademicaCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'AreaAcademicaId') int areaAcademicaId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'Dependencia') NexusDependencia dependencia,@JsonKey(name: 'NivelAcademico') NexusNivelAcademico nivelAcademico
+});
+
+
+@override $NexusDependenciaCopyWith<$Res> get dependencia;@override $NexusNivelAcademicoCopyWith<$Res> get nivelAcademico;
+
+}
+/// @nodoc
+class __$NexusAreaAcademicaCopyWithImpl<$Res>
+    implements _$NexusAreaAcademicaCopyWith<$Res> {
+  __$NexusAreaAcademicaCopyWithImpl(this._self, this._then);
+
+  final _NexusAreaAcademica _self;
+  final $Res Function(_NexusAreaAcademica) _then;
+
+/// Create a copy of NexusAreaAcademica
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? areaAcademicaId = null,Object? nombre = null,Object? dependencia = null,Object? nivelAcademico = null,}) {
+  return _then(_NexusAreaAcademica(
+areaAcademicaId: null == areaAcademicaId ? _self.areaAcademicaId : areaAcademicaId // ignore: cast_nullable_to_non_nullable
+as int,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
+as String,dependencia: null == dependencia ? _self.dependencia : dependencia // ignore: cast_nullable_to_non_nullable
+as NexusDependencia,nivelAcademico: null == nivelAcademico ? _self.nivelAcademico : nivelAcademico // ignore: cast_nullable_to_non_nullable
+as NexusNivelAcademico,
+  ));
+}
+
+/// Create a copy of NexusAreaAcademica
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NexusDependenciaCopyWith<$Res> get dependencia {
+  
+  return $NexusDependenciaCopyWith<$Res>(_self.dependencia, (value) {
+    return _then(_self.copyWith(dependencia: value));
+  });
+}/// Create a copy of NexusAreaAcademica
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NexusNivelAcademicoCopyWith<$Res> get nivelAcademico {
+  
+  return $NexusNivelAcademicoCopyWith<$Res>(_self.nivelAcademico, (value) {
+    return _then(_self.copyWith(nivelAcademico: value));
+  });
+}
+}
+
 
 /// @nodoc
 mixin _$NexusDependencia {
-  @JsonKey(name: 'DependenciaId')
-  int get dependenciaId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Nombre')
-  String get nombre => throw _privateConstructorUsedError;
-  @JsonKey(name: 'NombreCorto')
-  String get nombreCorto => throw _privateConstructorUsedError;
+
+@JsonKey(name: 'DependenciaId') int get dependenciaId;@JsonKey(name: 'Nombre') String get nombre;@JsonKey(name: 'NombreCorto') String get nombreCorto;
+/// Create a copy of NexusDependencia
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$NexusDependenciaCopyWith<NexusDependencia> get copyWith => _$NexusDependenciaCopyWithImpl<NexusDependencia>(this as NexusDependencia, _$identity);
 
   /// Serializes this NexusDependencia to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of NexusDependencia
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $NexusDependenciaCopyWith<NexusDependencia> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NexusDependencia&&(identical(other.dependenciaId, dependenciaId) || other.dependenciaId == dependenciaId)&&(identical(other.nombre, nombre) || other.nombre == nombre)&&(identical(other.nombreCorto, nombreCorto) || other.nombreCorto == nombreCorto));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,dependenciaId,nombre,nombreCorto);
+
+
+
 }
 
 /// @nodoc
-abstract class $NexusDependenciaCopyWith<$Res> {
-  factory $NexusDependenciaCopyWith(
-    NexusDependencia value,
-    $Res Function(NexusDependencia) then,
-  ) = _$NexusDependenciaCopyWithImpl<$Res, NexusDependencia>;
-  @useResult
-  $Res call({
-    @JsonKey(name: 'DependenciaId') int dependenciaId,
-    @JsonKey(name: 'Nombre') String nombre,
-    @JsonKey(name: 'NombreCorto') String nombreCorto,
-  });
-}
+abstract mixin class $NexusDependenciaCopyWith<$Res>  {
+  factory $NexusDependenciaCopyWith(NexusDependencia value, $Res Function(NexusDependencia) _then) = _$NexusDependenciaCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'DependenciaId') int dependenciaId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'NombreCorto') String nombreCorto
+});
 
+
+
+
+}
 /// @nodoc
-class _$NexusDependenciaCopyWithImpl<$Res, $Val extends NexusDependencia>
+class _$NexusDependenciaCopyWithImpl<$Res>
     implements $NexusDependenciaCopyWith<$Res> {
-  _$NexusDependenciaCopyWithImpl(this._value, this._then);
+  _$NexusDependenciaCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final NexusDependencia _self;
+  final $Res Function(NexusDependencia) _then;
 
-  /// Create a copy of NexusDependencia
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? dependenciaId = null,
-    Object? nombre = null,
-    Object? nombreCorto = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            dependenciaId: null == dependenciaId
-                ? _value.dependenciaId
-                : dependenciaId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            nombre: null == nombre
-                ? _value.nombre
-                : nombre // ignore: cast_nullable_to_non_nullable
-                      as String,
-            nombreCorto: null == nombreCorto
-                ? _value.nombreCorto
-                : nombreCorto // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of NexusDependencia
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? dependenciaId = null,Object? nombre = null,Object? nombreCorto = null,}) {
+  return _then(_self.copyWith(
+dependenciaId: null == dependenciaId ? _self.dependenciaId : dependenciaId // ignore: cast_nullable_to_non_nullable
+as int,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
+as String,nombreCorto: null == nombreCorto ? _self.nombreCorto : nombreCorto // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$NexusDependenciaImplCopyWith<$Res>
-    implements $NexusDependenciaCopyWith<$Res> {
-  factory _$$NexusDependenciaImplCopyWith(
-    _$NexusDependenciaImpl value,
-    $Res Function(_$NexusDependenciaImpl) then,
-  ) = __$$NexusDependenciaImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: 'DependenciaId') int dependenciaId,
-    @JsonKey(name: 'Nombre') String nombre,
-    @JsonKey(name: 'NombreCorto') String nombreCorto,
-  });
 }
 
-/// @nodoc
-class __$$NexusDependenciaImplCopyWithImpl<$Res>
-    extends _$NexusDependenciaCopyWithImpl<$Res, _$NexusDependenciaImpl>
-    implements _$$NexusDependenciaImplCopyWith<$Res> {
-  __$$NexusDependenciaImplCopyWithImpl(
-    _$NexusDependenciaImpl _value,
-    $Res Function(_$NexusDependenciaImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of NexusDependencia
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? dependenciaId = null,
-    Object? nombre = null,
-    Object? nombreCorto = null,
-  }) {
-    return _then(
-      _$NexusDependenciaImpl(
-        dependenciaId: null == dependenciaId
-            ? _value.dependenciaId
-            : dependenciaId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        nombre: null == nombre
-            ? _value.nombre
-            : nombre // ignore: cast_nullable_to_non_nullable
-                  as String,
-        nombreCorto: null == nombreCorto
-            ? _value.nombreCorto
-            : nombreCorto // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [NexusDependencia].
+extension NexusDependenciaPatterns on NexusDependencia {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _NexusDependencia value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _NexusDependencia() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _NexusDependencia value)  $default,){
+final _that = this;
+switch (_that) {
+case _NexusDependencia():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _NexusDependencia value)?  $default,){
+final _that = this;
+switch (_that) {
+case _NexusDependencia() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'DependenciaId')  int dependenciaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'NombreCorto')  String nombreCorto)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _NexusDependencia() when $default != null:
+return $default(_that.dependenciaId,_that.nombre,_that.nombreCorto);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'DependenciaId')  int dependenciaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'NombreCorto')  String nombreCorto)  $default,) {final _that = this;
+switch (_that) {
+case _NexusDependencia():
+return $default(_that.dependenciaId,_that.nombre,_that.nombreCorto);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'DependenciaId')  int dependenciaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'NombreCorto')  String nombreCorto)?  $default,) {final _that = this;
+switch (_that) {
+case _NexusDependencia() when $default != null:
+return $default(_that.dependenciaId,_that.nombre,_that.nombreCorto);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 
 @JsonSerializable(explicitToJson: true)
-class _$NexusDependenciaImpl extends _NexusDependencia {
-  const _$NexusDependenciaImpl({
-    @JsonKey(name: 'DependenciaId') required this.dependenciaId,
-    @JsonKey(name: 'Nombre') required this.nombre,
-    @JsonKey(name: 'NombreCorto') required this.nombreCorto,
-  }) : super._();
+class _NexusDependencia extends NexusDependencia {
+  const _NexusDependencia({@JsonKey(name: 'DependenciaId') required this.dependenciaId, @JsonKey(name: 'Nombre') required this.nombre, @JsonKey(name: 'NombreCorto') required this.nombreCorto}): super._();
+  factory _NexusDependencia.fromJson(Map<String, dynamic> json) => _$NexusDependenciaFromJson(json);
 
-  factory _$NexusDependenciaImpl.fromJson(Map<String, dynamic> json) =>
-      _$$NexusDependenciaImplFromJson(json);
+@override@JsonKey(name: 'DependenciaId') final  int dependenciaId;
+@override@JsonKey(name: 'Nombre') final  String nombre;
+@override@JsonKey(name: 'NombreCorto') final  String nombreCorto;
 
-  @override
-  @JsonKey(name: 'DependenciaId')
-  final int dependenciaId;
-  @override
-  @JsonKey(name: 'Nombre')
-  final String nombre;
-  @override
-  @JsonKey(name: 'NombreCorto')
-  final String nombreCorto;
+/// Create a copy of NexusDependencia
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$NexusDependenciaCopyWith<_NexusDependencia> get copyWith => __$NexusDependenciaCopyWithImpl<_NexusDependencia>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$NexusDependenciaImpl &&
-            (identical(other.dependenciaId, dependenciaId) ||
-                other.dependenciaId == dependenciaId) &&
-            (identical(other.nombre, nombre) || other.nombre == nombre) &&
-            (identical(other.nombreCorto, nombreCorto) ||
-                other.nombreCorto == nombreCorto));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, dependenciaId, nombre, nombreCorto);
-
-  /// Create a copy of NexusDependencia
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$NexusDependenciaImplCopyWith<_$NexusDependenciaImpl> get copyWith =>
-      __$$NexusDependenciaImplCopyWithImpl<_$NexusDependenciaImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$NexusDependenciaImplToJson(this);
-  }
+@override
+Map<String, dynamic> toJson() {
+  return _$NexusDependenciaToJson(this, );
 }
 
-abstract class _NexusDependencia extends NexusDependencia {
-  const factory _NexusDependencia({
-    @JsonKey(name: 'DependenciaId') required final int dependenciaId,
-    @JsonKey(name: 'Nombre') required final String nombre,
-    @JsonKey(name: 'NombreCorto') required final String nombreCorto,
-  }) = _$NexusDependenciaImpl;
-  const _NexusDependencia._() : super._();
-
-  factory _NexusDependencia.fromJson(Map<String, dynamic> json) =
-      _$NexusDependenciaImpl.fromJson;
-
-  @override
-  @JsonKey(name: 'DependenciaId')
-  int get dependenciaId;
-  @override
-  @JsonKey(name: 'Nombre')
-  String get nombre;
-  @override
-  @JsonKey(name: 'NombreCorto')
-  String get nombreCorto;
-
-  /// Create a copy of NexusDependencia
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$NexusDependenciaImplCopyWith<_$NexusDependenciaImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NexusDependencia&&(identical(other.dependenciaId, dependenciaId) || other.dependenciaId == dependenciaId)&&(identical(other.nombre, nombre) || other.nombre == nombre)&&(identical(other.nombreCorto, nombreCorto) || other.nombreCorto == nombreCorto));
 }
 
-NexusNivelAcademico _$NexusNivelAcademicoFromJson(Map<String, dynamic> json) {
-  return _NexusNivelAcademico.fromJson(json);
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,dependenciaId,nombre,nombreCorto);
+
+
+
 }
+
+/// @nodoc
+abstract mixin class _$NexusDependenciaCopyWith<$Res> implements $NexusDependenciaCopyWith<$Res> {
+  factory _$NexusDependenciaCopyWith(_NexusDependencia value, $Res Function(_NexusDependencia) _then) = __$NexusDependenciaCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'DependenciaId') int dependenciaId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'NombreCorto') String nombreCorto
+});
+
+
+
+
+}
+/// @nodoc
+class __$NexusDependenciaCopyWithImpl<$Res>
+    implements _$NexusDependenciaCopyWith<$Res> {
+  __$NexusDependenciaCopyWithImpl(this._self, this._then);
+
+  final _NexusDependencia _self;
+  final $Res Function(_NexusDependencia) _then;
+
+/// Create a copy of NexusDependencia
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? dependenciaId = null,Object? nombre = null,Object? nombreCorto = null,}) {
+  return _then(_NexusDependencia(
+dependenciaId: null == dependenciaId ? _self.dependenciaId : dependenciaId // ignore: cast_nullable_to_non_nullable
+as int,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
+as String,nombreCorto: null == nombreCorto ? _self.nombreCorto : nombreCorto // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$NexusNivelAcademico {
-  @JsonKey(name: 'NivelAcademicoId')
-  int get nivelAcademicoId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Nombre')
-  String get nombre => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Abreviatura')
-  String get abreviatura => throw _privateConstructorUsedError;
+
+@JsonKey(name: 'NivelAcademicoId') int get nivelAcademicoId;@JsonKey(name: 'Nombre') String get nombre;@JsonKey(name: 'Abreviatura') String get abreviatura;
+/// Create a copy of NexusNivelAcademico
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$NexusNivelAcademicoCopyWith<NexusNivelAcademico> get copyWith => _$NexusNivelAcademicoCopyWithImpl<NexusNivelAcademico>(this as NexusNivelAcademico, _$identity);
 
   /// Serializes this NexusNivelAcademico to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of NexusNivelAcademico
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $NexusNivelAcademicoCopyWith<NexusNivelAcademico> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NexusNivelAcademico&&(identical(other.nivelAcademicoId, nivelAcademicoId) || other.nivelAcademicoId == nivelAcademicoId)&&(identical(other.nombre, nombre) || other.nombre == nombre)&&(identical(other.abreviatura, abreviatura) || other.abreviatura == abreviatura));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,nivelAcademicoId,nombre,abreviatura);
+
+
+
 }
 
 /// @nodoc
-abstract class $NexusNivelAcademicoCopyWith<$Res> {
-  factory $NexusNivelAcademicoCopyWith(
-    NexusNivelAcademico value,
-    $Res Function(NexusNivelAcademico) then,
-  ) = _$NexusNivelAcademicoCopyWithImpl<$Res, NexusNivelAcademico>;
-  @useResult
-  $Res call({
-    @JsonKey(name: 'NivelAcademicoId') int nivelAcademicoId,
-    @JsonKey(name: 'Nombre') String nombre,
-    @JsonKey(name: 'Abreviatura') String abreviatura,
-  });
-}
+abstract mixin class $NexusNivelAcademicoCopyWith<$Res>  {
+  factory $NexusNivelAcademicoCopyWith(NexusNivelAcademico value, $Res Function(NexusNivelAcademico) _then) = _$NexusNivelAcademicoCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'NivelAcademicoId') int nivelAcademicoId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'Abreviatura') String abreviatura
+});
 
+
+
+
+}
 /// @nodoc
-class _$NexusNivelAcademicoCopyWithImpl<$Res, $Val extends NexusNivelAcademico>
+class _$NexusNivelAcademicoCopyWithImpl<$Res>
     implements $NexusNivelAcademicoCopyWith<$Res> {
-  _$NexusNivelAcademicoCopyWithImpl(this._value, this._then);
+  _$NexusNivelAcademicoCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final NexusNivelAcademico _self;
+  final $Res Function(NexusNivelAcademico) _then;
 
-  /// Create a copy of NexusNivelAcademico
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? nivelAcademicoId = null,
-    Object? nombre = null,
-    Object? abreviatura = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            nivelAcademicoId: null == nivelAcademicoId
-                ? _value.nivelAcademicoId
-                : nivelAcademicoId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            nombre: null == nombre
-                ? _value.nombre
-                : nombre // ignore: cast_nullable_to_non_nullable
-                      as String,
-            abreviatura: null == abreviatura
-                ? _value.abreviatura
-                : abreviatura // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of NexusNivelAcademico
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? nivelAcademicoId = null,Object? nombre = null,Object? abreviatura = null,}) {
+  return _then(_self.copyWith(
+nivelAcademicoId: null == nivelAcademicoId ? _self.nivelAcademicoId : nivelAcademicoId // ignore: cast_nullable_to_non_nullable
+as int,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
+as String,abreviatura: null == abreviatura ? _self.abreviatura : abreviatura // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-abstract class _$$NexusNivelAcademicoImplCopyWith<$Res>
-    implements $NexusNivelAcademicoCopyWith<$Res> {
-  factory _$$NexusNivelAcademicoImplCopyWith(
-    _$NexusNivelAcademicoImpl value,
-    $Res Function(_$NexusNivelAcademicoImpl) then,
-  ) = __$$NexusNivelAcademicoImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: 'NivelAcademicoId') int nivelAcademicoId,
-    @JsonKey(name: 'Nombre') String nombre,
-    @JsonKey(name: 'Abreviatura') String abreviatura,
-  });
 }
 
-/// @nodoc
-class __$$NexusNivelAcademicoImplCopyWithImpl<$Res>
-    extends _$NexusNivelAcademicoCopyWithImpl<$Res, _$NexusNivelAcademicoImpl>
-    implements _$$NexusNivelAcademicoImplCopyWith<$Res> {
-  __$$NexusNivelAcademicoImplCopyWithImpl(
-    _$NexusNivelAcademicoImpl _value,
-    $Res Function(_$NexusNivelAcademicoImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of NexusNivelAcademico
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? nivelAcademicoId = null,
-    Object? nombre = null,
-    Object? abreviatura = null,
-  }) {
-    return _then(
-      _$NexusNivelAcademicoImpl(
-        nivelAcademicoId: null == nivelAcademicoId
-            ? _value.nivelAcademicoId
-            : nivelAcademicoId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        nombre: null == nombre
-            ? _value.nombre
-            : nombre // ignore: cast_nullable_to_non_nullable
-                  as String,
-        abreviatura: null == abreviatura
-            ? _value.abreviatura
-            : abreviatura // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [NexusNivelAcademico].
+extension NexusNivelAcademicoPatterns on NexusNivelAcademico {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _NexusNivelAcademico value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _NexusNivelAcademico() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _NexusNivelAcademico value)  $default,){
+final _that = this;
+switch (_that) {
+case _NexusNivelAcademico():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _NexusNivelAcademico value)?  $default,){
+final _that = this;
+switch (_that) {
+case _NexusNivelAcademico() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'NivelAcademicoId')  int nivelAcademicoId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'Abreviatura')  String abreviatura)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _NexusNivelAcademico() when $default != null:
+return $default(_that.nivelAcademicoId,_that.nombre,_that.abreviatura);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'NivelAcademicoId')  int nivelAcademicoId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'Abreviatura')  String abreviatura)  $default,) {final _that = this;
+switch (_that) {
+case _NexusNivelAcademico():
+return $default(_that.nivelAcademicoId,_that.nombre,_that.abreviatura);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'NivelAcademicoId')  int nivelAcademicoId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'Abreviatura')  String abreviatura)?  $default,) {final _that = this;
+switch (_that) {
+case _NexusNivelAcademico() when $default != null:
+return $default(_that.nivelAcademicoId,_that.nombre,_that.abreviatura);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 
 @JsonSerializable(explicitToJson: true)
-class _$NexusNivelAcademicoImpl extends _NexusNivelAcademico {
-  const _$NexusNivelAcademicoImpl({
-    @JsonKey(name: 'NivelAcademicoId') required this.nivelAcademicoId,
-    @JsonKey(name: 'Nombre') required this.nombre,
-    @JsonKey(name: 'Abreviatura') required this.abreviatura,
-  }) : super._();
+class _NexusNivelAcademico extends NexusNivelAcademico {
+  const _NexusNivelAcademico({@JsonKey(name: 'NivelAcademicoId') required this.nivelAcademicoId, @JsonKey(name: 'Nombre') required this.nombre, @JsonKey(name: 'Abreviatura') required this.abreviatura}): super._();
+  factory _NexusNivelAcademico.fromJson(Map<String, dynamic> json) => _$NexusNivelAcademicoFromJson(json);
 
-  factory _$NexusNivelAcademicoImpl.fromJson(Map<String, dynamic> json) =>
-      _$$NexusNivelAcademicoImplFromJson(json);
+@override@JsonKey(name: 'NivelAcademicoId') final  int nivelAcademicoId;
+@override@JsonKey(name: 'Nombre') final  String nombre;
+@override@JsonKey(name: 'Abreviatura') final  String abreviatura;
 
-  @override
-  @JsonKey(name: 'NivelAcademicoId')
-  final int nivelAcademicoId;
-  @override
-  @JsonKey(name: 'Nombre')
-  final String nombre;
-  @override
-  @JsonKey(name: 'Abreviatura')
-  final String abreviatura;
+/// Create a copy of NexusNivelAcademico
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$NexusNivelAcademicoCopyWith<_NexusNivelAcademico> get copyWith => __$NexusNivelAcademicoCopyWithImpl<_NexusNivelAcademico>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$NexusNivelAcademicoImpl &&
-            (identical(other.nivelAcademicoId, nivelAcademicoId) ||
-                other.nivelAcademicoId == nivelAcademicoId) &&
-            (identical(other.nombre, nombre) || other.nombre == nombre) &&
-            (identical(other.abreviatura, abreviatura) ||
-                other.abreviatura == abreviatura));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, nivelAcademicoId, nombre, abreviatura);
-
-  /// Create a copy of NexusNivelAcademico
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$NexusNivelAcademicoImplCopyWith<_$NexusNivelAcademicoImpl> get copyWith =>
-      __$$NexusNivelAcademicoImplCopyWithImpl<_$NexusNivelAcademicoImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$NexusNivelAcademicoImplToJson(this);
-  }
+@override
+Map<String, dynamic> toJson() {
+  return _$NexusNivelAcademicoToJson(this, );
 }
 
-abstract class _NexusNivelAcademico extends NexusNivelAcademico {
-  const factory _NexusNivelAcademico({
-    @JsonKey(name: 'NivelAcademicoId') required final int nivelAcademicoId,
-    @JsonKey(name: 'Nombre') required final String nombre,
-    @JsonKey(name: 'Abreviatura') required final String abreviatura,
-  }) = _$NexusNivelAcademicoImpl;
-  const _NexusNivelAcademico._() : super._();
-
-  factory _NexusNivelAcademico.fromJson(Map<String, dynamic> json) =
-      _$NexusNivelAcademicoImpl.fromJson;
-
-  @override
-  @JsonKey(name: 'NivelAcademicoId')
-  int get nivelAcademicoId;
-  @override
-  @JsonKey(name: 'Nombre')
-  String get nombre;
-  @override
-  @JsonKey(name: 'Abreviatura')
-  String get abreviatura;
-
-  /// Create a copy of NexusNivelAcademico
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$NexusNivelAcademicoImplCopyWith<_$NexusNivelAcademicoImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NexusNivelAcademico&&(identical(other.nivelAcademicoId, nivelAcademicoId) || other.nivelAcademicoId == nivelAcademicoId)&&(identical(other.nombre, nombre) || other.nombre == nombre)&&(identical(other.abreviatura, abreviatura) || other.abreviatura == abreviatura));
 }
 
-NexusRol _$NexusRolFromJson(Map<String, dynamic> json) {
-  return _NexusRol.fromJson(json);
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,nivelAcademicoId,nombre,abreviatura);
+
+
+
 }
+
+/// @nodoc
+abstract mixin class _$NexusNivelAcademicoCopyWith<$Res> implements $NexusNivelAcademicoCopyWith<$Res> {
+  factory _$NexusNivelAcademicoCopyWith(_NexusNivelAcademico value, $Res Function(_NexusNivelAcademico) _then) = __$NexusNivelAcademicoCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'NivelAcademicoId') int nivelAcademicoId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'Abreviatura') String abreviatura
+});
+
+
+
+
+}
+/// @nodoc
+class __$NexusNivelAcademicoCopyWithImpl<$Res>
+    implements _$NexusNivelAcademicoCopyWith<$Res> {
+  __$NexusNivelAcademicoCopyWithImpl(this._self, this._then);
+
+  final _NexusNivelAcademico _self;
+  final $Res Function(_NexusNivelAcademico) _then;
+
+/// Create a copy of NexusNivelAcademico
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? nivelAcademicoId = null,Object? nombre = null,Object? abreviatura = null,}) {
+  return _then(_NexusNivelAcademico(
+nivelAcademicoId: null == nivelAcademicoId ? _self.nivelAcademicoId : nivelAcademicoId // ignore: cast_nullable_to_non_nullable
+as int,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
+as String,abreviatura: null == abreviatura ? _self.abreviatura : abreviatura // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
 
 /// @nodoc
 mixin _$NexusRol {
-  @JsonKey(name: 'RolId')
-  int get rolId => throw _privateConstructorUsedError;
+
+@JsonKey(name: 'RolId') int get rolId;
+/// Create a copy of NexusRol
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$NexusRolCopyWith<NexusRol> get copyWith => _$NexusRolCopyWithImpl<NexusRol>(this as NexusRol, _$identity);
 
   /// Serializes this NexusRol to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of NexusRol
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $NexusRolCopyWith<NexusRol> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NexusRol&&(identical(other.rolId, rolId) || other.rolId == rolId));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,rolId);
+
+
+
 }
 
 /// @nodoc
-abstract class $NexusRolCopyWith<$Res> {
-  factory $NexusRolCopyWith(NexusRol value, $Res Function(NexusRol) then) =
-      _$NexusRolCopyWithImpl<$Res, NexusRol>;
-  @useResult
-  $Res call({@JsonKey(name: 'RolId') int rolId});
-}
+abstract mixin class $NexusRolCopyWith<$Res>  {
+  factory $NexusRolCopyWith(NexusRol value, $Res Function(NexusRol) _then) = _$NexusRolCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'RolId') int rolId
+});
 
+
+
+
+}
 /// @nodoc
-class _$NexusRolCopyWithImpl<$Res, $Val extends NexusRol>
+class _$NexusRolCopyWithImpl<$Res>
     implements $NexusRolCopyWith<$Res> {
-  _$NexusRolCopyWithImpl(this._value, this._then);
+  _$NexusRolCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final NexusRol _self;
+  final $Res Function(NexusRol) _then;
 
-  /// Create a copy of NexusRol
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? rolId = null}) {
-    return _then(
-      _value.copyWith(
-            rolId: null == rolId
-                ? _value.rolId
-                : rolId // ignore: cast_nullable_to_non_nullable
-                      as int,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of NexusRol
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? rolId = null,}) {
+  return _then(_self.copyWith(
+rolId: null == rolId ? _self.rolId : rolId // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
 }
 
-/// @nodoc
-abstract class _$$NexusRolImplCopyWith<$Res>
-    implements $NexusRolCopyWith<$Res> {
-  factory _$$NexusRolImplCopyWith(
-    _$NexusRolImpl value,
-    $Res Function(_$NexusRolImpl) then,
-  ) = __$$NexusRolImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({@JsonKey(name: 'RolId') int rolId});
 }
 
-/// @nodoc
-class __$$NexusRolImplCopyWithImpl<$Res>
-    extends _$NexusRolCopyWithImpl<$Res, _$NexusRolImpl>
-    implements _$$NexusRolImplCopyWith<$Res> {
-  __$$NexusRolImplCopyWithImpl(
-    _$NexusRolImpl _value,
-    $Res Function(_$NexusRolImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of NexusRol
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? rolId = null}) {
-    return _then(
-      _$NexusRolImpl(
-        rolId: null == rolId
-            ? _value.rolId
-            : rolId // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [NexusRol].
+extension NexusRolPatterns on NexusRol {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _NexusRol value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _NexusRol() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _NexusRol value)  $default,){
+final _that = this;
+switch (_that) {
+case _NexusRol():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _NexusRol value)?  $default,){
+final _that = this;
+switch (_that) {
+case _NexusRol() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'RolId')  int rolId)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _NexusRol() when $default != null:
+return $default(_that.rolId);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'RolId')  int rolId)  $default,) {final _that = this;
+switch (_that) {
+case _NexusRol():
+return $default(_that.rolId);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'RolId')  int rolId)?  $default,) {final _that = this;
+switch (_that) {
+case _NexusRol() when $default != null:
+return $default(_that.rolId);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 
 @JsonSerializable(explicitToJson: true)
-class _$NexusRolImpl extends _NexusRol {
-  const _$NexusRolImpl({@JsonKey(name: 'RolId') required this.rolId})
-    : super._();
+class _NexusRol extends NexusRol {
+  const _NexusRol({@JsonKey(name: 'RolId') required this.rolId}): super._();
+  factory _NexusRol.fromJson(Map<String, dynamic> json) => _$NexusRolFromJson(json);
 
-  factory _$NexusRolImpl.fromJson(Map<String, dynamic> json) =>
-      _$$NexusRolImplFromJson(json);
+@override@JsonKey(name: 'RolId') final  int rolId;
 
-  @override
-  @JsonKey(name: 'RolId')
-  final int rolId;
+/// Create a copy of NexusRol
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$NexusRolCopyWith<_NexusRol> get copyWith => __$NexusRolCopyWithImpl<_NexusRol>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$NexusRolImpl &&
-            (identical(other.rolId, rolId) || other.rolId == rolId));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, rolId);
-
-  /// Create a copy of NexusRol
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$NexusRolImplCopyWith<_$NexusRolImpl> get copyWith =>
-      __$$NexusRolImplCopyWithImpl<_$NexusRolImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$NexusRolImplToJson(this);
-  }
+@override
+Map<String, dynamic> toJson() {
+  return _$NexusRolToJson(this, );
 }
 
-abstract class _NexusRol extends NexusRol {
-  const factory _NexusRol({@JsonKey(name: 'RolId') required final int rolId}) =
-      _$NexusRolImpl;
-  const _NexusRol._() : super._();
-
-  factory _NexusRol.fromJson(Map<String, dynamic> json) =
-      _$NexusRolImpl.fromJson;
-
-  @override
-  @JsonKey(name: 'RolId')
-  int get rolId;
-
-  /// Create a copy of NexusRol
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$NexusRolImplCopyWith<_$NexusRolImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NexusRol&&(identical(other.rolId, rolId) || other.rolId == rolId));
 }
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,rolId);
+
+
+
+}
+
+/// @nodoc
+abstract mixin class _$NexusRolCopyWith<$Res> implements $NexusRolCopyWith<$Res> {
+  factory _$NexusRolCopyWith(_NexusRol value, $Res Function(_NexusRol) _then) = __$NexusRolCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'RolId') int rolId
+});
+
+
+
+
+}
+/// @nodoc
+class __$NexusRolCopyWithImpl<$Res>
+    implements _$NexusRolCopyWith<$Res> {
+  __$NexusRolCopyWithImpl(this._self, this._then);
+
+  final _NexusRol _self;
+  final $Res Function(_NexusRol) _then;
+
+/// Create a copy of NexusRol
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? rolId = null,}) {
+  return _then(_NexusRol(
+rolId: null == rolId ? _self.rolId : rolId // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+// dart format on

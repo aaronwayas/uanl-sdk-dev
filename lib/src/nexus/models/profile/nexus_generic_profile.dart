@@ -5,7 +5,7 @@ part 'nexus_generic_profile.freezed.dart';
 part 'nexus_generic_profile.g.dart';
 
 @freezed
-class NexusGenericProfile with _$NexusGenericProfile {
+abstract class NexusGenericProfile with _$NexusGenericProfile {
   const NexusGenericProfile._();
 
   @JsonSerializable(explicitToJson: true)

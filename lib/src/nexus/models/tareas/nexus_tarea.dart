@@ -4,7 +4,7 @@ part 'nexus_tarea.freezed.dart';
 part 'nexus_tarea.g.dart';
 
 @freezed
-class NexusTarea with _$NexusTarea {
+abstract class NexusTarea with _$NexusTarea {
   const NexusTarea._();
 
   @JsonSerializable(explicitToJson: true)
@@ -36,7 +36,7 @@ class NexusTarea with _$NexusTarea {
 }
 
 @freezed
-class NexusTareaContenido with _$NexusTareaContenido {
+abstract class NexusTareaContenido with _$NexusTareaContenido {
   const NexusTareaContenido._();
 
   @JsonSerializable(explicitToJson: true)

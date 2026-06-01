@@ -6,8 +6,8 @@ part of 'nexus_entrega.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$NexusEntregaImpl _$$NexusEntregaImplFromJson(Map<String, dynamic> json) =>
-    _$NexusEntregaImpl(
+_NexusEntrega _$NexusEntregaFromJson(Map<String, dynamic> json) =>
+    _NexusEntrega(
       entregaId: (json['EntregaId'] as num).toInt(),
       cuentaId: (json['CuentaId'] as num?)?.toInt(),
       tipoElementoId: (json['TipoElementoId'] as num?)?.toInt(),
@@ -27,7 +27,7 @@ _$NexusEntregaImpl _$$NexusEntregaImplFromJson(Map<String, dynamic> json) =>
             ),
     );
 
-Map<String, dynamic> _$$NexusEntregaImplToJson(_$NexusEntregaImpl instance) =>
+Map<String, dynamic> _$NexusEntregaToJson(_NexusEntrega instance) =>
     <String, dynamic>{
       'EntregaId': instance.entregaId,
       'CuentaId': instance.cuentaId,

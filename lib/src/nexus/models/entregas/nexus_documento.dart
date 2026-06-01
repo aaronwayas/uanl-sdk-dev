@@ -4,7 +4,7 @@ part 'nexus_documento.freezed.dart';
 part 'nexus_documento.g.dart';
 
 @freezed
-class NexusDocumento with _$NexusDocumento {
+abstract class NexusDocumento with _$NexusDocumento {
   const NexusDocumento._();
 
   @JsonSerializable(explicitToJson: true)

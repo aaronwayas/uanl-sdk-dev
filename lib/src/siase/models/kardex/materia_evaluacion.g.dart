@@ -6,19 +6,18 @@ part of 'materia_evaluacion.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$MateriaEvaluacionImpl _$$MateriaEvaluacionImplFromJson(
-  Map<String, dynamic> json,
-) => _$MateriaEvaluacionImpl(
-  nombre: json['nombre'] as String,
-  grupo: json['grupo'] as String,
-  evaluaciones: (json['evaluaciones'] as Map<String, dynamic>).map(
-    (k, e) => MapEntry(k, Evaluacion.fromJson(e as Map<String, dynamic>)),
-  ),
-  total: (json['total'] as num?)?.toDouble(),
-);
+_MateriaEvaluacion _$MateriaEvaluacionFromJson(Map<String, dynamic> json) =>
+    _MateriaEvaluacion(
+      nombre: json['nombre'] as String,
+      grupo: json['grupo'] as String,
+      evaluaciones: (json['evaluaciones'] as Map<String, dynamic>).map(
+        (k, e) => MapEntry(k, Evaluacion.fromJson(e as Map<String, dynamic>)),
+      ),
+      total: (json['total'] as num?)?.toDouble(),
+    );
 
-Map<String, dynamic> _$$MateriaEvaluacionImplToJson(
-  _$MateriaEvaluacionImpl instance,
+Map<String, dynamic> _$MateriaEvaluacionToJson(
+  _MateriaEvaluacion instance,
 ) => <String, dynamic>{
   'nombre': instance.nombre,
   'grupo': instance.grupo,
@@ -26,11 +25,10 @@ Map<String, dynamic> _$$MateriaEvaluacionImplToJson(
   'total': instance.total,
 };
 
-_$EvaluacionImpl _$$EvaluacionImplFromJson(Map<String, dynamic> json) =>
-    _$EvaluacionImpl(
-      cal: (json['cal'] as num?)?.toDouble(),
-      porcentaje: (json['porcentaje'] as num?)?.toDouble(),
-    );
+_Evaluacion _$EvaluacionFromJson(Map<String, dynamic> json) => _Evaluacion(
+  cal: (json['cal'] as num?)?.toDouble(),
+  porcentaje: (json['porcentaje'] as num?)?.toDouble(),
+);
 
-Map<String, dynamic> _$$EvaluacionImplToJson(_$EvaluacionImpl instance) =>
+Map<String, dynamic> _$EvaluacionToJson(_Evaluacion instance) =>
     <String, dynamic>{'cal': instance.cal, 'porcentaje': instance.porcentaje};

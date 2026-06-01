@@ -4,7 +4,7 @@ part 'nexus_bitacora.freezed.dart';
 part 'nexus_bitacora.g.dart';
 
 @freezed
-class NexusBitacora with _$NexusBitacora {
+abstract class NexusBitacora with _$NexusBitacora {
   const NexusBitacora._();
 
   @JsonSerializable(explicitToJson: true)

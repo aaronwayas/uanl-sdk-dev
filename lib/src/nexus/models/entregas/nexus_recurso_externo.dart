@@ -4,7 +4,7 @@ part 'nexus_recurso_externo.freezed.dart';
 part 'nexus_recurso_externo.g.dart';
 
 @freezed
-class NexusRecursoExterno with _$NexusRecursoExterno {
+abstract class NexusRecursoExterno with _$NexusRecursoExterno {
   const NexusRecursoExterno._();
 
   @JsonSerializable(explicitToJson: true)

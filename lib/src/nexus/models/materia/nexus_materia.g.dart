@@ -6,8 +6,8 @@ part of 'nexus_materia.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$NexusMateriaImpl _$$NexusMateriaImplFromJson(Map<String, dynamic> json) =>
-    _$NexusMateriaImpl(
+_NexusMateria _$NexusMateriaFromJson(Map<String, dynamic> json) =>
+    _NexusMateria(
       areaAcademicaId: (json['AreaAcademicaId'] as num).toInt(),
       cursoId: (json['CursoId'] as num).toInt(),
       nombre: json['Nombre'] as String,
@@ -24,7 +24,7 @@ _$NexusMateriaImpl _$$NexusMateriaImplFromJson(Map<String, dynamic> json) =>
           .toList(),
     );
 
-Map<String, dynamic> _$$NexusMateriaImplToJson(_$NexusMateriaImpl instance) =>
+Map<String, dynamic> _$NexusMateriaToJson(_NexusMateria instance) =>
     <String, dynamic>{
       'AreaAcademicaId': instance.areaAcademicaId,
       'CursoId': instance.cursoId,
@@ -36,29 +36,27 @@ Map<String, dynamic> _$$NexusMateriaImplToJson(_$NexusMateriaImpl instance) =>
       'Grupos': instance.grupos.map((e) => e.toJson()).toList(),
     };
 
-_$NexusModalidadImpl _$$NexusModalidadImplFromJson(Map<String, dynamic> json) =>
-    _$NexusModalidadImpl(
+_NexusModalidad _$NexusModalidadFromJson(Map<String, dynamic> json) =>
+    _NexusModalidad(
       modalidadId: (json['ModalidadId'] as num).toInt(),
       nombre: json['Nombre'] as String,
       abreviatura: json['Abreviatura'] as String,
     );
 
-Map<String, dynamic> _$$NexusModalidadImplToJson(
-  _$NexusModalidadImpl instance,
-) => <String, dynamic>{
-  'ModalidadId': instance.modalidadId,
-  'Nombre': instance.nombre,
-  'Abreviatura': instance.abreviatura,
-};
+Map<String, dynamic> _$NexusModalidadToJson(_NexusModalidad instance) =>
+    <String, dynamic>{
+      'ModalidadId': instance.modalidadId,
+      'Nombre': instance.nombre,
+      'Abreviatura': instance.abreviatura,
+    };
 
-_$NexusGrupoImpl _$$NexusGrupoImplFromJson(Map<String, dynamic> json) =>
-    _$NexusGrupoImpl(
-      cursoId: (json['CursoId'] as num).toInt(),
-      grupoId: (json['GrupoId'] as num).toInt(),
-      nombre: json['Nombre'] as String,
-    );
+_NexusGrupo _$NexusGrupoFromJson(Map<String, dynamic> json) => _NexusGrupo(
+  cursoId: (json['CursoId'] as num).toInt(),
+  grupoId: (json['GrupoId'] as num).toInt(),
+  nombre: json['Nombre'] as String,
+);
 
-Map<String, dynamic> _$$NexusGrupoImplToJson(_$NexusGrupoImpl instance) =>
+Map<String, dynamic> _$NexusGrupoToJson(_NexusGrupo instance) =>
     <String, dynamic>{
       'CursoId': instance.cursoId,
       'GrupoId': instance.grupoId,
