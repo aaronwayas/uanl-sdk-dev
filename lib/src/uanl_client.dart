@@ -1,6 +1,5 @@
 import 'package:dotenv/dotenv.dart';
 import 'package:uanl_sdk/src/auth/auth_client.dart';
-import 'package:uanl_sdk/src/auth/auth_models.dart';
 import 'package:uanl_sdk/src/auth/nexus/nexus_client.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_client.dart';
 import 'package:uanl_sdk/src/core/uanl_dio.dart';

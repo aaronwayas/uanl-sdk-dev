@@ -1,7 +1,6 @@
-import 'dart:io';
-
 import 'package:dio/dio.dart';
-import 'package:dio/io.dart';
+import 'package:uanl_sdk/src/core/platform_config.dart'
+    if (dart.library.io) 'package:uanl_sdk/src/core/platform_config_native.dart';
 
 import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_models.dart';
@@ -89,8 +88,7 @@ class SiaseClient {
       ),
     );
 
-    (dio.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () =>
-        HttpClient()..badCertificateCallback = (_, _, _) => false;
+    configurePlatformDio(dio);
 
     return dio;
   }
