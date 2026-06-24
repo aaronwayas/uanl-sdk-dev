@@ -27,11 +27,11 @@ class NetworkStats {
   @override
   String toString() {
     return '''
-Estadisticas de Consumo de Red:
-- Peticiones Totales: $totalRequests (Exitosas: $totalSuccess, Errores: $totalErrors)
-- Datos Enviados: ${kilobytesSent.toStringAsFixed(2)} KB ($bytesSent bytes)
-- Datos Recibidos: ${kilobytesReceived.toStringAsFixed(2)} KB ($bytesReceived bytes)
-- Consumo Total: ${totalKilobytes.toStringAsFixed(2)} KB (${bytesSent + bytesReceived} bytes)
+Network Usage:
+- Total Requests: $totalRequests (Successful: $totalSuccess, Errors: $totalErrors)
+- Bytes Sent: ${kilobytesSent.toStringAsFixed(2)} KB ($bytesSent bytes)
+- Bytes Received: ${kilobytesReceived.toStringAsFixed(2)} KB ($bytesReceived bytes)
+- Total Usage: ${totalKilobytes.toStringAsFixed(2)} KB (${bytesSent + bytesReceived} bytes)
 
 ''';
   }
@@ -122,7 +122,7 @@ class NetworkStatsInterceptor extends Interceptor {
       for (final value in values) {
         size += value.length;
       }
-      size += 4; // ": " and "\r\n"
+      size += 4;
     });
     return size;
   }
@@ -178,4 +178,3 @@ class NetworkStatsInterceptor extends Interceptor {
     return length;
   }
 }
-

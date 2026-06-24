@@ -8,11 +8,5 @@ void main() async {
   final client = UanlClient.fromEnv();
   await client.ensureAuthenticated();
 
-  final watch = Stopwatch()..start();
-  final a = await client.nexus.profile.get();
-  print(watch.elapsedMilliseconds);
-  print(watch.elapsedMilliseconds / 1000);
-  print(a);
-
   client.dispose();
 }
