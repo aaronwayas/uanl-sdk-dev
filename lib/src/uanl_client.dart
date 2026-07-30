@@ -79,6 +79,8 @@ class UanlClient {
     return UanlClient(user: user, password: password, dio: dio);
   }
 
+  Map<String, String> get params => currentSession!.params.toQuery();
+
   void dispose() {
     dio.close();
   }

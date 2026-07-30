@@ -96,11 +96,11 @@ void main() {
       interceptor.stats.bytesReceived = 2048;
 
       final summary = interceptor.stats.toString();
-      expect(summary, contains('Peticiones Totales: 5'));
-      expect(summary, contains('Exitosas: 4'));
-      expect(summary, contains('Errores: 1'));
-      expect(summary, contains('Datos Enviados: 1.00 KB'));
-      expect(summary, contains('Datos Recibidos: 2.00 KB'));
+      expect(summary, contains('Total Requests: 5'));
+      expect(summary, contains('Successful: 4'));
+      expect(summary, contains('Errors: 1'));
+      expect(summary, contains('Bytes Sent: 1.00 KB'));
+      expect(summary, contains('Bytes Received: 2.00 KB'));
     });
 
     test('should reset stats correctly', () async {

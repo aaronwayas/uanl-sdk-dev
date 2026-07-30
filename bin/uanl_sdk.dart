@@ -8,5 +8,9 @@ void main() async {
   final client = UanlClient.fromEnv();
   await client.ensureAuthenticated();
 
+  final periodos = await client.siase.horarios.getPeriodos();
+  final horario = await client.siase.horarios.get(periodos.last);
+  print(horario);
+
   client.dispose();
 }
