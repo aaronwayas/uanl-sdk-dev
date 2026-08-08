@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'examen_model.dart';
+part of 'examen_calificado_model.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -15,7 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ExamenCalificado {
 
-@JsonKey(name: 'ExamenId') int? get examenId;@JsonKey(name: 'CalificacionObtenida') double? get calificacion;@JsonKey(name: 'Reactivos') Reactivos? get reactivos;@JsonKey(name: 'FechaInicio') DateTime? get fechaInicio;@JsonKey(name: 'FechaFin') DateTime? get fechaFin;
+@JsonKey(name: 'ExamenId') int? get examenId;@JsonKey(name: 'CalificacionObtenida') double? get calificacion;@JsonKey(name: 'Reactivos') Reactivos? get reactivos;/// Fecha en que se empezó a contestar el examen
+@JsonKey(name: 'FechaInicio') DateTime? get fechaInicio;/// Fecha en que se terminó de contestar el examen
+@JsonKey(name: 'FechaFin') DateTime? get fechaFin;@JsonKey(name: 'FechaInicioExamen') DateTime? get fechaExamenInicio;@JsonKey(name: 'FechaFinExamen') DateTime? get fechaExamenFin;
 /// Create a copy of ExamenCalificado
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +30,16 @@ $ExamenCalificadoCopyWith<ExamenCalificado> get copyWith => _$ExamenCalificadoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExamenCalificado&&(identical(other.examenId, examenId) || other.examenId == examenId)&&(identical(other.calificacion, calificacion) || other.calificacion == calificacion)&&(identical(other.reactivos, reactivos) || other.reactivos == reactivos)&&(identical(other.fechaInicio, fechaInicio) || other.fechaInicio == fechaInicio)&&(identical(other.fechaFin, fechaFin) || other.fechaFin == fechaFin));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExamenCalificado&&(identical(other.examenId, examenId) || other.examenId == examenId)&&(identical(other.calificacion, calificacion) || other.calificacion == calificacion)&&(identical(other.reactivos, reactivos) || other.reactivos == reactivos)&&(identical(other.fechaInicio, fechaInicio) || other.fechaInicio == fechaInicio)&&(identical(other.fechaFin, fechaFin) || other.fechaFin == fechaFin)&&(identical(other.fechaExamenInicio, fechaExamenInicio) || other.fechaExamenInicio == fechaExamenInicio)&&(identical(other.fechaExamenFin, fechaExamenFin) || other.fechaExamenFin == fechaExamenFin));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,examenId,calificacion,reactivos,fechaInicio,fechaFin);
+int get hashCode => Object.hash(runtimeType,examenId,calificacion,reactivos,fechaInicio,fechaFin,fechaExamenInicio,fechaExamenFin);
 
 @override
 String toString() {
-  return 'ExamenCalificado(examenId: $examenId, calificacion: $calificacion, reactivos: $reactivos, fechaInicio: $fechaInicio, fechaFin: $fechaFin)';
+  return 'ExamenCalificado(examenId: $examenId, calificacion: $calificacion, reactivos: $reactivos, fechaInicio: $fechaInicio, fechaFin: $fechaFin, fechaExamenInicio: $fechaExamenInicio, fechaExamenFin: $fechaExamenFin)';
 }
 
 
@@ -48,7 +50,7 @@ abstract mixin class $ExamenCalificadoCopyWith<$Res>  {
   factory $ExamenCalificadoCopyWith(ExamenCalificado value, $Res Function(ExamenCalificado) _then) = _$ExamenCalificadoCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'ExamenId') int? examenId,@JsonKey(name: 'CalificacionObtenida') double? calificacion,@JsonKey(name: 'Reactivos') Reactivos? reactivos,@JsonKey(name: 'FechaInicio') DateTime? fechaInicio,@JsonKey(name: 'FechaFin') DateTime? fechaFin
+@JsonKey(name: 'ExamenId') int? examenId,@JsonKey(name: 'CalificacionObtenida') double? calificacion,@JsonKey(name: 'Reactivos') Reactivos? reactivos,@JsonKey(name: 'FechaInicio') DateTime? fechaInicio,@JsonKey(name: 'FechaFin') DateTime? fechaFin,@JsonKey(name: 'FechaInicioExamen') DateTime? fechaExamenInicio,@JsonKey(name: 'FechaFinExamen') DateTime? fechaExamenFin
 });
 
 
@@ -65,13 +67,15 @@ class _$ExamenCalificadoCopyWithImpl<$Res>
 
 /// Create a copy of ExamenCalificado
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? examenId = freezed,Object? calificacion = freezed,Object? reactivos = freezed,Object? fechaInicio = freezed,Object? fechaFin = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? examenId = freezed,Object? calificacion = freezed,Object? reactivos = freezed,Object? fechaInicio = freezed,Object? fechaFin = freezed,Object? fechaExamenInicio = freezed,Object? fechaExamenFin = freezed,}) {
   return _then(_self.copyWith(
 examenId: freezed == examenId ? _self.examenId : examenId // ignore: cast_nullable_to_non_nullable
 as int?,calificacion: freezed == calificacion ? _self.calificacion : calificacion // ignore: cast_nullable_to_non_nullable
 as double?,reactivos: freezed == reactivos ? _self.reactivos : reactivos // ignore: cast_nullable_to_non_nullable
 as Reactivos?,fechaInicio: freezed == fechaInicio ? _self.fechaInicio : fechaInicio // ignore: cast_nullable_to_non_nullable
 as DateTime?,fechaFin: freezed == fechaFin ? _self.fechaFin : fechaFin // ignore: cast_nullable_to_non_nullable
+as DateTime?,fechaExamenInicio: freezed == fechaExamenInicio ? _self.fechaExamenInicio : fechaExamenInicio // ignore: cast_nullable_to_non_nullable
+as DateTime?,fechaExamenFin: freezed == fechaExamenFin ? _self.fechaExamenFin : fechaExamenFin // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));
 }
@@ -169,10 +173,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'ExamenId')  int? examenId, @JsonKey(name: 'CalificacionObtenida')  double? calificacion, @JsonKey(name: 'Reactivos')  Reactivos? reactivos, @JsonKey(name: 'FechaInicio')  DateTime? fechaInicio, @JsonKey(name: 'FechaFin')  DateTime? fechaFin)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'ExamenId')  int? examenId, @JsonKey(name: 'CalificacionObtenida')  double? calificacion, @JsonKey(name: 'Reactivos')  Reactivos? reactivos, @JsonKey(name: 'FechaInicio')  DateTime? fechaInicio, @JsonKey(name: 'FechaFin')  DateTime? fechaFin, @JsonKey(name: 'FechaInicioExamen')  DateTime? fechaExamenInicio, @JsonKey(name: 'FechaFinExamen')  DateTime? fechaExamenFin)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ExamenCalificado() when $default != null:
-return $default(_that.examenId,_that.calificacion,_that.reactivos,_that.fechaInicio,_that.fechaFin);case _:
+return $default(_that.examenId,_that.calificacion,_that.reactivos,_that.fechaInicio,_that.fechaFin,_that.fechaExamenInicio,_that.fechaExamenFin);case _:
   return orElse();
 
 }
@@ -190,10 +194,10 @@ return $default(_that.examenId,_that.calificacion,_that.reactivos,_that.fechaIni
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'ExamenId')  int? examenId, @JsonKey(name: 'CalificacionObtenida')  double? calificacion, @JsonKey(name: 'Reactivos')  Reactivos? reactivos, @JsonKey(name: 'FechaInicio')  DateTime? fechaInicio, @JsonKey(name: 'FechaFin')  DateTime? fechaFin)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'ExamenId')  int? examenId, @JsonKey(name: 'CalificacionObtenida')  double? calificacion, @JsonKey(name: 'Reactivos')  Reactivos? reactivos, @JsonKey(name: 'FechaInicio')  DateTime? fechaInicio, @JsonKey(name: 'FechaFin')  DateTime? fechaFin, @JsonKey(name: 'FechaInicioExamen')  DateTime? fechaExamenInicio, @JsonKey(name: 'FechaFinExamen')  DateTime? fechaExamenFin)  $default,) {final _that = this;
 switch (_that) {
 case _ExamenCalificado():
-return $default(_that.examenId,_that.calificacion,_that.reactivos,_that.fechaInicio,_that.fechaFin);case _:
+return $default(_that.examenId,_that.calificacion,_that.reactivos,_that.fechaInicio,_that.fechaFin,_that.fechaExamenInicio,_that.fechaExamenFin);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +214,10 @@ return $default(_that.examenId,_that.calificacion,_that.reactivos,_that.fechaIni
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'ExamenId')  int? examenId, @JsonKey(name: 'CalificacionObtenida')  double? calificacion, @JsonKey(name: 'Reactivos')  Reactivos? reactivos, @JsonKey(name: 'FechaInicio')  DateTime? fechaInicio, @JsonKey(name: 'FechaFin')  DateTime? fechaFin)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'ExamenId')  int? examenId, @JsonKey(name: 'CalificacionObtenida')  double? calificacion, @JsonKey(name: 'Reactivos')  Reactivos? reactivos, @JsonKey(name: 'FechaInicio')  DateTime? fechaInicio, @JsonKey(name: 'FechaFin')  DateTime? fechaFin, @JsonKey(name: 'FechaInicioExamen')  DateTime? fechaExamenInicio, @JsonKey(name: 'FechaFinExamen')  DateTime? fechaExamenFin)?  $default,) {final _that = this;
 switch (_that) {
 case _ExamenCalificado() when $default != null:
-return $default(_that.examenId,_that.calificacion,_that.reactivos,_that.fechaInicio,_that.fechaFin);case _:
+return $default(_that.examenId,_that.calificacion,_that.reactivos,_that.fechaInicio,_that.fechaFin,_that.fechaExamenInicio,_that.fechaExamenFin);case _:
   return null;
 
 }
@@ -225,14 +229,18 @@ return $default(_that.examenId,_that.calificacion,_that.reactivos,_that.fechaIni
 @JsonSerializable()
 
 class _ExamenCalificado extends ExamenCalificado {
-  const _ExamenCalificado({@JsonKey(name: 'ExamenId') this.examenId, @JsonKey(name: 'CalificacionObtenida') this.calificacion, @JsonKey(name: 'Reactivos') this.reactivos, @JsonKey(name: 'FechaInicio') this.fechaInicio, @JsonKey(name: 'FechaFin') this.fechaFin}): super._();
+  const _ExamenCalificado({@JsonKey(name: 'ExamenId') this.examenId, @JsonKey(name: 'CalificacionObtenida') this.calificacion, @JsonKey(name: 'Reactivos') this.reactivos, @JsonKey(name: 'FechaInicio') this.fechaInicio, @JsonKey(name: 'FechaFin') this.fechaFin, @JsonKey(name: 'FechaInicioExamen') this.fechaExamenInicio, @JsonKey(name: 'FechaFinExamen') this.fechaExamenFin}): super._();
   factory _ExamenCalificado.fromJson(Map<String, dynamic> json) => _$ExamenCalificadoFromJson(json);
 
 @override@JsonKey(name: 'ExamenId') final  int? examenId;
 @override@JsonKey(name: 'CalificacionObtenida') final  double? calificacion;
 @override@JsonKey(name: 'Reactivos') final  Reactivos? reactivos;
+/// Fecha en que se empezó a contestar el examen
 @override@JsonKey(name: 'FechaInicio') final  DateTime? fechaInicio;
+/// Fecha en que se terminó de contestar el examen
 @override@JsonKey(name: 'FechaFin') final  DateTime? fechaFin;
+@override@JsonKey(name: 'FechaInicioExamen') final  DateTime? fechaExamenInicio;
+@override@JsonKey(name: 'FechaFinExamen') final  DateTime? fechaExamenFin;
 
 /// Create a copy of ExamenCalificado
 /// with the given fields replaced by the non-null parameter values.
@@ -247,16 +255,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExamenCalificado&&(identical(other.examenId, examenId) || other.examenId == examenId)&&(identical(other.calificacion, calificacion) || other.calificacion == calificacion)&&(identical(other.reactivos, reactivos) || other.reactivos == reactivos)&&(identical(other.fechaInicio, fechaInicio) || other.fechaInicio == fechaInicio)&&(identical(other.fechaFin, fechaFin) || other.fechaFin == fechaFin));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExamenCalificado&&(identical(other.examenId, examenId) || other.examenId == examenId)&&(identical(other.calificacion, calificacion) || other.calificacion == calificacion)&&(identical(other.reactivos, reactivos) || other.reactivos == reactivos)&&(identical(other.fechaInicio, fechaInicio) || other.fechaInicio == fechaInicio)&&(identical(other.fechaFin, fechaFin) || other.fechaFin == fechaFin)&&(identical(other.fechaExamenInicio, fechaExamenInicio) || other.fechaExamenInicio == fechaExamenInicio)&&(identical(other.fechaExamenFin, fechaExamenFin) || other.fechaExamenFin == fechaExamenFin));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,examenId,calificacion,reactivos,fechaInicio,fechaFin);
+int get hashCode => Object.hash(runtimeType,examenId,calificacion,reactivos,fechaInicio,fechaFin,fechaExamenInicio,fechaExamenFin);
 
 @override
 String toString() {
-  return 'ExamenCalificado(examenId: $examenId, calificacion: $calificacion, reactivos: $reactivos, fechaInicio: $fechaInicio, fechaFin: $fechaFin)';
+  return 'ExamenCalificado(examenId: $examenId, calificacion: $calificacion, reactivos: $reactivos, fechaInicio: $fechaInicio, fechaFin: $fechaFin, fechaExamenInicio: $fechaExamenInicio, fechaExamenFin: $fechaExamenFin)';
 }
 
 
@@ -267,7 +275,7 @@ abstract mixin class _$ExamenCalificadoCopyWith<$Res> implements $ExamenCalifica
   factory _$ExamenCalificadoCopyWith(_ExamenCalificado value, $Res Function(_ExamenCalificado) _then) = __$ExamenCalificadoCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'ExamenId') int? examenId,@JsonKey(name: 'CalificacionObtenida') double? calificacion,@JsonKey(name: 'Reactivos') Reactivos? reactivos,@JsonKey(name: 'FechaInicio') DateTime? fechaInicio,@JsonKey(name: 'FechaFin') DateTime? fechaFin
+@JsonKey(name: 'ExamenId') int? examenId,@JsonKey(name: 'CalificacionObtenida') double? calificacion,@JsonKey(name: 'Reactivos') Reactivos? reactivos,@JsonKey(name: 'FechaInicio') DateTime? fechaInicio,@JsonKey(name: 'FechaFin') DateTime? fechaFin,@JsonKey(name: 'FechaInicioExamen') DateTime? fechaExamenInicio,@JsonKey(name: 'FechaFinExamen') DateTime? fechaExamenFin
 });
 
 
@@ -284,13 +292,15 @@ class __$ExamenCalificadoCopyWithImpl<$Res>
 
 /// Create a copy of ExamenCalificado
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? examenId = freezed,Object? calificacion = freezed,Object? reactivos = freezed,Object? fechaInicio = freezed,Object? fechaFin = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? examenId = freezed,Object? calificacion = freezed,Object? reactivos = freezed,Object? fechaInicio = freezed,Object? fechaFin = freezed,Object? fechaExamenInicio = freezed,Object? fechaExamenFin = freezed,}) {
   return _then(_ExamenCalificado(
 examenId: freezed == examenId ? _self.examenId : examenId // ignore: cast_nullable_to_non_nullable
 as int?,calificacion: freezed == calificacion ? _self.calificacion : calificacion // ignore: cast_nullable_to_non_nullable
 as double?,reactivos: freezed == reactivos ? _self.reactivos : reactivos // ignore: cast_nullable_to_non_nullable
 as Reactivos?,fechaInicio: freezed == fechaInicio ? _self.fechaInicio : fechaInicio // ignore: cast_nullable_to_non_nullable
 as DateTime?,fechaFin: freezed == fechaFin ? _self.fechaFin : fechaFin // ignore: cast_nullable_to_non_nullable
+as DateTime?,fechaExamenInicio: freezed == fechaExamenInicio ? _self.fechaExamenInicio : fechaExamenInicio // ignore: cast_nullable_to_non_nullable
+as DateTime?,fechaExamenFin: freezed == fechaExamenFin ? _self.fechaExamenFin : fechaExamenFin // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));
 }

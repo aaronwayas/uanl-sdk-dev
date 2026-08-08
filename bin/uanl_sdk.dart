@@ -12,7 +12,6 @@ void main() async {
   final results = await client.nexus.examen.getResults(
     examenId: MockData.examenId,
   );
-  print(results.toJson());
-
+  print(results);
   client.dispose();
 }

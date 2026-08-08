@@ -1,7 +1,5 @@
-import 'dart:mirrors';
-
 import 'package:uanl_sdk/src/core/base_service.dart';
-import 'package:uanl_sdk/src/nexus/models/examen/examen_model.dart';
+import 'package:uanl_sdk/src/nexus/models/examen/examen_calificado_model.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
 class ExamenService extends BaseService {

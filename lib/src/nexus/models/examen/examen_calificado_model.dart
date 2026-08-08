@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'examen_model.freezed.dart';
-part 'examen_model.g.dart';
+part 'examen_calificado_model.freezed.dart';
+part 'examen_calificado_model.g.dart';
 
 @freezed
 abstract class ExamenCalificado with _$ExamenCalificado {
@@ -11,9 +11,19 @@ abstract class ExamenCalificado with _$ExamenCalificado {
     @JsonKey(name: 'ExamenId') int? examenId,
     @JsonKey(name: 'CalificacionObtenida') double? calificacion,
     @JsonKey(name: 'Reactivos') Reactivos? reactivos,
+
+    /// Fecha en que se empezó a contestar el examen
     @JsonKey(name: 'FechaInicio') DateTime? fechaInicio,
+
+    /// Fecha en que se terminó de contestar el examen
     @JsonKey(name: 'FechaFin') DateTime? fechaFin,
+
+    @JsonKey(name: 'FechaInicioExamen') DateTime? fechaExamenInicio,
+    @JsonKey(name: 'FechaFinExamen') DateTime? fechaExamenFin,
   }) = _ExamenCalificado;
+
+  Duration? get tiempoTotal =>
+      fechaFin?.difference(fechaInicio ?? DateTime.now());
 
   factory ExamenCalificado.fromJson(Map<String, dynamic> json) =>
       _$ExamenCalificadoFromJson(json);

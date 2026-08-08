@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'examen_model.dart';
+part of 'examen_calificado_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
@@ -19,6 +19,12 @@ _ExamenCalificado _$ExamenCalificadoFromJson(Map<String, dynamic> json) =>
       fechaFin: json['FechaFin'] == null
           ? null
           : DateTime.parse(json['FechaFin'] as String),
+      fechaExamenInicio: json['FechaInicioExamen'] == null
+          ? null
+          : DateTime.parse(json['FechaInicioExamen'] as String),
+      fechaExamenFin: json['FechaFinExamen'] == null
+          ? null
+          : DateTime.parse(json['FechaFinExamen'] as String),
     );
 
 Map<String, dynamic> _$ExamenCalificadoToJson(_ExamenCalificado instance) =>
@@ -28,6 +34,8 @@ Map<String, dynamic> _$ExamenCalificadoToJson(_ExamenCalificado instance) =>
       'Reactivos': instance.reactivos,
       'FechaInicio': instance.fechaInicio?.toIso8601String(),
       'FechaFin': instance.fechaFin?.toIso8601String(),
+      'FechaInicioExamen': instance.fechaExamenInicio?.toIso8601String(),
+      'FechaFinExamen': instance.fechaExamenFin?.toIso8601String(),
     };
 
 _Reactivos _$ReactivosFromJson(Map<String, dynamic> json) => _Reactivos(
