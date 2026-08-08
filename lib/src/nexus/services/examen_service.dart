@@ -12,6 +12,19 @@ import 'package:uanl_sdk/uanl_sdk.dart';
 class ExamenService extends BaseService {
   ExamenService(super.client);
 
+  int? _extractErrorCode(Map<String, dynamic> response) {
+    final rawCode = response['Code'];
+    if (rawCode == null) return null;
+    return rawCode is int ? rawCode : int.tryParse(rawCode.toString());
+  }
+
+  void _throwIfKnownExamError(Map<String, dynamic> response) {
+    final code = _extractErrorCode(response);
+    if (code != null && _examenErrorMessages.containsKey(code)) {
+      throw ExamenException(_examenErrorMessages[code]!);
+    }
+  }
+
   static const Map<int, String> _examenErrorMessages = {
     13012: 'El examen ya ha sido contestado.',
     13026: 'El examen no está publicado.',
@@ -27,19 +40,6 @@ class ExamenService extends BaseService {
       parser: (json) => json,
     );
     return ExamenDetails.fromJson(response['ExamenEstudiantes']);
-  }
-
-  int? _extractErrorCode(Map<String, dynamic> response) {
-    final rawCode = response['Code'];
-    if (rawCode == null) return null;
-    return rawCode is int ? rawCode : int.tryParse(rawCode.toString());
-  }
-
-  void _throwIfKnownExamError(Map<String, dynamic> response) {
-    final code = _extractErrorCode(response);
-    if (code != null && _examenErrorMessages.containsKey(code)) {
-      throw ExamenException(_examenErrorMessages[code]!);
-    }
   }
 
   /// Examen/IniciarContinuarExamen/
