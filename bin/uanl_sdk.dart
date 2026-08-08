@@ -11,14 +11,11 @@ class MockData {
 
 void main() async {
   final client = UanlClient.fromEnv();
-  await client.ensureAuthenticated();
 
-  final results = await client.nexus.examen.saveAnswerMultiple(
+  final results = await client.nexus.examen.submit(
     examenId: MockData.examenId2,
-    answer: MultipleChoiceAnswer(questionId: 11720885, answer: 39497460),
   );
 
-  print(results.reactivos?.first.opciones);
-
+  print(results);
   client.dispose();
 }

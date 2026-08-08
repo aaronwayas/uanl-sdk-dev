@@ -12,8 +12,6 @@ import 'package:uanl_sdk/uanl_sdk.dart';
 //  Submit (X veces) (Se obtiene una pregunta al responder hasta obtener todas las preguntas)
 //  Finish
 
-// Solo RespuestaOpcionMultiple soportado
-
 class ExamenService extends BaseService {
   ExamenService(super.client);
 
@@ -47,9 +45,8 @@ class ExamenService extends BaseService {
     }
   }
 
-  /// TODO: Add full functionality
   /// Examen/IniciarContinuarExamen/
-  Future<Map<String, dynamic>> start({required int examenId}) async {
+  Future<ExamenEstudiante> start({required int examenId}) async {
     final response = await post<Map<String, dynamic>>(
       "Examen/IniciarContinuarExamen/",
       data: {"ExamenId": examenId},
@@ -58,13 +55,13 @@ class ExamenService extends BaseService {
 
     _throwIfKnownExamError(response);
 
-    return response;
+    return ExamenEstudiante.fromJson(response["ReactivosExamenEstudiante"]);
   }
 
   /// Examen/ContestarExamen/
   Future<ExamenEstudiante> saveAnswerMultiple({
     required int examenId,
-    required MultipleChoiceAnswer answer,
+    required OpcionRespuesta answer,
   }) async {
     final response = await post<Map<String, dynamic>>(
       "Examen/ContestarExamen/",
@@ -72,7 +69,9 @@ class ExamenService extends BaseService {
         "ExamenId": examenId,
         "RespuestaVerdaderoFalso": [],
         "RespuestaMultiple": [],
-        "RespuestaOpcionMultiple": [answer],
+        "RespuestaOpcionMultiple": [
+          {"OpcionId": answer.id, "ReactivoId": answer.reactivoId},
+        ],
         "RespuestaAbierta": [],
         "RespuestaRelacionar": [],
       },
@@ -85,7 +84,7 @@ class ExamenService extends BaseService {
   }
 
   /// Examen/FinalizarExamenEstudiante/
-  Future<dynamic> submit({required int examenId}) async {
+  Future<ExamenCalificado> submit({required int examenId}) async {
     final response = await post<Map<String, dynamic>>(
       "Examen/FinalizarExamenEstudiante/",
       data: {"ExamenId": examenId},
@@ -94,7 +93,7 @@ class ExamenService extends BaseService {
 
     _throwIfKnownExamError(response);
 
-    return response['ExamenEstudiantes'];
+    return ExamenCalificado.fromJson(response['EstudianteExamen']);
   }
 
   Future<ExamenCalificado> getResults({required int examenId}) async {
