@@ -1,9 +1,6 @@
-import 'dart:convert';
-
-import 'package:html/parser.dart' as html_parser;
 import 'package:uanl_sdk/src/core/base_service.dart';
-import 'package:uanl_sdk/src/nexus/models/examen/answer/answer_model.dart';
-import 'package:uanl_sdk/src/nexus/models/examen/examen_calificado_model.dart';
+import 'package:uanl_sdk/src/nexus/models/examen/calificado//examen_calificado_model.dart';
+import 'package:uanl_sdk/src/nexus/models/examen/details/examen_details_model.dart';
 import 'package:uanl_sdk/src/nexus/models/examen/reactivo/reactivo_models.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
@@ -23,13 +20,13 @@ class ExamenService extends BaseService {
   };
 
   /// Examen/ConsultarExamenEstudiante/
-  Future<dynamic> getDetails({required int examenId}) async {
+  Future<ExamenDetails> getDetails({required int examenId}) async {
     final response = await post<Map<String, dynamic>>(
       "Examen/ConsultarExamenEstudiante/",
       data: {"ExamenId": examenId},
       parser: (json) => json,
     );
-    return response['ExamenEstudiantes'];
+    return ExamenDetails.fromJson(response['ExamenEstudiantes']);
   }
 
   int? _extractErrorCode(Map<String, dynamic> response) {
