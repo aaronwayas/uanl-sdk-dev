@@ -2,10 +2,33 @@ import 'package:uanl_sdk/src/core/base_service.dart';
 import 'package:uanl_sdk/src/nexus/models/examen/examen_calificado_model.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
+// Flujo de un examen:
+//  Start  (Se inicia el examen, se obtiene la primera pregunta)
+//  Submit (X veces) (Se obtiene una pregunta al responder hasta obtener todas las preguntas)
+//  Finish
+
 class ExamenService extends BaseService {
   ExamenService(super.client);
 
+  static const Map<int, String> _examenErrorMessages = {
+    13012: 'El examen ya ha sido contestado.',
+    13026: 'El examen no está publicado.',
+    1003: 'No tiene permitido realizar una acción sobre un examen ajeno.',
+    1004: 'Los valores proporcionados no son correctos.',
+  };
+
+  /// Examen/ConsultarExamenEstudiante/
+  Future<dynamic> getDetails({required int examenId}) async {
+    final response = await post<Map<String, dynamic>>(
+      "Examen/ConsultarExamenEstudiante/",
+      data: {"ExamenId": examenId},
+      parser: (json) => json,
+    );
+    return response['ExamenEstudiantes'];
+  }
+
   /// TODO: Add full functionality
+  /// Examen/IniciarContinuarExamen/
   Future<Map<String, dynamic>> start({required int examenId}) async {
     final response = await post<Map<String, dynamic>>(
       "Examen/IniciarContinuarExamen/",
@@ -13,23 +36,34 @@ class ExamenService extends BaseService {
       parser: (json) => json,
     );
 
-    if (response.containsKey('Code')) {
-      final code = response['Code'] as int?;
-      switch (code) {
-        case 13012:
-          throw ExamenException('El exámen ya ha sido finalizado.');
-        case 13026:
-          throw ExamenException('El exámen no está publicado.');
-        case 1003:
-          throw ExamenException(
-            'No tiene permitido realizar una acción sobre un examen ajeno.',
-          );
-        case 1004:
-          throw ExamenException('Los valores proporcionados no son correctos.');
-      }
+    final rawCode = response['Code'];
+    final code = rawCode is int ? rawCode : int.tryParse(rawCode.toString());
+
+    if (code != null && _examenErrorMessages.containsKey(code)) {
+      throw ExamenException(_examenErrorMessages[code]!);
     }
 
     return response;
+  }
+
+  /// Examen/ContestarExamen/
+  Future<dynamic> saveAnswer({required int examenId}) async {
+    final response = await post<Map<String, dynamic>>(
+      "Examen/ContestarExamen/",
+      data: {},
+      parser: (json) => json,
+    );
+    return response['ExamenEstudiantes'];
+  }
+
+  /// Examen/FinalizarExamenEstudiante/
+  Future<dynamic> submit({required int examenId}) async {
+    final response = await post<Map<String, dynamic>>(
+      "Examen/FinalizarExamenEstudiante/",
+      data: {},
+      parser: (json) => json,
+    );
+    return response['ExamenEstudiantes'];
   }
 
   Future<ExamenCalificado> getResults({required int examenId}) async {
