@@ -1,3 +1,4 @@
+import 'package:uanl_sdk/src/nexus/services/examen_service.dart';
 import 'package:uanl_sdk/src/nexus/services/materia_service.dart';
 import 'package:uanl_sdk/src/nexus/services/portafolio_service.dart';
 import 'package:uanl_sdk/src/nexus/services/tareas_service.dart';
@@ -11,6 +12,7 @@ class NexusService {
   late final TareaService _tareaService;
   late final PortafolioService _portafolioService;
   late final UtilsService _utilsService;
+  late final ExamenService _examenService;
 
   NexusService(UanlClient client) {
     _userService = UserService(client);
@@ -18,6 +20,7 @@ class NexusService {
     _tareaService = TareaService(client);
     _portafolioService = PortafolioService(client);
     _utilsService = UtilsService(client);
+    _examenService = ExamenService(client);
   }
 
   UserService get profile => _userService;
@@ -25,4 +28,5 @@ class NexusService {
   TareaService get tareas => _tareaService;
   PortafolioService get portafolio => _portafolioService;
   UtilsService get utils => _utilsService;
+  ExamenService get examen => _examenService;
 }

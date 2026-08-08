@@ -74,3 +74,8 @@ class NexusProfileNotFoundException extends UanlException {
     super.message = 'No se encontró ningún perfil en Nexus.',
   ]);
 }
+
+/// Thrown when a Exam fails
+class ExamenException extends UanlException {
+  const ExamenException([super.message = 'Error en el examen.']);
+}
