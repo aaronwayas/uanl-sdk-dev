@@ -10,10 +10,11 @@ void main() async {
   final client = UanlClient.fromEnv();
   await client.ensureAuthenticated();
 
-  final results = await client.nexus.examen.getDetails(
-    examenId: MockData.examenId,
-  );
+  final watch = Stopwatch()..start();
+  final results = await client.nexus.utils.isTokenValid();
+  watch.stop();
 
   print(results);
+  print('Time: ${watch.elapsedMilliseconds}ms');
   client.dispose();
 }

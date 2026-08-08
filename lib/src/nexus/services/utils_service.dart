@@ -1,17 +1,19 @@
 import 'package:uanl_sdk/src/core/base_service.dart';
-import 'package:uanl_sdk/src/nexus/models/bitacora/nexus_bitacora.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
 class UtilsService extends BaseService {
   UtilsService(super.client);
 
-  Future<bool> isTokenValid() async {
+  Future<dynamic> isTokenValid() async {
+    if (client.currentSession == null) return false;
+
     return await post(
-      "https://apib.nexus.uanl.mx/BitacoraApi/Bitacora/InsertarBitacora",
+      "Sistema/ConsultarFecha",
       data: {},
       headers: {"cursoId": "0", "eventoid": "0"},
       parser: (json) {
-        return NexusBitacora.fromJson(json).isSuccess;
+        if (json["Code"] == 2011) return false;
+        return true;
       },
     );
   }
