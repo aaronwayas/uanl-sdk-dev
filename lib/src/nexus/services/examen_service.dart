@@ -66,100 +66,20 @@ class ExamenService extends BaseService {
     required int examenId,
     required MultipleChoiceAnswer answer,
   }) async {
-    // final response = await post<Map<String, dynamic>>(
-    //   "Examen/ContestarExamen/",
-    //   data: {
-    //     "ExamenId": examenId,
-    //     "RespuestaVerdaderoFalso": [],
-    //     "RespuestaMultiple": [],
-    //     "RespuestaOpcionMultiple": [answer],
-    //     "RespuestaAbierta": [],
-    //     "RespuestaRelacionar": [],
-    //   },
-    //   parser: (json) => json,
-    // );
+    final response = await post<Map<String, dynamic>>(
+      "Examen/ContestarExamen/",
+      data: {
+        "ExamenId": examenId,
+        "RespuestaVerdaderoFalso": [],
+        "RespuestaMultiple": [],
+        "RespuestaOpcionMultiple": [answer],
+        "RespuestaAbierta": [],
+        "RespuestaRelacionar": [],
+      },
+      parser: (json) => json,
+    );
 
-    final mockData = '''
-    {
-        "ReactivosExamenEstudiante": {
-            "TiempoRestante": 1683,
-            "ReactivosBloquesTotales": 5,
-            "ReactivosBloquesFaltantes": 1,
-            "Reactivos": [
-                {
-                    "Reactivo": {
-                        "ReactivosId": 11720886,
-                        "ExamenId": 1549064,
-                        "TipoReactivoId": 2,
-                        "Posicion": 4,
-                        "Descripcion": "<p><strong>Fill in the blank with the correct option.</strong></p><p><br></p><p>No, I don&rsquo;t want to stay home, I _______ go to a restaurant.</p>",
-                        "RetroalimentacionCorrecta": "",
-                        "RetroalimentacionIncorrecta": "",
-                        "Estado": true,
-                        "Valor": 20,
-                        "Tiempo": 0,
-                        "Bloque": 0
-                    },
-                    "ReactivoRespuestaMultiple": [],
-                    "ReactivoRespuestaOpcionMultiple": [
-                        {
-                            "ReactivoRespuestaOpcionMultipleId": 39497463,
-                            "ReactivosId": 11720886,
-                            "Posicion": 2,
-                            "Respuesta": "<p>don’t want to</p>",
-                            "EsCorrecta": false,
-                            "Estado": true
-                        },
-                        {
-                            "ReactivoRespuestaOpcionMultipleId": 39497464,
-                            "ReactivosId": 11720886,
-                            "Posicion": 3,
-                            "Respuesta": "<p>would rather </p>",
-                            "EsCorrecta": false,
-                            "Estado": true
-                        },
-                        {
-                            "ReactivoRespuestaOpcionMultipleId": 39497465,
-                            "ReactivosId": 11720886,
-                            "Posicion": 1,
-                            "Respuesta": "<p>would prefer</p>",
-                            "EsCorrecta": false,
-                            "Estado": true
-                        }
-                    ],
-                    "ReactivoRespuestaRelacionarDerecha": [],
-                    "ReactivoRespuestaRelacionarIzquierda": [],
-                    "ReactivoRespuestaVerdaderoFalso": {
-                        "ReactivoRespuestaVerdaderoFalsoId": 0,
-                        "ReactivosId": 0,
-                        "Respuesta": false,
-                        "TipoRespuestaVerdaderoFalsoId": 0,
-                        "Estado": false
-                    }
-                }
-            ],
-            "RespuestasEstudiante": {
-                "RespuestaAbierta": [],
-                "RespuestaMultiple": [],
-                "RespuestaOpcionMultiple": [],
-                "RespuestaRelacionar": [],
-                "RespuestaVerdaderoFalso": []
-            }
-        },
-        "Sesion": {
-            "AreaAcademicaId": 0,
-            "RolId": 0,
-            "Tiempo": {
-                "Restante": 19200,
-                "Sistema": "2026-08-07T15:22:35.91"
-            },
-            "Token": "0BPYLBsSefO+Z/fe0vPcdYML8MRrH91GqrkSiZXVmQt98BAUZDZf3B3BT/q8zQLZMSAxXbGWQ6KQQXrSAXi5AfbyPwYmThYef3fsmZ29a8IOfLnvgNH4zV6D7+y6DB+mW7o+WgRXUf0Viy/XVL0EhmYwfz3rmk3xS7rZu/uYipy0WcBQDAM7l3onfVCWMMMUrSt/SenD17rdCqsQ+lz68kgd/AAHv6euqXTZnXV7FuWUBRrwaR9scDSFBFoKn7pPBAU9GMPJoWCKOWq0cwQ1/LOf8VZx3LClfBww3yEGaM59JTsXLaOZW+2JfYR4ZTgHJYEiQM6NOcVmDjzwLr/d2H9I5FWzG8ZGzHtAGAAlvUjWBC4SrVKXBMoh7siin7nronVBfYeq6ElwBhcYE9Aq/e5NiQhm0c7GbJtV4tpprVfpGQJwl+X6neYd7I3qr4vUqMco+D1t3pw4Qc4aPF5WvfyZISnKY6GSbuajURKTXLVzXbOJekCwCRGOLi5haEV+"
-        },
-        "Resultados": []
-    }
-    ''';
-
-    final response = jsonDecode(mockData);
+    _throwIfKnownExamError(response);
 
     return ExamenEstudiante.fromJson(response['ReactivosExamenEstudiante']);
   }
@@ -182,7 +102,6 @@ class ExamenService extends BaseService {
       "Examen/ConsultarCalificacionExamenEstudiante/",
       data: {"ExamenId": examenId},
       parser: (json) {
-        print(json);
         if (json["ExamenEstudiante"] == null) {
           throw ExamenException(
             "La respuesta del servidor no contiene 'ExamenEstudiante'.",
