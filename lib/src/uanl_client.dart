@@ -1,5 +1,7 @@
 import 'package:dotenv/dotenv.dart';
+import 'package:uanl_sdk/src/auth/auth_abc.dart';
 import 'package:uanl_sdk/src/auth/auth_client.dart';
+import 'package:uanl_sdk/src/auth/auth_mock.dart';
 import 'package:uanl_sdk/src/auth/nexus/nexus_client.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_client.dart';
 import 'package:uanl_sdk/src/core/uanl_dio.dart';
@@ -12,7 +14,9 @@ class UanlClient {
   final String password;
   final UanlDio dio;
 
-  final AuthClient? _providedAuthClient;
+  final AuthABC? _providedAuthClient;
+
+  final bool mock;
 
   AuthSession? _session;
 
@@ -21,15 +25,18 @@ class UanlClient {
     required this.password,
     UanlDio? dio,
     AuthClient? authClient,
+    this.mock = false,
   }) : dio = dio ?? UanlDio(),
        _providedAuthClient = authClient;
 
-  late final AuthClient _authClient =
+  late final AuthABC _authClient =
       _providedAuthClient ??
-      AuthClient(
-        siaseClient: SiaseClient(dio: dio),
-        nexusAuth: NexusAuth(dio: dio),
-      );
+      (mock
+          ? AuthMock()
+          : AuthClient(
+              siaseClient: SiaseClient(dio: dio),
+              nexusAuth: NexusAuth(dio: dio),
+            ));
 
   late final SiaseService siase = SiaseService(this);
 
@@ -79,6 +86,14 @@ class UanlClient {
     return UanlClient(user: user, password: password, dio: dio);
   }
 
+  factory UanlClient.fromMock({UanlDio? dio}) {
+    return UanlClient(
+      user: 'Student',
+      password: 'password123@',
+      dio: dio,
+      mock: true,
+    );
+  }
   Map<String, String> get params => currentSession!.params.toQuery();
 
   void dispose() {

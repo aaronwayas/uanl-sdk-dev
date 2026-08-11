@@ -3,7 +3,7 @@ import 'package:uanl_sdk/src/core/base_service.dart';
 class UtilsService extends BaseService {
   UtilsService(super.client);
 
-  Future<dynamic> isTokenValid() async {
+  Future<bool> isTokenValid() async {
     if (client.currentSession == null) return false;
 
     return await post(

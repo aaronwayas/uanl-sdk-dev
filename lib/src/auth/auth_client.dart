@@ -1,8 +1,9 @@
+import 'package:uanl_sdk/src/auth/auth_abc.dart';
 import 'package:uanl_sdk/src/auth/auth_models.dart';
 import 'package:uanl_sdk/src/auth/nexus/nexus_client.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_client.dart';
 
-class AuthClient {
+class AuthClient implements AuthABC {
   final SiaseClient _siaseClient;
   final NexusAuth _nexusAuth;
 
@@ -10,6 +11,7 @@ class AuthClient {
     : _siaseClient = siaseClient ?? SiaseClient(),
       _nexusAuth = nexusAuth ?? NexusAuth();
 
+  @override
   Future<AuthSession> login(String user, String password) async {
     final siaseResult = await _siaseClient.login(user, password);
 

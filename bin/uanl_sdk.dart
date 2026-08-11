@@ -7,14 +7,9 @@ class MockData {
 }
 
 void main() async {
-  final client = UanlClient.fromEnv();
+  final client = UanlClient.fromMock();
   await client.ensureAuthenticated();
-
-  final watch = Stopwatch()..start();
-  final results = await client.nexus.utils.isTokenValid();
-  watch.stop();
-
-  print(results);
-  print('Time: ${watch.elapsedMilliseconds}ms');
   client.dispose();
+
+  print(client.currentSession!.toJson());
 }
