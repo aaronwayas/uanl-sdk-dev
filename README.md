@@ -1,5 +1,7 @@
 # UANL SDK
 
+Este SDK es un proyecto **personal y experimental**, creado con fines de aprendizaje y uso particular. No está afiliado, respaldado ni mantenido por la Universidad Autónoma de Nuevo León (UANL). Úsalo bajo tu propia responsabilidad y respetando siempre los términos de uso de los servicios de la UANL.
+
 ## Description
 
 bla bla bla

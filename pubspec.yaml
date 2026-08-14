@@ -1,7 +1,8 @@
 name: uanl_sdk
-description: A sample command-line application.
+description: An unoffical SDK for the UANL API (Nexus, Siase).
 version: 1.0.0
-# repository: https://github.com/my_org/my_repo
+repository: https://github.com/aaronwayas/uanl-sdk-dev
+license: GPL-3.0-or-later
 
 environment:
   sdk: ^3.11.5
