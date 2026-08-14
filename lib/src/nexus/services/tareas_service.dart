@@ -1,8 +1,6 @@
 import 'package:uanl_sdk/src/core/base_service.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
-import 'package:uanl_sdk/src/nexus/services/abc/tarea_service_abc.dart';
-
 class TareaService extends BaseService implements TareaServiceABC {
   TareaService(super.client);
 

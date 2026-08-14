@@ -1,4 +1,3 @@
-import 'package:uanl_sdk/src/nexus/services/abc/services_abc.dart';
 import 'package:uanl_sdk/src/nexus/services/mock/services_mock.dart';
 
 import 'package:uanl_sdk/src/nexus/services/examen_service.dart';

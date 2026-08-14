@@ -1,6 +1,3 @@
-import 'package:uanl_sdk/src/siase/services/abc/evaluacion_service_abc.dart';
-import 'package:uanl_sdk/src/siase/services/abc/horarios_service_abc.dart';
-import 'package:uanl_sdk/src/siase/services/abc/kardex_service_abc.dart';
 import 'package:uanl_sdk/src/siase/services/evaluacion_service.dart';
 import 'package:uanl_sdk/src/siase/services/horarios_service.dart';
 import 'package:uanl_sdk/src/siase/services/kardex_service.dart';

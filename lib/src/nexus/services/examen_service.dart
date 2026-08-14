@@ -9,8 +9,6 @@ import 'package:uanl_sdk/uanl_sdk.dart';
 //  Submit (X veces) (Se obtiene una pregunta al responder hasta obtener todas las preguntas)
 //  Finish
 
-import 'package:uanl_sdk/src/nexus/services/abc/examen_service_abc.dart';
-
 class ExamenService extends BaseService implements ExamenServiceABC {
   ExamenService(super.client);
 
