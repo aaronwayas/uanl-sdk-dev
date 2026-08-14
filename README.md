@@ -1,57 +1,104 @@
 # UANL SDK
 
-Este SDK es un proyecto **personal y experimental**, creado con fines de aprendizaje y uso particular. No está afiliado, respaldado ni mantenido por la Universidad Autónoma de Nuevo León (UANL). Úsalo bajo tu propia responsabilidad y respetando siempre los términos de uso de los servicios de la UANL.
+SDK no oficial desarrollado en Dart para interactuar con las plataformas digitales de la Universidad Autónoma de Nuevo León (UANL), incluyendo los servicios de Nexus y SIASE.
 
-## Description
+## Descargo de Responsabilidad
 
-bla bla bla
+Este proyecto es independiente y experimental. No está afiliado, respaldado ni mantenido por la Universidad Autónoma de Nuevo León (UANL). El uso de esta biblioteca queda bajo la responsabilidad del desarrollador y debe respetar los términos de servicio de las plataformas institucionales.
 
-## Instalation
+## Instalación
 
-Para usar el SDK es necesario agregarlo como dependencia en el archivo `pubspec.yaml`.
-
-> [!IMPORTANT]
-> Previamente y obligatoriamente debe configurarse el acceso al repositorio privado mediante SSH o HTTPS con token, para permitir la descarga del repositorio privado desde Github. Para esto preguntale a chatgpt..
-
-Se debe agregar la siguiente linea en el archivo `pubspec.yaml`:
+Agregue la dependencia a su archivo `pubspec.yaml` mediante la referencia a Git:
 
 ```yaml
-uanl_sdk:
-  git:
-    url: git@github.com:aaronwayas/uanl-sdk-dev.git
+dependencies:
+  uanl_sdk:
+    git:
+      url: git@github.com:aaronwayas/uanl-sdk-dev.git
 ```
 
-## Usage
+## Características
 
-### Ejemplo de uso
+- Autenticación unificada para servicios Nexus y SIASE.
+- Módulo Nexus: Consulta de perfil, materias, tareas, portafolio de evidencias y exámenes.
+- Módulo SIASE: Consulta de kardex académico, horarios y evaluaciones.
+- Modo Mock Integrado: Pruebas unitarias e integración sin conexión mediante `UanlClient.fromMock()`.
+- Estadísticas de Red: Monitoreo de peticiones y consumo de datos a través de `NetworkStats`.
 
-Es practicamente como usar el SDK, dentro de client.nexus estan todos los servicios y dentro de cada servicio estan todos los metodos que hay disponibles en la API de Nexus. Tambien esta client.siase con los servicios de Siase.
+## Uso Básico
+
+### Inicialización y Autenticación
 
 ```dart
 import 'package:uanl_sdk/uanl_sdk.dart';
 
 void main() async {
-  final client = UanlClient(user: 'Matricula', password: 'Password');
+  final client = UanlClient(
+    user: 'MATRICULA',
+    password: 'PASSWORD',
+  );
+
   await client.login();
 
-  final profile = await client.nexus.profile.get();
+  // Consulta de perfil en Nexus
+  final profile = await client.nexus.user.get();
   print(profile);
 
   client.dispose();
 }
 ```
 
-### Iniciar sesion con credenciales en .env
+### Inicialización mediante Variables de Entorno
 
-Este es simplemente para pruebas y revisar si todo esta funcionando correctamente.
+Para entornos de desarrollo local, es posible cargar las credenciales desde un archivo `.env`:
 
 ```dart
 import 'package:uanl_sdk/uanl_sdk.dart';
 
 void main() async {
+  // Requiere las variables UANL_USER y UANL_PASSWORD en el archivo .env
   final client = UanlClient.fromEnv();
   await client.ensureAuthenticated();
 
   client.dispose();
 }
 ```
+
+### Modo Mock para Pruebas
+
+Para desarrollar interfaces o realizar pruebas sin realizar peticiones a los servidores reales:
+
+```dart
+import 'package:uanl_sdk/uanl_sdk.dart';
+
+void main() async {
+  final client = UanlClient.fromMock();
+  await client.login();
+
+  final materias = await client.nexus.materia.get();
+  print(materias);
+
+  final kardex = await client.siase.kardex.getKardex();
+  print(kardex);
+}
+```
+
+## Servicios Disponibles
+
+### Nexus (`client.nexus`)
+
+- `user`: Obtención e inspección del perfil de estudiante.
+- `materia`: Listado de asignaturas cursadas.
+- `tareas`: Estructura de tareas y estado de entregas.
+- `portafolio`: Evaluables, calificaciones y retroalimentación.
+- `examen`: Exámenes programados e información asociada.
+
+### SIASE (`client.siase`)
+
+- `kardex`: Historial académico y calificaciones por periodo.
+- `horarios`: Horario de clases del semestre activo.
+- `evaluaciones`: Evaluaciones docentes y estatus.
+
+## Licencia
+
+Este proyecto está bajo la licencia GNU General Public License v3.0 (GPL-3.0). Para más información, consulte el archivo `LICENCE`.
