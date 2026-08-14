@@ -1,5 +1,5 @@
 import 'package:uanl_sdk/src/core/base_service.dart';
-import 'package:uanl_sdk/src/nexus/models/examen/calificado//examen_calificado_model.dart';
+import 'package:uanl_sdk/src/nexus/models/examen/calificado/examen_calificado_model.dart';
 import 'package:uanl_sdk/src/nexus/models/examen/details/examen_details_model.dart';
 import 'package:uanl_sdk/src/nexus/models/examen/reactivo/reactivo_models.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
@@ -9,7 +9,9 @@ import 'package:uanl_sdk/uanl_sdk.dart';
 //  Submit (X veces) (Se obtiene una pregunta al responder hasta obtener todas las preguntas)
 //  Finish
 
-class ExamenService extends BaseService {
+import 'package:uanl_sdk/src/nexus/services/abc/examen_service_abc.dart';
+
+class ExamenService extends BaseService implements ExamenServiceABC {
   ExamenService(super.client);
 
   int? _extractErrorCode(Map<String, dynamic> response) {
@@ -33,6 +35,7 @@ class ExamenService extends BaseService {
   };
 
   /// Examen/ConsultarExamenEstudiante/
+  @override
   Future<ExamenDetails> getDetails({required int examenId}) async {
     final response = await post<Map<String, dynamic>>(
       "Examen/ConsultarExamenEstudiante/",
@@ -43,6 +46,7 @@ class ExamenService extends BaseService {
   }
 
   /// Examen/IniciarContinuarExamen/
+  @override
   Future<ExamenEstudiante> start({required int examenId}) async {
     final response = await post<Map<String, dynamic>>(
       "Examen/IniciarContinuarExamen/",
@@ -56,6 +60,7 @@ class ExamenService extends BaseService {
   }
 
   /// Examen/ContestarExamen/
+  @override
   Future<ExamenEstudiante> saveAnswerMultiple({
     required int examenId,
     required OpcionRespuesta answer,
@@ -81,6 +86,7 @@ class ExamenService extends BaseService {
   }
 
   /// Examen/FinalizarExamenEstudiante/
+  @override
   Future<ExamenCalificado> submit({required int examenId}) async {
     final response = await post<Map<String, dynamic>>(
       "Examen/FinalizarExamenEstudiante/",
@@ -93,6 +99,8 @@ class ExamenService extends BaseService {
     return ExamenCalificado.fromJson(response['EstudianteExamen']);
   }
 
+  /// Examen/ConsultarCalificacionExamenEstudiante/
+  @override
   Future<ExamenCalificado> getResults({required int examenId}) async {
     final response = await post(
       "Examen/ConsultarCalificacionExamenEstudiante/",

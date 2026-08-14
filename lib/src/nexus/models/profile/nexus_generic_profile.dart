@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:uanl_sdk/src/core/mock/mock_data_store.dart';
 import 'package:uanl_sdk/src/extensions/human_name.dart';
 
 part 'nexus_generic_profile.freezed.dart';
@@ -20,6 +21,18 @@ abstract class NexusGenericProfile with _$NexusGenericProfile {
 
   factory NexusGenericProfile.fromJson(Map<String, dynamic> json) =>
       _$NexusGenericProfileFromJson(json);
+
+  static NexusGenericProfile mock({MockDataStore? store}) {
+    final s = store ?? MockDataStore();
+    return NexusGenericProfile(
+      cuentaId: s.cuentaId,
+      nombreUsuario: s.matricula,
+      nombre: s.nombre,
+      apellidoPaterno: s.apellidoPaterno,
+      correoUniversitario: s.correoUniversitario,
+      apellidoMaterno: s.apellidoMaterno,
+    );
+  }
 
   @override
   String toString() => toJson().toString();

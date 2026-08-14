@@ -3,3 +3,6 @@
 .dart_tool/
 /.env
 /testing-ignore
+
+# Reasonix workspace metadata
+/.reasonix/

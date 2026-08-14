@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:uanl_sdk/src/core/mock/mock_data_store.dart';
 import 'package:uanl_sdk/src/extensions/human_name.dart';
 
 part 'nexus_profile.freezed.dart';
@@ -20,6 +21,17 @@ abstract class NexusPersona with _$NexusPersona {
   factory NexusPersona.fromJson(Map<String, dynamic> json) =>
       _$NexusPersonaFromJson(json);
 
+  static NexusPersona mock({MockDataStore? store}) {
+    final s = store ?? MockDataStore();
+    return NexusPersona(
+      personaId: s.personaId,
+      nombre: s.nombre,
+      apellidoPaterno: s.apellidoPaterno,
+      apellidoMaterno: s.apellidoMaterno,
+      cuentas: [NexusCuenta.mock(store: s)],
+    );
+  }
+
   @override
   String toString() => toJson().toString();
 }
@@ -39,6 +51,15 @@ abstract class NexusCuenta with _$NexusCuenta {
   factory NexusCuenta.fromJson(Map<String, dynamic> json) =>
       _$NexusCuentaFromJson(json);
 
+  static NexusCuenta mock({MockDataStore? store}) {
+    final s = store ?? MockDataStore();
+    return NexusCuenta(
+      nombreUsuario: s.matricula,
+      correoUniversitario: s.correoUniversitario,
+      areasAcademicas: [NexusAreaAcademicaRel.mock(store: s)],
+    );
+  }
+
   @override
   String toString() => toJson().toString();
 }
@@ -55,6 +76,14 @@ abstract class NexusAreaAcademicaRel with _$NexusAreaAcademicaRel {
 
   factory NexusAreaAcademicaRel.fromJson(Map<String, dynamic> json) =>
       _$NexusAreaAcademicaRelFromJson(json);
+
+  static NexusAreaAcademicaRel mock({MockDataStore? store}) {
+    final s = store ?? MockDataStore();
+    return NexusAreaAcademicaRel(
+      areaAcademica: NexusAreaAcademica.mock(store: s),
+      roles: [const NexusRol(rolId: 5)],
+    );
+  }
 
   @override
   String toString() => toJson().toString();
@@ -76,6 +105,17 @@ abstract class NexusAreaAcademica with _$NexusAreaAcademica {
   factory NexusAreaAcademica.fromJson(Map<String, dynamic> json) =>
       _$NexusAreaAcademicaFromJson(json);
 
+  static NexusAreaAcademica mock({MockDataStore? store}) {
+    final s = store ?? MockDataStore();
+    return NexusAreaAcademica(
+      areaAcademicaId: s.areaAcademicaId,
+      nombre:
+          '${s.dependencia.$2}-${s.nivelAcademico.$2} ${s.nivelAcademico.$1}',
+      dependencia: NexusDependencia.mock(store: s),
+      nivelAcademico: NexusNivelAcademico.mock(store: s),
+    );
+  }
+
   @override
   String toString() => toJson().toString();
 }
@@ -94,6 +134,15 @@ abstract class NexusDependencia with _$NexusDependencia {
   factory NexusDependencia.fromJson(Map<String, dynamic> json) =>
       _$NexusDependenciaFromJson(json);
 
+  static NexusDependencia mock({MockDataStore? store}) {
+    final s = store ?? MockDataStore();
+    return NexusDependencia(
+      dependenciaId: s.areaAcademicaId,
+      nombre: s.dependencia.$1,
+      nombreCorto: s.dependencia.$2,
+    );
+  }
+
   @override
   String toString() => toJson().toString();
 }
@@ -111,6 +160,15 @@ abstract class NexusNivelAcademico with _$NexusNivelAcademico {
 
   factory NexusNivelAcademico.fromJson(Map<String, dynamic> json) =>
       _$NexusNivelAcademicoFromJson(json);
+
+  static NexusNivelAcademico mock({MockDataStore? store}) {
+    final s = store ?? MockDataStore();
+    return NexusNivelAcademico(
+      nivelAcademicoId: s.nivelAcademico.$3,
+      nombre: s.nivelAcademico.$1,
+      abreviatura: s.nivelAcademico.$2,
+    );
+  }
 
   @override
   String toString() => toJson().toString();

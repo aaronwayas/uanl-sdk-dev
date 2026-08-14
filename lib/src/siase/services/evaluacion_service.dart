@@ -6,9 +6,12 @@ import 'package:uanl_sdk/src/siase/models/shared/periodo_model.dart';
 import 'package:uanl_sdk/src/siase/parsers/evaluacion_parser.dart';
 import 'package:uanl_sdk/src/siase/parsers/options_html.dart';
 
-class EvaluacionService extends BaseService {
+import 'package:uanl_sdk/src/siase/services/abc/evaluacion_service_abc.dart';
+
+class EvaluacionService extends BaseService implements EvaluacionServiceABC {
   EvaluacionService(super.client);
 
+  @override
   Future<List<MateriaEvaluacion>> getEvaluacion(Periodo periodo) async {
     final query = Uri(queryParameters: client.params).query;
 
@@ -31,6 +34,7 @@ class EvaluacionService extends BaseService {
     return result;
   }
 
+  @override
   Future<List<Periodo>> getPeriodos() async {
     // TODO: Parse Periodos with PeriodosParser()
     final html = await getRaw(

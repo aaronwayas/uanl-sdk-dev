@@ -1,9 +1,11 @@
 import 'package:uanl_sdk/src/core/base_service.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
-class MateriaService extends BaseService {
-  MateriaService(super.client);
+import 'package:uanl_sdk/src/nexus/services/abc/materia_service_abc.dart';
 
+class MateriaService extends BaseService implements MateriaServiceABC {
+  MateriaService(super.client);
+  @override
   Future<NexusMateria> get(int cursoId) async {
     return post(
       "Curso/ConsultarDetalleCurso",
@@ -20,6 +22,7 @@ class MateriaService extends BaseService {
     );
   }
 
+  @override
   Future<List<NexusMateria>> getAll() async {
     return post(
       "Curso/ConsultarCarpetaCursos",

@@ -12,7 +12,7 @@ import 'package:uanl_sdk/uanl_sdk.dart';
 class UanlClient {
   final String user;
   final String password;
-  final UanlDio dio;
+  final UanlDio? _dio;
 
   final AuthABC? _providedAuthClient;
 
@@ -20,14 +20,22 @@ class UanlClient {
 
   AuthSession? _session;
 
+  late final MockDataStore? _mockStore = mock ? MockDataStore() : null;
+
   UanlClient({
     required this.user,
     required this.password,
     UanlDio? dio,
     AuthClient? authClient,
     this.mock = false,
-  }) : dio = dio ?? UanlDio(),
+  }) : _dio = dio ?? (mock ? null : UanlDio()),
        _providedAuthClient = authClient;
+
+  UanlDio get dio =>
+      _dio ??
+      (throw StateError(
+        'El cliente HTTP Dio no está disponible cuando UanlClient está en modo Mock.',
+      ));
 
   late final AuthABC _authClient =
       _providedAuthClient ??
@@ -38,20 +46,21 @@ class UanlClient {
               nexusAuth: NexusAuth(dio: dio),
             ));
 
-  late final SiaseService siase = SiaseService(this);
+  late final SiaseService siase = SiaseService(this, mockStore: _mockStore);
 
-  late final NexusService nexus = NexusService(this);
+  late final NexusService nexus = NexusService(this, mockStore: _mockStore);
 
   AuthSession? get currentSession => _session;
 
-  NetworkStats get networkStats => dio.networkStatsInterceptor.stats;
+  NetworkStats get networkStats =>
+      _dio?.networkStatsInterceptor.stats ?? NetworkStats();
 
   Future<AuthSession> login() async {
     final session = await _authClient.login(user, password);
 
     _session = session;
 
-    dio.options.headers.addAll({
+    _dio?.options.headers.addAll({
       'token': session.token,
       'sistemaid': '1',
       'rolid': '5',
@@ -68,7 +77,7 @@ class UanlClient {
   }
 
   void setToken(String token) {
-    dio.options.headers.addAll({'token': token});
+    _dio?.options.headers.addAll({'token': token});
   }
 
   factory UanlClient.fromEnv({UanlDio? dio, String envFile = '.env'}) {
@@ -94,9 +103,9 @@ class UanlClient {
       mock: true,
     );
   }
-  Map<String, String> get params => currentSession!.params.toQuery();
+  Map<String, String> get params => currentSession!.params.toJson();
 
   void dispose() {
-    dio.close();
+    _dio?.close();
   }
 }

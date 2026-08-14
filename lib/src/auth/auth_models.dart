@@ -15,7 +15,7 @@ class AuthSession {
   factory AuthSession.mock() =>
       AuthSession(token: _generateToken(bytes: 96), params: SIASEParams.mock());
 
-  Map<String, dynamic> toJson() => {'token': token, ...params.toQuery()};
+  Map<String, dynamic> toJson() => {'token': token, ...params.toJson()};
 
   static String _generateToken({int bytes = 32}) {
     final random = Random.secure();
@@ -87,7 +87,7 @@ class SIASEParams {
     tipCve: json['HTMLTipCve']?.toString() ?? '',
   );
 
-  Map<String, String> toQuery() => {
+  Map<String, String> toJson() => {
     'HTMLUsuario': usuario,
     'HTMLtrim': trim,
     'HTMLCve_Dependencia': dependencia,

@@ -1,10 +1,13 @@
 import 'package:uanl_sdk/src/core/base_service.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
 
-class TareaService extends BaseService {
+import 'package:uanl_sdk/src/nexus/services/abc/tarea_service_abc.dart';
+
+class TareaService extends BaseService implements TareaServiceABC {
   TareaService(super.client);
 
   /// Obtiene los detalles de una tarea
+  @override
   Future<NexusTarea> get(int cursoId, int evidenciaId) async {
     return post(
       "Estructura/ConsultarDetalleEvidencia",
@@ -22,6 +25,7 @@ class TareaService extends BaseService {
   }
 
   /// Obtiene la estrucutura, mas no la calificacion obtenida
+  @override
   Future<NexusEstructura> getEstructura(int cursoId) async {
     return post(
       "Estructura/ConsultarEstructura",
@@ -38,6 +42,7 @@ class TareaService extends BaseService {
     );
   }
 
+  @override
   Future<List<NexusEntrega>> getEntregas(int cursoId, int evidenciaId) async {
     return post(
       "Tarea/ConsultarEntregas",

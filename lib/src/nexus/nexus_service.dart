@@ -1,32 +1,45 @@
+import 'package:uanl_sdk/src/nexus/services/abc/services_abc.dart';
+import 'package:uanl_sdk/src/nexus/services/mock/services_mock.dart';
+
 import 'package:uanl_sdk/src/nexus/services/examen_service.dart';
 import 'package:uanl_sdk/src/nexus/services/materia_service.dart';
 import 'package:uanl_sdk/src/nexus/services/portafolio_service.dart';
 import 'package:uanl_sdk/src/nexus/services/tareas_service.dart';
 import 'package:uanl_sdk/src/nexus/services/user_service.dart';
 import 'package:uanl_sdk/src/nexus/services/utils_service.dart';
+
 import 'package:uanl_sdk/uanl_sdk.dart';
 
 class NexusService {
-  late final UserService _userService;
-  late final MateriaService _materiaService;
-  late final TareaService _tareaService;
-  late final PortafolioService _portafolioService;
-  late final UtilsService _utilsService;
-  late final ExamenService _examenService;
+  late final UserServiceABC _userService;
+  late final MateriaServiceABC _materiaService;
+  late final TareaServiceABC _tareaService;
+  late final PortafolioServiceABC _portafolioService;
+  late final UtilsServiceABC _utilsService;
+  late final ExamenServiceABC _examenService;
 
-  NexusService(UanlClient client) {
-    _userService = UserService(client);
-    _materiaService = MateriaService(client);
-    _tareaService = TareaService(client);
-    _portafolioService = PortafolioService(client);
-    _utilsService = UtilsService(client);
-    _examenService = ExamenService(client);
+  NexusService(UanlClient client, {MockDataStore? mockStore}) {
+    if (mockStore != null) {
+      _userService = UserServiceMock(mockStore);
+      _materiaService = MateriaServiceMock(mockStore);
+      _tareaService = TareaServiceMock(mockStore);
+      _portafolioService = PortafolioServiceMock(mockStore);
+      _utilsService = UtilsServiceMock();
+      _examenService = ExamenServiceMock();
+    } else {
+      _userService = UserService(client);
+      _materiaService = MateriaService(client);
+      _tareaService = TareaService(client);
+      _portafolioService = PortafolioService(client);
+      _utilsService = UtilsService(client);
+      _examenService = ExamenService(client);
+    }
   }
 
-  UserService get profile => _userService;
-  MateriaService get materia => _materiaService;
-  TareaService get tareas => _tareaService;
-  PortafolioService get portafolio => _portafolioService;
-  UtilsService get utils => _utilsService;
-  ExamenService get examen => _examenService;
+  UserServiceABC get profile => _userService;
+  MateriaServiceABC get materia => _materiaService;
+  TareaServiceABC get tareas => _tareaService;
+  PortafolioServiceABC get portafolio => _portafolioService;
+  UtilsServiceABC get utils => _utilsService;
+  ExamenServiceABC get examen => _examenService;
 }

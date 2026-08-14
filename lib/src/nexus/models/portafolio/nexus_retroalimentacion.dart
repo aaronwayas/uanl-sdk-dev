@@ -8,6 +8,17 @@ part 'nexus_retroalimentacion.g.dart';
 abstract class NexusRetroalimentacion with _$NexusRetroalimentacion {
   const NexusRetroalimentacion._();
 
+  static NexusRetroalimentacion mock() {
+    return NexusRetroalimentacion(
+      retroalimentacionId: MockHelpers.randomInt(100000, 999999),
+      descripcion: 'Buen trabajo, se nota el esfuerzo en la investigación.',
+      estudiantes: [],
+      equipo: null,
+      enEquipo: false,
+      fechaModificacion: MockHelpers.randomPastDate(daysAgo: 30),
+    );
+  }
+
   @JsonSerializable(explicitToJson: true)
   const factory NexusRetroalimentacion({
     @JsonKey(name: 'RetroalimentacionId') required int retroalimentacionId,

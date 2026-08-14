@@ -1,5 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'package:uanl_sdk/src/core/mock/mock_data_store.dart';
+import 'package:uanl_sdk/src/core/mock/mock_helpers.dart';
+
 part 'kardex_model.freezed.dart';
 part 'kardex_model.g.dart';
 
@@ -11,6 +14,13 @@ abstract class Oportunidad with _$Oportunidad {
     required int numero,
     @JsonKey(name: 'calificacion') int? value,
   }) = _Oportunidad;
+
+  static Oportunidad mock({int numero = 1}) {
+    return Oportunidad(
+      numero: numero,
+      value: numero == 1 ? MockHelpers.randomInt(60, 100) : null,
+    );
+  }
 
   factory Oportunidad.fromJson(Map<String, dynamic> json) =>
       _$OportunidadFromJson(json);
@@ -31,6 +41,18 @@ abstract class Materia with _$Materia {
     required List<Oportunidad> oportunidades,
     int? laboratorios,
   }) = _Materia;
+
+  static Materia mock({int? semestre, String? nombre}) {
+    return Materia(
+      semestre: semestre ?? MockHelpers.randomInt(1, 10),
+      modulo: 0,
+      clave:
+          '${MockHelpers.randomInt(100, 999)}${MockHelpers.randomInt(100, 999)}',
+      nombre: nombre ?? MockHelpers.randomElement(MockHelpers.materiasSiase),
+      oportunidades: [Oportunidad.mock(numero: 1), Oportunidad.mock(numero: 2)],
+      laboratorios: null,
+    );
+  }
 
   factory Materia.fromJson(Map<String, dynamic> json) =>
       _$MateriaFromJson(json);
@@ -59,6 +81,15 @@ abstract class DatosAlumno with _$DatosAlumno {
     required String planEstudio,
   }) = _DatosAlumno;
 
+  static DatosAlumno mock({MockDataStore? store}) {
+    final s = store ?? MockDataStore();
+    return DatosAlumno(
+      nombre: '${s.nombre} ${s.apellidoPaterno} ${s.apellidoMaterno}',
+      carrera: s.carrera,
+      planEstudio: s.planEstudio,
+    );
+  }
+
   factory DatosAlumno.fromJson(Map<String, dynamic> json) =>
       _$DatosAlumnoFromJson(json);
 
@@ -75,6 +106,21 @@ abstract class Kardex with _$Kardex {
     required DatosAlumno alumno,
     required List<Materia> materias,
   }) = _Kardex;
+
+  static Kardex mock({MockDataStore? store}) {
+    final s = store ?? MockDataStore();
+    final materias = <Materia>[];
+    for (var sem = 1; sem <= MockHelpers.randomInt(2, 6); sem++) {
+      final numMaterias = MockHelpers.randomInt(4, 7);
+      for (var i = 0; i < numMaterias; i++) {
+        materias.add(Materia.mock(semestre: sem));
+      }
+    }
+    return Kardex(
+      alumno: DatosAlumno.mock(store: s),
+      materias: materias,
+    );
+  }
 
   factory Kardex.fromJson(Map<String, dynamic> json) => _$KardexFromJson(json);
 

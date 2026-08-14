@@ -43,7 +43,7 @@ void main() {
         tipCve: '01',
       );
 
-      final query = params.toQuery();
+      final query = params.toJson();
 
       expect(query, {
         "HTMLUsuario": '1234567',
@@ -59,7 +59,7 @@ void main() {
       });
     });
 
-    test('fromQuery should build correct object', () {
+    test('fromJson should build correct object', () {
       final query = {
         "HTMLUsuario": '1234567',
         "HTMLtrim": '1',
@@ -73,7 +73,7 @@ void main() {
         "HTMLTipCve": '01',
       };
 
-      final params = SIASEParams.fromQuery(query);
+      final params = SIASEParams.fromJson(query);
 
       expect(params.usuario, '1234567');
       expect(params.trim, '1');
@@ -88,9 +88,9 @@ void main() {
     });
 
     test(
-      'fromQuery should handle null/missing values gracefully with empty strings',
+      'fromJson should handle null/missing values gracefully with empty strings',
       () {
-        final params = SIASEParams.fromQuery({});
+        final params = SIASEParams.fromJson({});
         expect(params.usuario, '');
         expect(params.trim, '');
         expect(params.dependencia, '');

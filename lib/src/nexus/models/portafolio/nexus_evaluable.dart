@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:uanl_sdk/src/core/mock/mock_helpers.dart';
 import 'package:uanl_sdk/src/nexus/models/entregas/nexus_entrega.dart';
 import 'package:uanl_sdk/src/nexus/models/portafolio/nexus_calificacion.dart';
 import 'package:uanl_sdk/src/nexus/models/portafolio/nexus_retroalimentacion.dart';
@@ -9,6 +10,30 @@ part 'nexus_evaluable.g.dart';
 @freezed
 abstract class NexusEvaluable with _$NexusEvaluable {
   const NexusEvaluable._();
+
+  static NexusEvaluable mock({String? materiaNombre}) {
+    final now = DateTime.now();
+    final start = now.subtract(Duration(days: MockHelpers.randomInt(7, 60)));
+    final end = now.add(Duration(days: MockHelpers.randomInt(1, 30)));
+    return NexusEvaluable(
+      materia: materiaNombre,
+      calificacion: NexusCalificacion.mock(),
+      calificacionExamen: null,
+      etapaId: MockHelpers.randomInt(2000000, 2999999),
+      posicion: MockHelpers.randomInt(1, 5),
+      nombre: MockHelpers.randomElement(MockHelpers.evidenciasDescripciones),
+      valor: MockHelpers.randomDouble(5.0, 15.0),
+      tipoElementoId: 1,
+      equipoId: null,
+      elementoId: MockHelpers.randomInt(4000000, 4999999),
+      fechaInicio: start,
+      fechaFin: end,
+      fechaLimite: end,
+      enEquipo: false,
+      entregas: [],
+      retroalimentaciones: [],
+    );
+  }
 
   @JsonSerializable(explicitToJson: true)
   const factory NexusEvaluable({
