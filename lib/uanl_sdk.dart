@@ -39,4 +39,3 @@ export 'src/siase/models/shared/periodo_model.dart';
 export 'src/core/interceptors/network_stats_interceptor.dart';
 export 'src/core/mock/mock_data_store.dart';
 export 'src/core/mock/mock_helpers.dart';
-
