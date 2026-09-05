@@ -101,4 +101,4 @@ void main() async {
 
 ## Licencia
 
-Este proyecto está bajo la licencia GNU General Public License v3.0 (GPL-3.0). Para más información, consulte el archivo `LICENCE`.
+Este proyecto está bajo la licencia GNU General Public License v3.0 (GPL-3.0). Para más información, consulte el archivo [LICENSE](file:///d:/uanl/uanl-sdk/LICENSE).

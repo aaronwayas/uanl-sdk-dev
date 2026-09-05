@@ -23,9 +23,12 @@ class TareaServiceMock implements TareaServiceABC {
 
   @override
   Future<List<NexusEntrega>> getEntregas(int cursoId, int evidenciaId) async {
-    return List.generate(
-      MockHelpers.randomInt(0, 3),
-      (_) => NexusEntrega.mock(),
-    );
+    return [];
   }
+
+  @override
+  Future<List<NexusEntrega>> getEntregasEquipo(int equipoId, int elementoId) async {
+    return [];
+  }
+
 }

@@ -62,4 +62,29 @@ class TareaService extends BaseService implements TareaServiceABC {
       },
     );
   }
+
+
+  @override
+  Future<List<NexusEntrega>> getEntregasEquipo(int equipoId, int elementoId) async {
+    return post(
+      "Equipo/ConsultarArchivosCarpetas",
+      data: {
+        "EquipoId": equipoId,
+        "CarpetaId": 0,
+        "ElementoId": elementoId,
+        "TipoElementoId": 1,
+      },
+      parser: (json) {
+        final entregasJson = json['Archivos'];
+        if (entregasJson == null) {
+          throw const NexusInvalidResponseException(
+            'La respuesta no contiene los datos de las entregas.',
+          );
+        }
+        return (entregasJson as List<dynamic>)
+            .map((json) => NexusEntrega.fromJson(json))
+            .toList();
+      },
+    );
+  }
 }

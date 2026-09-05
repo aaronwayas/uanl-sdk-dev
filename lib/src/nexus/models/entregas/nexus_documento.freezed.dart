@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NexusDocumento {
 
-@JsonKey(name: 'DocumentoId') int get documentoId;@JsonKey(name: 'Nombre') String get nombre;@JsonKey(name: 'Extension') String get extension;@JsonKey(name: 'Peso') int? get peso;@JsonKey(name: 'URL') String get url;@JsonKey(name: 'TipoDocumentoId') int get tipoDocumentoId;@JsonKey(name: 'Descargable') bool get descargable;@JsonKey(name: 'FechaCreacion') DateTime get fechaCreacion;@JsonKey(name: 'FechaModificacion') DateTime get fechaModificacion;
+@JsonKey(name: 'DocumentoId') int get documentoId;@JsonKey(name: 'Nombre') String get nombre;@JsonKey(name: 'Extension') String get extension;@JsonKey(name: 'Peso') int? get peso;@JsonKey(name: 'URL') String get url;@JsonKey(name: 'TipoDocumentoId') int get tipoDocumentoId;@JsonKey(name: 'Descargable') bool get descargable;@JsonKey(name: 'FechaCreacion') DateTime get fechaCreacion;@JsonKey(name: 'FechaModificacion') DateTime get fechaModificacion;@JsonKey(name: 'Cuenta') NexusGenericProfile? get cuenta;
 /// Create a copy of NexusDocumento
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,12 +28,12 @@ $NexusDocumentoCopyWith<NexusDocumento> get copyWith => _$NexusDocumentoCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NexusDocumento&&(identical(other.documentoId, documentoId) || other.documentoId == documentoId)&&(identical(other.nombre, nombre) || other.nombre == nombre)&&(identical(other.extension, extension) || other.extension == extension)&&(identical(other.peso, peso) || other.peso == peso)&&(identical(other.url, url) || other.url == url)&&(identical(other.tipoDocumentoId, tipoDocumentoId) || other.tipoDocumentoId == tipoDocumentoId)&&(identical(other.descargable, descargable) || other.descargable == descargable)&&(identical(other.fechaCreacion, fechaCreacion) || other.fechaCreacion == fechaCreacion)&&(identical(other.fechaModificacion, fechaModificacion) || other.fechaModificacion == fechaModificacion));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NexusDocumento&&(identical(other.documentoId, documentoId) || other.documentoId == documentoId)&&(identical(other.nombre, nombre) || other.nombre == nombre)&&(identical(other.extension, extension) || other.extension == extension)&&(identical(other.peso, peso) || other.peso == peso)&&(identical(other.url, url) || other.url == url)&&(identical(other.tipoDocumentoId, tipoDocumentoId) || other.tipoDocumentoId == tipoDocumentoId)&&(identical(other.descargable, descargable) || other.descargable == descargable)&&(identical(other.fechaCreacion, fechaCreacion) || other.fechaCreacion == fechaCreacion)&&(identical(other.fechaModificacion, fechaModificacion) || other.fechaModificacion == fechaModificacion)&&(identical(other.cuenta, cuenta) || other.cuenta == cuenta));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,documentoId,nombre,extension,peso,url,tipoDocumentoId,descargable,fechaCreacion,fechaModificacion);
+int get hashCode => Object.hash(runtimeType,documentoId,nombre,extension,peso,url,tipoDocumentoId,descargable,fechaCreacion,fechaModificacion,cuenta);
 
 
 
@@ -44,11 +44,11 @@ abstract mixin class $NexusDocumentoCopyWith<$Res>  {
   factory $NexusDocumentoCopyWith(NexusDocumento value, $Res Function(NexusDocumento) _then) = _$NexusDocumentoCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'DocumentoId') int documentoId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'Extension') String extension,@JsonKey(name: 'Peso') int? peso,@JsonKey(name: 'URL') String url,@JsonKey(name: 'TipoDocumentoId') int tipoDocumentoId,@JsonKey(name: 'Descargable') bool descargable,@JsonKey(name: 'FechaCreacion') DateTime fechaCreacion,@JsonKey(name: 'FechaModificacion') DateTime fechaModificacion
+@JsonKey(name: 'DocumentoId') int documentoId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'Extension') String extension,@JsonKey(name: 'Peso') int? peso,@JsonKey(name: 'URL') String url,@JsonKey(name: 'TipoDocumentoId') int tipoDocumentoId,@JsonKey(name: 'Descargable') bool descargable,@JsonKey(name: 'FechaCreacion') DateTime fechaCreacion,@JsonKey(name: 'FechaModificacion') DateTime fechaModificacion,@JsonKey(name: 'Cuenta') NexusGenericProfile? cuenta
 });
 
 
-
+$NexusGenericProfileCopyWith<$Res>? get cuenta;
 
 }
 /// @nodoc
@@ -61,7 +61,7 @@ class _$NexusDocumentoCopyWithImpl<$Res>
 
 /// Create a copy of NexusDocumento
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? documentoId = null,Object? nombre = null,Object? extension = null,Object? peso = freezed,Object? url = null,Object? tipoDocumentoId = null,Object? descargable = null,Object? fechaCreacion = null,Object? fechaModificacion = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? documentoId = null,Object? nombre = null,Object? extension = null,Object? peso = freezed,Object? url = null,Object? tipoDocumentoId = null,Object? descargable = null,Object? fechaCreacion = null,Object? fechaModificacion = null,Object? cuenta = freezed,}) {
   return _then(_self.copyWith(
 documentoId: null == documentoId ? _self.documentoId : documentoId // ignore: cast_nullable_to_non_nullable
 as int,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
@@ -72,10 +72,23 @@ as String,tipoDocumentoId: null == tipoDocumentoId ? _self.tipoDocumentoId : tip
 as int,descargable: null == descargable ? _self.descargable : descargable // ignore: cast_nullable_to_non_nullable
 as bool,fechaCreacion: null == fechaCreacion ? _self.fechaCreacion : fechaCreacion // ignore: cast_nullable_to_non_nullable
 as DateTime,fechaModificacion: null == fechaModificacion ? _self.fechaModificacion : fechaModificacion // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,cuenta: freezed == cuenta ? _self.cuenta : cuenta // ignore: cast_nullable_to_non_nullable
+as NexusGenericProfile?,
   ));
 }
+/// Create a copy of NexusDocumento
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NexusGenericProfileCopyWith<$Res>? get cuenta {
+    if (_self.cuenta == null) {
+    return null;
+  }
 
+  return $NexusGenericProfileCopyWith<$Res>(_self.cuenta!, (value) {
+    return _then(_self.copyWith(cuenta: value));
+  });
+}
 }
 
 
@@ -157,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'DocumentoId')  int documentoId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'Extension')  String extension, @JsonKey(name: 'Peso')  int? peso, @JsonKey(name: 'URL')  String url, @JsonKey(name: 'TipoDocumentoId')  int tipoDocumentoId, @JsonKey(name: 'Descargable')  bool descargable, @JsonKey(name: 'FechaCreacion')  DateTime fechaCreacion, @JsonKey(name: 'FechaModificacion')  DateTime fechaModificacion)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'DocumentoId')  int documentoId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'Extension')  String extension, @JsonKey(name: 'Peso')  int? peso, @JsonKey(name: 'URL')  String url, @JsonKey(name: 'TipoDocumentoId')  int tipoDocumentoId, @JsonKey(name: 'Descargable')  bool descargable, @JsonKey(name: 'FechaCreacion')  DateTime fechaCreacion, @JsonKey(name: 'FechaModificacion')  DateTime fechaModificacion, @JsonKey(name: 'Cuenta')  NexusGenericProfile? cuenta)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NexusDocumento() when $default != null:
-return $default(_that.documentoId,_that.nombre,_that.extension,_that.peso,_that.url,_that.tipoDocumentoId,_that.descargable,_that.fechaCreacion,_that.fechaModificacion);case _:
+return $default(_that.documentoId,_that.nombre,_that.extension,_that.peso,_that.url,_that.tipoDocumentoId,_that.descargable,_that.fechaCreacion,_that.fechaModificacion,_that.cuenta);case _:
   return orElse();
 
 }
@@ -178,10 +191,10 @@ return $default(_that.documentoId,_that.nombre,_that.extension,_that.peso,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'DocumentoId')  int documentoId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'Extension')  String extension, @JsonKey(name: 'Peso')  int? peso, @JsonKey(name: 'URL')  String url, @JsonKey(name: 'TipoDocumentoId')  int tipoDocumentoId, @JsonKey(name: 'Descargable')  bool descargable, @JsonKey(name: 'FechaCreacion')  DateTime fechaCreacion, @JsonKey(name: 'FechaModificacion')  DateTime fechaModificacion)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'DocumentoId')  int documentoId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'Extension')  String extension, @JsonKey(name: 'Peso')  int? peso, @JsonKey(name: 'URL')  String url, @JsonKey(name: 'TipoDocumentoId')  int tipoDocumentoId, @JsonKey(name: 'Descargable')  bool descargable, @JsonKey(name: 'FechaCreacion')  DateTime fechaCreacion, @JsonKey(name: 'FechaModificacion')  DateTime fechaModificacion, @JsonKey(name: 'Cuenta')  NexusGenericProfile? cuenta)  $default,) {final _that = this;
 switch (_that) {
 case _NexusDocumento():
-return $default(_that.documentoId,_that.nombre,_that.extension,_that.peso,_that.url,_that.tipoDocumentoId,_that.descargable,_that.fechaCreacion,_that.fechaModificacion);case _:
+return $default(_that.documentoId,_that.nombre,_that.extension,_that.peso,_that.url,_that.tipoDocumentoId,_that.descargable,_that.fechaCreacion,_that.fechaModificacion,_that.cuenta);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +211,10 @@ return $default(_that.documentoId,_that.nombre,_that.extension,_that.peso,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'DocumentoId')  int documentoId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'Extension')  String extension, @JsonKey(name: 'Peso')  int? peso, @JsonKey(name: 'URL')  String url, @JsonKey(name: 'TipoDocumentoId')  int tipoDocumentoId, @JsonKey(name: 'Descargable')  bool descargable, @JsonKey(name: 'FechaCreacion')  DateTime fechaCreacion, @JsonKey(name: 'FechaModificacion')  DateTime fechaModificacion)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'DocumentoId')  int documentoId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'Extension')  String extension, @JsonKey(name: 'Peso')  int? peso, @JsonKey(name: 'URL')  String url, @JsonKey(name: 'TipoDocumentoId')  int tipoDocumentoId, @JsonKey(name: 'Descargable')  bool descargable, @JsonKey(name: 'FechaCreacion')  DateTime fechaCreacion, @JsonKey(name: 'FechaModificacion')  DateTime fechaModificacion, @JsonKey(name: 'Cuenta')  NexusGenericProfile? cuenta)?  $default,) {final _that = this;
 switch (_that) {
 case _NexusDocumento() when $default != null:
-return $default(_that.documentoId,_that.nombre,_that.extension,_that.peso,_that.url,_that.tipoDocumentoId,_that.descargable,_that.fechaCreacion,_that.fechaModificacion);case _:
+return $default(_that.documentoId,_that.nombre,_that.extension,_that.peso,_that.url,_that.tipoDocumentoId,_that.descargable,_that.fechaCreacion,_that.fechaModificacion,_that.cuenta);case _:
   return null;
 
 }
@@ -213,7 +226,7 @@ return $default(_that.documentoId,_that.nombre,_that.extension,_that.peso,_that.
 
 @JsonSerializable(explicitToJson: true)
 class _NexusDocumento extends NexusDocumento {
-  const _NexusDocumento({@JsonKey(name: 'DocumentoId') required this.documentoId, @JsonKey(name: 'Nombre') required this.nombre, @JsonKey(name: 'Extension') required this.extension, @JsonKey(name: 'Peso') required this.peso, @JsonKey(name: 'URL') required this.url, @JsonKey(name: 'TipoDocumentoId') required this.tipoDocumentoId, @JsonKey(name: 'Descargable') required this.descargable, @JsonKey(name: 'FechaCreacion') required this.fechaCreacion, @JsonKey(name: 'FechaModificacion') required this.fechaModificacion}): super._();
+  const _NexusDocumento({@JsonKey(name: 'DocumentoId') required this.documentoId, @JsonKey(name: 'Nombre') required this.nombre, @JsonKey(name: 'Extension') required this.extension, @JsonKey(name: 'Peso') required this.peso, @JsonKey(name: 'URL') required this.url, @JsonKey(name: 'TipoDocumentoId') required this.tipoDocumentoId, @JsonKey(name: 'Descargable') required this.descargable, @JsonKey(name: 'FechaCreacion') required this.fechaCreacion, @JsonKey(name: 'FechaModificacion') required this.fechaModificacion, @JsonKey(name: 'Cuenta') this.cuenta}): super._();
   factory _NexusDocumento.fromJson(Map<String, dynamic> json) => _$NexusDocumentoFromJson(json);
 
 @override@JsonKey(name: 'DocumentoId') final  int documentoId;
@@ -225,6 +238,7 @@ class _NexusDocumento extends NexusDocumento {
 @override@JsonKey(name: 'Descargable') final  bool descargable;
 @override@JsonKey(name: 'FechaCreacion') final  DateTime fechaCreacion;
 @override@JsonKey(name: 'FechaModificacion') final  DateTime fechaModificacion;
+@override@JsonKey(name: 'Cuenta') final  NexusGenericProfile? cuenta;
 
 /// Create a copy of NexusDocumento
 /// with the given fields replaced by the non-null parameter values.
@@ -239,12 +253,12 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NexusDocumento&&(identical(other.documentoId, documentoId) || other.documentoId == documentoId)&&(identical(other.nombre, nombre) || other.nombre == nombre)&&(identical(other.extension, extension) || other.extension == extension)&&(identical(other.peso, peso) || other.peso == peso)&&(identical(other.url, url) || other.url == url)&&(identical(other.tipoDocumentoId, tipoDocumentoId) || other.tipoDocumentoId == tipoDocumentoId)&&(identical(other.descargable, descargable) || other.descargable == descargable)&&(identical(other.fechaCreacion, fechaCreacion) || other.fechaCreacion == fechaCreacion)&&(identical(other.fechaModificacion, fechaModificacion) || other.fechaModificacion == fechaModificacion));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NexusDocumento&&(identical(other.documentoId, documentoId) || other.documentoId == documentoId)&&(identical(other.nombre, nombre) || other.nombre == nombre)&&(identical(other.extension, extension) || other.extension == extension)&&(identical(other.peso, peso) || other.peso == peso)&&(identical(other.url, url) || other.url == url)&&(identical(other.tipoDocumentoId, tipoDocumentoId) || other.tipoDocumentoId == tipoDocumentoId)&&(identical(other.descargable, descargable) || other.descargable == descargable)&&(identical(other.fechaCreacion, fechaCreacion) || other.fechaCreacion == fechaCreacion)&&(identical(other.fechaModificacion, fechaModificacion) || other.fechaModificacion == fechaModificacion)&&(identical(other.cuenta, cuenta) || other.cuenta == cuenta));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,documentoId,nombre,extension,peso,url,tipoDocumentoId,descargable,fechaCreacion,fechaModificacion);
+int get hashCode => Object.hash(runtimeType,documentoId,nombre,extension,peso,url,tipoDocumentoId,descargable,fechaCreacion,fechaModificacion,cuenta);
 
 
 
@@ -255,11 +269,11 @@ abstract mixin class _$NexusDocumentoCopyWith<$Res> implements $NexusDocumentoCo
   factory _$NexusDocumentoCopyWith(_NexusDocumento value, $Res Function(_NexusDocumento) _then) = __$NexusDocumentoCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'DocumentoId') int documentoId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'Extension') String extension,@JsonKey(name: 'Peso') int? peso,@JsonKey(name: 'URL') String url,@JsonKey(name: 'TipoDocumentoId') int tipoDocumentoId,@JsonKey(name: 'Descargable') bool descargable,@JsonKey(name: 'FechaCreacion') DateTime fechaCreacion,@JsonKey(name: 'FechaModificacion') DateTime fechaModificacion
+@JsonKey(name: 'DocumentoId') int documentoId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'Extension') String extension,@JsonKey(name: 'Peso') int? peso,@JsonKey(name: 'URL') String url,@JsonKey(name: 'TipoDocumentoId') int tipoDocumentoId,@JsonKey(name: 'Descargable') bool descargable,@JsonKey(name: 'FechaCreacion') DateTime fechaCreacion,@JsonKey(name: 'FechaModificacion') DateTime fechaModificacion,@JsonKey(name: 'Cuenta') NexusGenericProfile? cuenta
 });
 
 
-
+@override $NexusGenericProfileCopyWith<$Res>? get cuenta;
 
 }
 /// @nodoc
@@ -272,7 +286,7 @@ class __$NexusDocumentoCopyWithImpl<$Res>
 
 /// Create a copy of NexusDocumento
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? documentoId = null,Object? nombre = null,Object? extension = null,Object? peso = freezed,Object? url = null,Object? tipoDocumentoId = null,Object? descargable = null,Object? fechaCreacion = null,Object? fechaModificacion = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? documentoId = null,Object? nombre = null,Object? extension = null,Object? peso = freezed,Object? url = null,Object? tipoDocumentoId = null,Object? descargable = null,Object? fechaCreacion = null,Object? fechaModificacion = null,Object? cuenta = freezed,}) {
   return _then(_NexusDocumento(
 documentoId: null == documentoId ? _self.documentoId : documentoId // ignore: cast_nullable_to_non_nullable
 as int,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
@@ -283,11 +297,24 @@ as String,tipoDocumentoId: null == tipoDocumentoId ? _self.tipoDocumentoId : tip
 as int,descargable: null == descargable ? _self.descargable : descargable // ignore: cast_nullable_to_non_nullable
 as bool,fechaCreacion: null == fechaCreacion ? _self.fechaCreacion : fechaCreacion // ignore: cast_nullable_to_non_nullable
 as DateTime,fechaModificacion: null == fechaModificacion ? _self.fechaModificacion : fechaModificacion // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,cuenta: freezed == cuenta ? _self.cuenta : cuenta // ignore: cast_nullable_to_non_nullable
+as NexusGenericProfile?,
   ));
 }
 
+/// Create a copy of NexusDocumento
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NexusGenericProfileCopyWith<$Res>? get cuenta {
+    if (_self.cuenta == null) {
+    return null;
+  }
 
+  return $NexusGenericProfileCopyWith<$Res>(_self.cuenta!, (value) {
+    return _then(_self.copyWith(cuenta: value));
+  });
+}
 }
 
 // dart format on

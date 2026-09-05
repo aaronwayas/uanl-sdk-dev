@@ -8,18 +8,18 @@ part of 'nexus_entrega.dart';
 
 _NexusEntrega _$NexusEntregaFromJson(Map<String, dynamic> json) =>
     _NexusEntrega(
-      entregaId: (json['EntregaId'] as num).toInt(),
+      entregaId: (json['EntregaId'] as num?)?.toInt(),
       cuentaId: (json['CuentaId'] as num?)?.toInt(),
       tipoElementoId: (json['TipoElementoId'] as num?)?.toInt(),
       elementoId: (json['ElementoId'] as num?)?.toInt(),
-      enEquipo: json['EnEquipo'] as bool,
+      enEquipo: json['EnEquipo'] as bool? ?? false,
       equipo: json['Equipo'] == null
           ? null
           : NexusEntregaEquipo.fromJson(json['Equipo'] as Map<String, dynamic>),
       documento: json['Documento'] == null
           ? null
           : NexusDocumento.fromJson(json['Documento'] as Map<String, dynamic>),
-      tipoEntrega: (json['TipoEntrega'] as num).toInt(),
+      tipoEntrega: (json['TipoEntrega'] as num?)?.toInt(),
       recursoExterno: json['RecursoExterno'] == null
           ? null
           : NexusRecursoExterno.fromJson(
