@@ -67,5 +67,18 @@ void main() {
         throwsA(isA<UanlConfigurationException>()),
       );
     });
+
+    test(
+      'setToken configures only Nexus and supports detached clients',
+      () async {
+        final client = UanlClient(user: '', password: '');
+
+        client.setToken('nexus-token');
+
+        expect(client.dio.options.headers['token'], 'nexus-token');
+        expect(client.siaseDio.options.headers['token'], isNull);
+        await client.ensureAuthenticated();
+      },
+    );
   });
 }

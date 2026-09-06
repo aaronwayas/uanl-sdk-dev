@@ -79,7 +79,9 @@ class UanlClient {
   }
 
   Future<void> ensureAuthenticated() async {
-    if (_session == null ||
+    final token = dio.options.headers['token']?.toString().trim();
+    if (token == null ||
+        token.isEmpty ||
         (_sessionExpiresAt != null &&
             DateTime.now().toUtc().isAfter(_sessionExpiresAt!))) {
       invalidateSession();
@@ -95,6 +97,10 @@ class UanlClient {
     }
     // Deliberately only mutate the Nexus client.
     dio.options.headers['token'] = normalized;
+    // A detached client restored from secure storage has no SIASE session
+    // object, but its Nexus token is still usable until the conservative
+    // local expiry. This preserves the historical setToken() workflow.
+    _sessionExpiresAt = DateTime.now().toUtc().add(const Duration(hours: 8));
   }
 
   /// Invalidates local credentials without logging sensitive values.
