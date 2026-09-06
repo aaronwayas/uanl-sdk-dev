@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_models.dart';
 import 'package:uanl_sdk/src/core/response_validation.dart';
+import 'package:uanl_sdk/src/core/uanl_dio.dart';
 
 class NexusAuth {
   static const _url =
@@ -74,14 +75,12 @@ class NexusAuth {
     _dio.close();
   }
 
-  static Dio _defaultDio() => Dio(
-    BaseOptions(
+  static Dio _defaultDio() => UanlDio.nexus(
+    baseOptions: BaseOptions(
       baseUrl: 'https://api.nexus.uanl.mx/',
       connectTimeout: const Duration(seconds: 15),
       receiveTimeout: const Duration(seconds: 20),
       sendTimeout: const Duration(seconds: 45),
-      followRedirects: false,
-      maxRedirects: 0,
       headers: {'Content-Type': 'application/json'},
       responseType: ResponseType.json,
     ),

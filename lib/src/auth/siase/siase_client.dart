@@ -1,10 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:uanl_sdk/src/core/platform_config.dart'
-    if (dart.library.io) 'package:uanl_sdk/src/core/platform_config_native.dart';
-
 import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_models.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_parser.dart';
+import 'package:uanl_sdk/src/core/uanl_dio.dart';
 
 class SiaseClient {
   static const _baseUrl = 'https://deimos.dgi.uanl.mx/cgi-bin/wspd_cgi.sh';
@@ -89,19 +87,12 @@ class SiaseClient {
     _dio.close();
   }
 
-  static Dio _buildDio() {
-    final dio = Dio(
-      BaseOptions(
-        connectTimeout: const Duration(seconds: 15),
-        receiveTimeout: const Duration(seconds: 30),
-        followRedirects: false,
-        maxRedirects: 0,
-        responseType: ResponseType.plain,
-      ),
-    );
-
-    configurePlatformDio(dio);
-
-    return dio;
-  }
+  static Dio _buildDio() => UanlDio.siase(
+    baseOptions: BaseOptions(
+      baseUrl: 'https://deimos.dgi.uanl.mx/cgi-bin/',
+      connectTimeout: const Duration(seconds: 15),
+      receiveTimeout: const Duration(seconds: 30),
+      responseType: ResponseType.plain,
+    ),
+  );
 }
