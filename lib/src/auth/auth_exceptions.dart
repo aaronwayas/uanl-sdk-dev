@@ -61,6 +61,32 @@ class NexusRequestException extends UanlAuthException {
   ]);
 }
 
+/// Thrown when a URL, redirect or host is outside the SDK allowlist.
+class UnsafeUrlException extends UanlException {
+  const UnsafeUrlException([super.message = 'La URL no está permitida.']);
+}
+
+/// Thrown when an API response is not the documented shape.
+class InvalidResponseException extends UanlException {
+  const InvalidResponseException([
+    super.message = 'La respuesta del servicio no tiene un formato válido.',
+  ]);
+}
+
+/// Thrown when a session is no longer usable and must be logged in again.
+class SessionExpiredException extends UanlAuthException {
+  const SessionExpiredException([
+    super.message = 'La sesión expiró. Inicia sesión nuevamente.',
+  ]);
+}
+
+/// Thrown when a transfer exceeds the configured safety limit.
+class TransferLimitException extends UanlException {
+  const TransferLimitException([
+    super.message = 'El archivo supera el límite permitido de 50 MiB.',
+  ]);
+}
+
 /// Thrown when SDK configuration is invalid or environment variables are missing.
 class UanlConfigurationException extends UanlException {
   const UanlConfigurationException([

@@ -53,9 +53,12 @@ class TareaService extends BaseService {
             'La respuesta no contiene los datos de las entregas.',
           );
         }
-        return (entregasJson as List<dynamic>)
-            .map((json) => NexusEntrega.fromJson(json))
-            .toList();
+        if (entregasJson is! List) {
+          throw const NexusInvalidResponseException(
+            'La respuesta de entregas no tiene una lista válida.',
+          );
+        }
+        return entregasJson.map((json) => NexusEntrega.fromJson(json)).toList();
       },
     );
   }

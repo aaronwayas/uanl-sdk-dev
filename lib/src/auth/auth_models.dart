@@ -1,11 +1,21 @@
+import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
+
 class AuthSession {
   final String token;
   final SIASEParams params;
 
   const AuthSession({required this.token, required this.params});
 
-  factory AuthSession.fromJson(Map<String, dynamic> json) =>
-      AuthSession(token: json['token'], params: SIASEParams.fromJson(json));
+  factory AuthSession.fromJson(Map<String, dynamic> json) {
+    final token = json['token'];
+    if (token is! String || token.trim().isEmpty) {
+      throw const InvalidResponseException(
+        'La sesión no contiene un token válido.',
+      );
+    }
+    final params = SIASEParams.fromJsonStrict(json);
+    return AuthSession(token: token.trim(), params: params);
+  }
 
   Map<String, String> toJson() => {'token': token, ...params.toQuery()};
 }
@@ -73,6 +83,27 @@ class SIASEParams {
       plan: json['HTMLCve_Plan_Estudio'] ?? '',
       carrera: json['HTMLCve_Carrera'] ?? '',
       tipCve: json['HTMLTipCve'] ?? '',
+    );
+  }
+
+  static SIASEParams fromJsonStrict(Map<String, dynamic> json) {
+    String required(String key) {
+      final value = json[key];
+      if (value is String && value.trim().isNotEmpty) return value.trim();
+      throw InvalidResponseException('Falta el parámetro académico $key.');
+    }
+
+    return SIASEParams(
+      usuario: required('HTMLUsuario'),
+      trim: required('HTMLtrim'),
+      dependencia: required('HTMLCve_Dependencia'),
+      unidad: required('HTMLCve_Unidad'),
+      nivel: required('HTMLCve_Nivel_Academico'),
+      grado: required('HTMLCve_Grado_Academico'),
+      modalidad: required('HTMLCve_Modalidad'),
+      plan: required('HTMLCve_Plan_Estudio'),
+      carrera: required('HTMLCve_Carrera'),
+      tipCve: required('HTMLTipCve'),
     );
   }
 }

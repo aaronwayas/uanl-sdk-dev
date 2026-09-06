@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/core/response_validation.dart';
 
 class BaseService {
   final UanlClient client;
@@ -21,7 +22,7 @@ class BaseService {
         options: headers != null ? Options(headers: headers) : null,
       );
 
-      return parser(response.data);
+      return parser(requireJsonMap(response.data));
     } on DioException catch (e) {
       throw NexusRequestException(e.message ?? "Error en la petición a Nexus");
     }
@@ -43,7 +44,13 @@ class BaseService {
             : Options(responseType: ResponseType.bytes),
       );
 
-      return response.data;
+      final bytes = response.data;
+      if (bytes is! List<int>) {
+        throw const InvalidResponseException(
+          'La respuesta binaria no es válida.',
+        );
+      }
+      return bytes;
     } on DioException catch (e) {
       throw NexusRequestException(e.message ?? "Error en la petición a Nexus");
     }
@@ -67,7 +74,11 @@ class BaseService {
         ),
       );
 
-      return response.data ?? [];
+      final bytes = response.data;
+      if (bytes is! List<int>) {
+        throw const InvalidResponseException('La respuesta HTML no es válida.');
+      }
+      return bytes;
     } on DioException catch (e) {
       throw NexusRequestException(e.message ?? "Error en la petición HTML");
     }
@@ -86,7 +97,7 @@ class BaseService {
         options: headers != null ? Options(headers: headers) : null,
       );
 
-      return parser(response.data);
+      return parser(requireJsonMap(response.data));
     } on DioException catch (e) {
       throw NexusRequestException(e.message ?? "Error en la petición a Nexus");
     }
@@ -108,7 +119,13 @@ class BaseService {
             : Options(responseType: ResponseType.bytes),
       );
 
-      return response.data;
+      final bytes = response.data;
+      if (bytes is! List<int>) {
+        throw const InvalidResponseException(
+          'La respuesta binaria no es válida.',
+        );
+      }
+      return bytes;
     } on DioException catch (e) {
       throw NexusRequestException(e.message ?? "Error en la petición a Nexus");
     }

@@ -24,14 +24,21 @@ class SiaseClient {
 
   Future<String> _fetchHtmlToken() async {
     final res = await _dio.get<String>(_loginUrl);
-    final body = res.data ?? '';
+    final body = res.data;
+    if (body is! String || body.isEmpty) {
+      throw const SiaseInvalidResponseException();
+    }
     final match = RegExp(r'name="HTMLToken" value="([^"]+)"').firstMatch(body);
     if (match == null) {
       throw const SiaseInvalidResponseException(
         'No se pudo extraer HTMLToken de la página de inicio de sesión.',
       );
     }
-    return match.group(1)!;
+    final token = match.group(1);
+    if (token == null || token.trim().isEmpty) {
+      throw const SiaseInvalidResponseException();
+    }
+    return token.trim();
   }
 
   Future<SiaseResult> _postLogin(
@@ -54,7 +61,10 @@ class SiaseClient {
       ),
     );
 
-    final body = res.data ?? '';
+    final body = res.data;
+    if (body is! String || body.isEmpty) {
+      throw const SiaseInvalidResponseException();
+    }
     final snippet = body.length > 2000 ? body.substring(0, 2000) : body;
 
     if (snippet.contains('Acceso Negado')) {
@@ -65,7 +75,9 @@ class SiaseClient {
     }
 
     final result = _parser.parse(body);
-    if (result.forNexus == null) {
+    if (result.forNexus == null ||
+        result.forNexus!.user.isEmpty ||
+        result.forNexus!.ctrl.isEmpty) {
       throw const SiaseInvalidResponseException(
         'No se pudieron extraer los datos de Nexus de la respuesta de SIASE.',
       );
@@ -82,8 +94,8 @@ class SiaseClient {
       BaseOptions(
         connectTimeout: const Duration(seconds: 15),
         receiveTimeout: const Duration(seconds: 30),
-        followRedirects: true,
-        maxRedirects: 5,
+        followRedirects: false,
+        maxRedirects: 0,
         responseType: ResponseType.plain,
       ),
     );

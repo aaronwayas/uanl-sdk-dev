@@ -41,7 +41,11 @@ class SiaseHtmlParser {
 
     return SiaseResult(
       careerData: merged,
-      forNexus: SiaseParams.fromUrl(nexusUrl ?? ''),
+      // Keep the historical empty value when no hand-off exists, while a
+      // malformed URL is represented as null and rejected by SiaseClient.
+      forNexus: nexusUrl == null
+          ? SiaseParams.empty()
+          : SiaseParams.tryFromUrl(nexusUrl),
     );
   }
 

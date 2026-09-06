@@ -1,6 +1,7 @@
 import 'package:uanl_sdk/src/auth/auth_models.dart';
 import 'package:uanl_sdk/src/auth/nexus/nexus_client.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_client.dart';
+import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 
 class AuthClient {
   final SiaseClient _siaseClient;
@@ -18,19 +19,28 @@ class AuthClient {
       matricula: user,
     );
 
+    final data = siaseResult.careerData;
+    String required(String key) {
+      final value = data[key];
+      if (value is String && value.trim().isNotEmpty) return value.trim();
+      throw SiaseInvalidResponseException(
+        'La respuesta de SIASE no contiene el campo académico requerido.',
+      );
+    }
+
     return AuthSession(
       token: token,
       params: SIASEParams(
-        usuario: siaseResult.careerData['HTMLUsuCve']!,
-        trim: siaseResult.careerData['HTMLtrim']!,
-        dependencia: siaseResult.careerData['HTMLCve_Dependencia']!,
-        unidad: siaseResult.careerData['HTMLCve_Unidad']!,
-        nivel: siaseResult.careerData['HTMLCve_Nivel_Academico']!,
-        grado: siaseResult.careerData['HTMLCve_Grado_Academico']!,
-        modalidad: siaseResult.careerData['HTMLCve_Modalidad']!,
-        plan: siaseResult.careerData['HTMLCve_Plan_Estudio']!,
-        carrera: siaseResult.careerData['HTMLCve_Carrera']!,
-        tipCve: siaseResult.careerData['HTMLTipCve']!,
+        usuario: required('HTMLUsuCve'),
+        trim: required('HTMLtrim'),
+        dependencia: required('HTMLCve_Dependencia'),
+        unidad: required('HTMLCve_Unidad'),
+        nivel: required('HTMLCve_Nivel_Academico'),
+        grado: required('HTMLCve_Grado_Academico'),
+        modalidad: required('HTMLCve_Modalidad'),
+        plan: required('HTMLCve_Plan_Estudio'),
+        carrera: required('HTMLCve_Carrera'),
+        tipCve: required('HTMLTipCve'),
       ),
     );
   }

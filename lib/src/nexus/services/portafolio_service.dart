@@ -21,15 +21,19 @@ class PortafolioService extends BaseService {
 
   Stream<List<NexusEvaluable>> getAll() async* {
     final materias = await client.nexus.materia.getAll();
-
-    final futures = materias.map((m) async {
-      final evaluables = await get(m.cursoId);
-
-      return evaluables.map((e) => e.copyWith(materia: m.nombre)).toList();
-    });
-
-    await for (final result in Stream.fromFutures(futures)) {
-      yield result;
+    // Keep at most four requests active; large portfolios must not exhaust
+    // sockets or overwhelm Nexus.
+    for (var offset = 0; offset < materias.length; offset += 4) {
+      final batch = materias.skip(offset).take(4).toList();
+      final results = await Future.wait(
+        batch.map((m) async {
+          final evaluables = await get(m.cursoId);
+          return evaluables.map((e) => e.copyWith(materia: m.nombre)).toList();
+        }),
+      );
+      for (final result in results) {
+        yield result;
+      }
     }
   }
 }

@@ -4,6 +4,8 @@ export 'src/auth/auth_models.dart';
 export 'src/nexus/models/profile/nexus_profile.dart';
 export 'src/nexus/models/profile/nexus_generic_profile.dart';
 export 'src/core/interceptors/network_stats_interceptor.dart';
+export 'src/core/endpoint_policy.dart';
+export 'src/core/transfer_limits.dart';
 export 'src/nexus/models/materia/nexus_materia.dart';
 export 'src/nexus/models/tareas/nexus_tarea.dart';
 export 'src/nexus/models/estructura/nexus_estructura.dart';

@@ -30,7 +30,8 @@ abstract class NexusProductoIntegrador with _$NexusProductoIntegrador {
 }
 
 @freezed
-abstract class NexusProductoIntegradorContenido with _$NexusProductoIntegradorContenido {
+abstract class NexusProductoIntegradorContenido
+    with _$NexusProductoIntegradorContenido {
   const NexusProductoIntegradorContenido._();
 
   @JsonSerializable(explicitToJson: true)

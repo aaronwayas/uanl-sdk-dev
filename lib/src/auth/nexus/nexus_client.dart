@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_models.dart';
+import 'package:uanl_sdk/src/core/response_validation.dart';
 
 class NexusAuth {
   static const _url =
@@ -41,7 +42,7 @@ class NexusAuth {
         ),
       );
 
-      final data = res.data!;
+      final data = requireJsonMap(res.data);
       final message = data['Message'] as String?;
 
       if (message != null &&
@@ -53,14 +54,15 @@ class NexusAuth {
         );
       }
 
-      final token = data['Sesion']?['Token'] as String?;
-      if (token == null) {
+      final session = data['Sesion'];
+      final token = session is Map ? session['Token'] : null;
+      if (token is! String || token.trim().isEmpty) {
         throw const NexusInvalidResponseException(
           'La respuesta de Nexus no contiene un token de sesión.',
         );
       }
 
-      return token;
+      return token.trim();
     } on DioException catch (e) {
       final inner = e.error;
       if (inner is Exception) throw inner;
@@ -74,8 +76,12 @@ class NexusAuth {
 
   static Dio _defaultDio() => Dio(
     BaseOptions(
+      baseUrl: 'https://api.nexus.uanl.mx/',
       connectTimeout: const Duration(seconds: 15),
       receiveTimeout: const Duration(seconds: 20),
+      sendTimeout: const Duration(seconds: 45),
+      followRedirects: false,
+      maxRedirects: 0,
       headers: {'Content-Type': 'application/json'},
       responseType: ResponseType.json,
     ),

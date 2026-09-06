@@ -12,22 +12,32 @@ class UanlClient {
   final String password;
   final UanlDio dio;
 
+  /// SIASE always uses a separate client so Nexus credentials can never leak
+  /// to the legacy HTML service. `dio` remains the public Nexus client for
+  /// source compatibility.
+  final UanlDio siaseDio;
+
   final AuthClient? _providedAuthClient;
 
   AuthSession? _session;
+  DateTime? _sessionExpiresAt;
+  Future<AuthSession>? _loginInFlight;
 
   UanlClient({
     required this.user,
     required this.password,
     UanlDio? dio,
+    UanlDio? siaseDio,
+    UanlDio? nexusDio,
     AuthClient? authClient,
-  }) : dio = dio ?? UanlDio(),
+  }) : dio = nexusDio ?? dio ?? UanlDio.nexus(),
+       siaseDio = siaseDio ?? UanlDio.siase(),
        _providedAuthClient = authClient;
 
   late final AuthClient _authClient =
       _providedAuthClient ??
       AuthClient(
-        siaseClient: SiaseClient(dio: dio),
+        siaseClient: SiaseClient(dio: siaseDio),
         nexusAuth: NexusAuth(dio: dio),
       );
 
@@ -40,9 +50,24 @@ class UanlClient {
   NetworkStats get networkStats => dio.networkStatsInterceptor.stats;
 
   Future<AuthSession> login() async {
+    final inFlight = _loginInFlight;
+    if (inFlight != null) return inFlight;
+    final future = _performLogin();
+    _loginInFlight = future;
+    try {
+      return await future;
+    } finally {
+      if (identical(_loginInFlight, future)) _loginInFlight = null;
+    }
+  }
+
+  Future<AuthSession> _performLogin() async {
     final session = await _authClient.login(user, password);
 
     _session = session;
+    // Nexus sessions are short-lived. Keep a conservative local expiry even
+    // when the API does not expose an expiry claim.
+    _sessionExpiresAt = DateTime.now().toUtc().add(const Duration(hours: 8));
 
     dio.options.headers.addAll({
       'token': session.token,
@@ -55,13 +80,33 @@ class UanlClient {
   }
 
   Future<void> ensureAuthenticated() async {
-    if (_session == null) {
+    if (_session == null ||
+        (_sessionExpiresAt != null &&
+            DateTime.now().toUtc().isAfter(_sessionExpiresAt!))) {
+      invalidateSession();
       await login();
     }
   }
 
   void setToken(String token) {
-    dio.options.headers.addAll({'token': token});
+    final normalized = token.trim();
+    if (normalized.isEmpty) {
+      invalidateSession();
+      return;
+    }
+    // Deliberately only mutate the Nexus client.
+    dio.options.headers['token'] = normalized;
+  }
+
+  /// Invalidates local credentials without logging sensitive values.
+  void invalidateSession() {
+    _session = null;
+    _sessionExpiresAt = null;
+    dio.options.headers.remove('token');
+  }
+
+  Future<void> logout() async {
+    invalidateSession();
   }
 
   factory UanlClient.fromEnv({UanlDio? dio, String envFile = '.env'}) {
@@ -83,5 +128,6 @@ class UanlClient {
 
   void dispose() {
     dio.close();
+    if (!identical(dio, siaseDio)) siaseDio.close();
   }
 }
