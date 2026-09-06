@@ -9,8 +9,17 @@ class UanlDio with DioMixin implements Dio {
   static const int maxTransferBytes = 50 * 1024 * 1024;
   final NetworkStatsInterceptor networkStatsInterceptor =
       NetworkStatsInterceptor();
+  final Set<String> allowedHosts;
 
-  UanlDio({BaseOptions? baseOptions, bool siase = false}) {
+  UanlDio({
+    BaseOptions? baseOptions,
+    bool siase = false,
+    Set<String>? endpointHosts,
+  }) : allowedHosts =
+           endpointHosts ??
+           (siase
+               ? UanlEndpointPolicy.allowedSiaseHosts
+               : UanlEndpointPolicy.allowedNexusHosts) {
     options =
         baseOptions ??
         BaseOptions(
@@ -45,12 +54,26 @@ class UanlDio with DioMixin implements Dio {
           }
           if (request.uri.isAbsolute) {
             try {
-              UanlEndpointPolicy.validateUri(request.uri);
+              UanlEndpointPolicy.validateUri(request.uri, hosts: allowedHosts);
             } on UnsafeUrlException catch (error) {
               handler.reject(
                 DioException(requestOptions: request, error: error),
               );
               return;
+            }
+            // Tokens belong exclusively to Nexus. Even if a caller reuses
+            // request options while handling a redirect, never carry a
+            // bearer/session header into SIASE or another approved host.
+            if (!UanlEndpointPolicy.isNexusHost(request.uri.host)) {
+              for (final header in const [
+                'token',
+                'authorization',
+                'x-api-key',
+                'x-auth-token',
+              ]) {
+                request.headers.remove(header);
+                request.headers.remove(header.toUpperCase());
+              }
             }
           }
           handler.next(request);
@@ -80,6 +103,7 @@ class UanlDio with DioMixin implements Dio {
               UanlEndpointPolicy.validateRedirect(
                 response.requestOptions.uri,
                 location,
+                hosts: allowedHosts,
               );
             } on UnsafeUrlException catch (error) {
               handler.reject(

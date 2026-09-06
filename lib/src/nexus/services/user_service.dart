@@ -8,7 +8,15 @@ class UserService extends BaseService {
     return await post(
       "Seguridad/ConsultarPerfil",
       data: {},
-      parser: (json) => NexusPersona.fromJson(json['Persona'] ?? {}),
+      parser: (json) {
+        final persona = json['Persona'];
+        if (persona is! Map) {
+          throw const InvalidResponseException(
+            'La respuesta no contiene un perfil válido.',
+          );
+        }
+        return NexusPersona.fromJson(Map<String, dynamic>.from(persona));
+      },
     );
   }
 

@@ -1,3 +1,6 @@
+import 'package:uanl_sdk/src/core/endpoint_policy.dart';
+import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
+
 class SiaseParams {
   static final RegExp _sanitizeRegExp = RegExp(r"""['"]+$""");
 
@@ -18,10 +21,15 @@ class SiaseParams {
     final sanitized = url.trim().replaceAll(_sanitizeRegExp, '');
 
     final uri = Uri.tryParse(sanitized);
-    if (uri == null ||
-        uri.scheme != 'https' ||
-        uri.host.toLowerCase() != 'plataformanexus.uanl.mx' ||
-        uri.fragment.isEmpty) {
+    if (uri == null || uri.fragment.isEmpty) {
+      return null;
+    }
+    try {
+      UanlEndpointPolicy.validateUri(
+        uri,
+        hosts: UanlEndpointPolicy.allowedNexusHosts,
+      );
+    } on UnsafeUrlException {
       return null;
     }
 
@@ -58,8 +66,14 @@ class SiaseParams {
       final rawKey = pair.substring(0, idx);
       final rawValue = pair.substring(idx + 1);
 
-      final key = Uri.decodeComponent(rawKey);
-      final value = Uri.decodeComponent(rawValue);
+      String key;
+      String value;
+      try {
+        key = Uri.decodeComponent(rawKey);
+        value = Uri.decodeComponent(rawValue);
+      } on FormatException {
+        continue;
+      }
 
       map[key] = value;
     }

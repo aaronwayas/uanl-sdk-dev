@@ -33,6 +33,12 @@ void main() {
         throwsA(isA<UnsafeUrlException>()),
       );
       expect(
+        UanlEndpointPolicy.validate(
+          'https://api.nexus.uanl.mx/%2e%2e/%2e%2e',
+        ).host,
+        'api.nexus.uanl.mx',
+      );
+      expect(
         () => UanlEndpointPolicy.validate('https://api.nexus.uanl.mx.evil/'),
         throwsA(isA<UnsafeUrlException>()),
       );
@@ -59,6 +65,13 @@ void main() {
         () => UanlEndpointPolicy.validateRedirect(
           from,
           'http://api.nexus.uanl.mx/WebApi/next',
+        ),
+        throwsA(isA<UnsafeUrlException>()),
+      );
+      expect(
+        () => UanlEndpointPolicy.validateRedirect(
+          from,
+          'https://deimos.dgi.uanl.mx/cgi-bin/login',
         ),
         throwsA(isA<UnsafeUrlException>()),
       );

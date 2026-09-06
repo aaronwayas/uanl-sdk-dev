@@ -39,7 +39,13 @@ class ExamenService extends BaseService {
       data: {"ExamenId": examenId},
       parser: (json) => json,
     );
-    return ExamenDetails.fromJson(response['ExamenEstudiantes']);
+    final value = response['ExamenEstudiantes'];
+    if (value is! Map) {
+      throw const InvalidResponseException(
+        'La respuesta no contiene los detalles del examen.',
+      );
+    }
+    return ExamenDetails.fromJson(Map<String, dynamic>.from(value));
   }
 
   /// Examen/IniciarContinuarExamen/
@@ -52,7 +58,13 @@ class ExamenService extends BaseService {
 
     _throwIfKnownExamError(response);
 
-    return ExamenEstudiante.fromJson(response["ReactivosExamenEstudiante"]);
+    final value = response['ReactivosExamenEstudiante'];
+    if (value is! Map) {
+      throw const InvalidResponseException(
+        'La respuesta no contiene los reactivos del examen.',
+      );
+    }
+    return ExamenEstudiante.fromJson(Map<String, dynamic>.from(value));
   }
 
   /// Examen/ContestarExamen/
@@ -77,7 +89,13 @@ class ExamenService extends BaseService {
 
     _throwIfKnownExamError(response);
 
-    return ExamenEstudiante.fromJson(response['ReactivosExamenEstudiante']);
+    final value = response['ReactivosExamenEstudiante'];
+    if (value is! Map) {
+      throw const InvalidResponseException(
+        'La respuesta no contiene los reactivos del examen.',
+      );
+    }
+    return ExamenEstudiante.fromJson(Map<String, dynamic>.from(value));
   }
 
   /// Examen/FinalizarExamenEstudiante/
@@ -90,7 +108,13 @@ class ExamenService extends BaseService {
 
     _throwIfKnownExamError(response);
 
-    return ExamenCalificado.fromJson(response['EstudianteExamen']);
+    final value = response['EstudianteExamen'];
+    if (value is! Map) {
+      throw const InvalidResponseException(
+        'La respuesta no contiene la calificación del examen.',
+      );
+    }
+    return ExamenCalificado.fromJson(Map<String, dynamic>.from(value));
   }
 
   Future<ExamenCalificado> getResults({required int examenId}) async {
@@ -98,12 +122,13 @@ class ExamenService extends BaseService {
       "Examen/ConsultarCalificacionExamenEstudiante/",
       data: {"ExamenId": examenId},
       parser: (json) {
-        if (json["ExamenEstudiante"] == null) {
-          throw ExamenException(
-            "La respuesta del servidor no contiene 'ExamenEstudiante'.",
+        final value = json['ExamenEstudiante'];
+        if (value is! Map) {
+          throw const InvalidResponseException(
+            "La respuesta no contiene 'ExamenEstudiante'.",
           );
         }
-        return ExamenCalificado.fromJson(json["ExamenEstudiante"]);
+        return ExamenCalificado.fromJson(Map<String, dynamic>.from(value));
       },
     );
 

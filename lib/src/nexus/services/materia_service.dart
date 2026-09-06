@@ -10,12 +10,12 @@ class MateriaService extends BaseService {
       data: {"cursoId": cursoId},
       parser: (json) {
         final cursoJson = json['Curso'];
-        if (cursoJson == null) {
+        if (cursoJson is! Map) {
           throw const NexusInvalidResponseException(
             'La respuesta no contiene los datos del curso.',
           );
         }
-        return NexusMateria.fromJson(cursoJson);
+        return NexusMateria.fromJson(Map<String, dynamic>.from(cursoJson));
       },
     );
   }
@@ -33,10 +33,29 @@ class MateriaService extends BaseService {
           );
         }
 
-        final cursos = carpetasJson
-            .expand((carpeta) => (carpeta['Cursos'] as List? ?? []))
-            .map((curso) => NexusMateria.fromJson(curso))
-            .toList();
+        if (carpetasJson.any((carpeta) => carpeta is! Map)) {
+          throw const InvalidResponseException(
+            'La respuesta contiene carpetas inválidas.',
+          );
+        }
+        final cursos = <NexusMateria>[];
+        for (final carpeta in carpetasJson) {
+          final data = Map<String, dynamic>.from(carpeta as Map);
+          final rawCursos = data['Cursos'];
+          if (rawCursos == null) continue;
+          if (rawCursos is! List || rawCursos.any((curso) => curso is! Map)) {
+            throw const InvalidResponseException(
+              'La respuesta contiene cursos inválidos.',
+            );
+          }
+          cursos.addAll(
+            rawCursos.map(
+              (curso) => NexusMateria.fromJson(
+                Map<String, dynamic>.from(curso as Map),
+              ),
+            ),
+          );
+        }
 
         return cursos;
       },

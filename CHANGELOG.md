@@ -9,3 +9,6 @@
   límites de transferencia de 50 MiB.
 - Las consultas masivas del portafolio se limitan a cuatro solicitudes
   simultáneas.
+- Las respuestas incompletas ahora fallan con excepciones tipadas; las
+  operaciones principales aceptan `CancelToken` y conservan los límites de
+  transferencia sin ocultar errores de seguridad.

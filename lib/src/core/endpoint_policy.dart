@@ -17,6 +17,12 @@ class UanlEndpointPolicy {
     ...allowedSiaseHosts,
   };
 
+  static bool isNexusHost(String host) =>
+      allowedNexusHosts.contains(host.toLowerCase());
+
+  static bool isSiaseHost(String host) =>
+      allowedSiaseHosts.contains(host.toLowerCase());
+
   static Uri validate(
     String value, {
     Set<String> hosts = allowedHosts,
@@ -48,13 +54,17 @@ class UanlEndpointPolicy {
     return uri;
   }
 
-  static Uri validateRedirect(Uri from, String location) {
+  static Uri validateRedirect(Uri from, String location, {Set<String>? hosts}) {
     final target = Uri.tryParse(location);
     if (target == null) {
       throw const UnsafeUrlException('Redirección no válida.');
     }
     final absolute = target.isAbsolute ? target : from.resolveUri(target);
-    return validateUri(absolute);
+    // A client may only follow redirects within its own allowlisted service.
+    // This prevents a Nexus request from being redirected into SIASE (or a
+    // look-alike host) while it still permits relative redirects.
+    final redirectHosts = hosts ?? <String>{from.host.toLowerCase()};
+    return validateUri(absolute, hosts: redirectHosts);
   }
 
   static bool _isPrivateOrLocalHost(String host) {

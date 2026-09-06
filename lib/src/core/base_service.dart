@@ -13,17 +13,21 @@ class BaseService {
     dynamic params,
     required T Function(Map<String, dynamic>) parser,
     Map<String, String>? headers,
+    CancelToken? cancelToken,
+    Duration? receiveTimeout,
   }) async {
     try {
       final response = await client.dio.post(
         endpoint,
         data: data,
         queryParameters: params,
-        options: headers != null ? Options(headers: headers) : null,
+        options: Options(headers: headers, receiveTimeout: receiveTimeout),
+        cancelToken: cancelToken,
       );
 
       return parser(requireJsonMap(response.data));
     } on DioException catch (e) {
+      if (e.error is UanlException) throw e.error as UanlException;
       throw NexusRequestException(e.message ?? "Error en la petición a Nexus");
     }
   }
@@ -33,15 +37,15 @@ class BaseService {
     dynamic data,
     dynamic params,
     Map<String, String>? headers,
+    CancelToken? cancelToken,
   }) async {
     try {
       final response = await client.dio.post(
         endpoint,
         data: data,
         queryParameters: params,
-        options: headers != null
-            ? Options(headers: headers, responseType: ResponseType.bytes)
-            : Options(responseType: ResponseType.bytes),
+        options: Options(headers: headers, responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
       );
 
       final bytes = response.data;
@@ -52,6 +56,7 @@ class BaseService {
       }
       return bytes;
     } on DioException catch (e) {
+      if (e.error is UanlException) throw e.error as UanlException;
       throw NexusRequestException(e.message ?? "Error en la petición a Nexus");
     }
   }
@@ -61,6 +66,7 @@ class BaseService {
     required Map<String, dynamic> data,
     Map<String, dynamic>? params,
     Map<String, String>? headers,
+    CancelToken? cancelToken,
   }) async {
     try {
       final response = await client.dio.post<List<int>>(
@@ -72,6 +78,7 @@ class BaseService {
           contentType: Headers.formUrlEncodedContentType,
           headers: headers,
         ),
+        cancelToken: cancelToken,
       );
 
       final bytes = response.data;
@@ -80,6 +87,7 @@ class BaseService {
       }
       return bytes;
     } on DioException catch (e) {
+      if (e.error is UanlException) throw e.error as UanlException;
       throw NexusRequestException(e.message ?? "Error en la petición HTML");
     }
   }
@@ -89,16 +97,20 @@ class BaseService {
     T Function(Map<String, dynamic>) parser, {
     dynamic params,
     Map<String, String>? headers,
+    CancelToken? cancelToken,
+    Duration? receiveTimeout,
   }) async {
     try {
       final response = await client.dio.get(
         endpoint,
         queryParameters: params,
-        options: headers != null ? Options(headers: headers) : null,
+        options: Options(headers: headers, receiveTimeout: receiveTimeout),
+        cancelToken: cancelToken,
       );
 
       return parser(requireJsonMap(response.data));
     } on DioException catch (e) {
+      if (e.error is UanlException) throw e.error as UanlException;
       throw NexusRequestException(e.message ?? "Error en la petición a Nexus");
     }
   }
@@ -108,15 +120,15 @@ class BaseService {
     dynamic data,
     dynamic params,
     Map<String, String>? headers,
+    CancelToken? cancelToken,
   }) async {
     try {
       final response = await client.dio.get(
         endpoint,
         data: data,
         queryParameters: params,
-        options: headers != null
-            ? Options(headers: headers, responseType: ResponseType.bytes)
-            : Options(responseType: ResponseType.bytes),
+        options: Options(headers: headers, responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
       );
 
       final bytes = response.data;
@@ -127,6 +139,7 @@ class BaseService {
       }
       return bytes;
     } on DioException catch (e) {
+      if (e.error is UanlException) throw e.error as UanlException;
       throw NexusRequestException(e.message ?? "Error en la petición a Nexus");
     }
   }
