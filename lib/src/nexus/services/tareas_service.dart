@@ -89,4 +89,42 @@ class TareaService extends BaseService {
       },
     );
   }
+
+  /// Obtiene los archivos publicados en la carpeta del equipo para una
+  /// actividad. Esta consulta es necesaria porque Nexus puede omitir en
+  /// `ConsultarEntregas` la fila creada por otro integrante.
+  Future<List<NexusEntrega>> getEntregasEquipo(
+    int equipoId,
+    int elementoId, {
+    CancelToken? cancelToken,
+  }) async {
+    return post(
+      'Equipo/ConsultarArchivosCarpetas',
+      data: {
+        'EquipoId': equipoId,
+        'CarpetaId': 0,
+        'ElementoId': elementoId,
+        'TipoElementoId': 1,
+      },
+      cancelToken: cancelToken,
+      parser: (json) {
+        final archivos = json['Archivos'];
+        if (archivos == null) {
+          throw const NexusInvalidResponseException(
+            'La respuesta no contiene los archivos del equipo.',
+          );
+        }
+        if (archivos is! List || archivos.any((item) => item is! Map)) {
+          throw const InvalidResponseException(
+            'La respuesta de archivos del equipo no tiene una lista válida.',
+          );
+        }
+        return archivos
+            .map((item) => NexusEntrega.fromJson(
+                  Map<String, dynamic>.from(item as Map),
+                ))
+            .toList(growable: false);
+      },
+    );
+  }
 }

@@ -43,11 +43,28 @@ class PortafolioService extends BaseService {
       final results = await Future.wait(
         batch.map((m) async {
           final evaluables = await get(m.cursoId, cancelToken: cancelToken);
-          return evaluables.map((e) => e.copyWith(materia: m.nombre)).toList();
+          return Future.wait(
+            evaluables.map((e) async {
+              var item = e.copyWith(materia: m.nombre);
+              final equipoId = e.equipoId;
+              if (e.enEquipo &&
+                  equipoId != null &&
+                  equipoId != 0 &&
+                  e.fechaInicio.isBefore(DateTime.now())) {
+                final entregas = await client.nexus.tareas.getEntregasEquipo(
+                  equipoId,
+                  e.elementoId,
+                  cancelToken: cancelToken,
+                );
+                item = item.copyWith(entregas: entregas);
+              }
+              return item;
+            }),
+          );
         }),
       );
       for (final result in results) {
-        yield result;
+        yield List<NexusEvaluable>.unmodifiable(result);
       }
     }
   }

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NexusEntrega {
 
-@JsonKey(name: 'EntregaId') int get entregaId;@JsonKey(name: 'CuentaId') int? get cuentaId;@JsonKey(name: 'TipoElementoId') int? get tipoElementoId;@JsonKey(name: 'ElementoId') int? get elementoId;@JsonKey(name: 'EnEquipo') bool get enEquipo;@JsonKey(name: 'Equipo') NexusEntregaEquipo? get equipo;@JsonKey(name: 'Documento') NexusDocumento? get documento;@JsonKey(name: 'TipoEntrega') int get tipoEntrega;@JsonKey(name: 'RecursoExterno') NexusRecursoExterno? get recursoExterno;
+@JsonKey(name: 'EntregaId') int? get entregaId;@JsonKey(name: 'CuentaId') int? get cuentaId;@JsonKey(name: 'TipoElementoId') int? get tipoElementoId;@JsonKey(name: 'ElementoId') int? get elementoId;@JsonKey(name: 'EnEquipo') bool get enEquipo;@JsonKey(name: 'Equipo') NexusEntregaEquipo? get equipo;@JsonKey(name: 'Documento') NexusDocumento? get documento;@JsonKey(name: 'TipoEntrega') int? get tipoEntrega;@JsonKey(name: 'RecursoExterno') NexusRecursoExterno? get recursoExterno;
 /// Create a copy of NexusEntrega
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $NexusEntregaCopyWith<$Res>  {
   factory $NexusEntregaCopyWith(NexusEntrega value, $Res Function(NexusEntrega) _then) = _$NexusEntregaCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'EntregaId') int entregaId,@JsonKey(name: 'CuentaId') int? cuentaId,@JsonKey(name: 'TipoElementoId') int? tipoElementoId,@JsonKey(name: 'ElementoId') int? elementoId,@JsonKey(name: 'EnEquipo') bool enEquipo,@JsonKey(name: 'Equipo') NexusEntregaEquipo? equipo,@JsonKey(name: 'Documento') NexusDocumento? documento,@JsonKey(name: 'TipoEntrega') int tipoEntrega,@JsonKey(name: 'RecursoExterno') NexusRecursoExterno? recursoExterno
+@JsonKey(name: 'EntregaId') int? entregaId,@JsonKey(name: 'CuentaId') int? cuentaId,@JsonKey(name: 'TipoElementoId') int? tipoElementoId,@JsonKey(name: 'ElementoId') int? elementoId,@JsonKey(name: 'EnEquipo') bool enEquipo,@JsonKey(name: 'Equipo') NexusEntregaEquipo? equipo,@JsonKey(name: 'Documento') NexusDocumento? documento,@JsonKey(name: 'TipoEntrega') int? tipoEntrega,@JsonKey(name: 'RecursoExterno') NexusRecursoExterno? recursoExterno
 });
 
 
@@ -65,17 +65,17 @@ class _$NexusEntregaCopyWithImpl<$Res>
 
 /// Create a copy of NexusEntrega
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? entregaId = null,Object? cuentaId = freezed,Object? tipoElementoId = freezed,Object? elementoId = freezed,Object? enEquipo = null,Object? equipo = freezed,Object? documento = freezed,Object? tipoEntrega = null,Object? recursoExterno = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? entregaId = freezed,Object? cuentaId = freezed,Object? tipoElementoId = freezed,Object? elementoId = freezed,Object? enEquipo = null,Object? equipo = freezed,Object? documento = freezed,Object? tipoEntrega = freezed,Object? recursoExterno = freezed,}) {
   return _then(_self.copyWith(
-entregaId: null == entregaId ? _self.entregaId : entregaId // ignore: cast_nullable_to_non_nullable
-as int,cuentaId: freezed == cuentaId ? _self.cuentaId : cuentaId // ignore: cast_nullable_to_non_nullable
+entregaId: freezed == entregaId ? _self.entregaId : entregaId // ignore: cast_nullable_to_non_nullable
+as int?,cuentaId: freezed == cuentaId ? _self.cuentaId : cuentaId // ignore: cast_nullable_to_non_nullable
 as int?,tipoElementoId: freezed == tipoElementoId ? _self.tipoElementoId : tipoElementoId // ignore: cast_nullable_to_non_nullable
 as int?,elementoId: freezed == elementoId ? _self.elementoId : elementoId // ignore: cast_nullable_to_non_nullable
 as int?,enEquipo: null == enEquipo ? _self.enEquipo : enEquipo // ignore: cast_nullable_to_non_nullable
 as bool,equipo: freezed == equipo ? _self.equipo : equipo // ignore: cast_nullable_to_non_nullable
 as NexusEntregaEquipo?,documento: freezed == documento ? _self.documento : documento // ignore: cast_nullable_to_non_nullable
-as NexusDocumento?,tipoEntrega: null == tipoEntrega ? _self.tipoEntrega : tipoEntrega // ignore: cast_nullable_to_non_nullable
-as int,recursoExterno: freezed == recursoExterno ? _self.recursoExterno : recursoExterno // ignore: cast_nullable_to_non_nullable
+as NexusDocumento?,tipoEntrega: freezed == tipoEntrega ? _self.tipoEntrega : tipoEntrega // ignore: cast_nullable_to_non_nullable
+as int?,recursoExterno: freezed == recursoExterno ? _self.recursoExterno : recursoExterno // ignore: cast_nullable_to_non_nullable
 as NexusRecursoExterno?,
   ));
 }
@@ -197,7 +197,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'EntregaId')  int entregaId, @JsonKey(name: 'CuentaId')  int? cuentaId, @JsonKey(name: 'TipoElementoId')  int? tipoElementoId, @JsonKey(name: 'ElementoId')  int? elementoId, @JsonKey(name: 'EnEquipo')  bool enEquipo, @JsonKey(name: 'Equipo')  NexusEntregaEquipo? equipo, @JsonKey(name: 'Documento')  NexusDocumento? documento, @JsonKey(name: 'TipoEntrega')  int tipoEntrega, @JsonKey(name: 'RecursoExterno')  NexusRecursoExterno? recursoExterno)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'EntregaId')  int? entregaId, @JsonKey(name: 'CuentaId')  int? cuentaId, @JsonKey(name: 'TipoElementoId')  int? tipoElementoId, @JsonKey(name: 'ElementoId')  int? elementoId, @JsonKey(name: 'EnEquipo')  bool enEquipo, @JsonKey(name: 'Equipo')  NexusEntregaEquipo? equipo, @JsonKey(name: 'Documento')  NexusDocumento? documento, @JsonKey(name: 'TipoEntrega')  int? tipoEntrega, @JsonKey(name: 'RecursoExterno')  NexusRecursoExterno? recursoExterno)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NexusEntrega() when $default != null:
 return $default(_that.entregaId,_that.cuentaId,_that.tipoElementoId,_that.elementoId,_that.enEquipo,_that.equipo,_that.documento,_that.tipoEntrega,_that.recursoExterno);case _:
@@ -218,7 +218,7 @@ return $default(_that.entregaId,_that.cuentaId,_that.tipoElementoId,_that.elemen
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'EntregaId')  int entregaId, @JsonKey(name: 'CuentaId')  int? cuentaId, @JsonKey(name: 'TipoElementoId')  int? tipoElementoId, @JsonKey(name: 'ElementoId')  int? elementoId, @JsonKey(name: 'EnEquipo')  bool enEquipo, @JsonKey(name: 'Equipo')  NexusEntregaEquipo? equipo, @JsonKey(name: 'Documento')  NexusDocumento? documento, @JsonKey(name: 'TipoEntrega')  int tipoEntrega, @JsonKey(name: 'RecursoExterno')  NexusRecursoExterno? recursoExterno)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'EntregaId')  int? entregaId, @JsonKey(name: 'CuentaId')  int? cuentaId, @JsonKey(name: 'TipoElementoId')  int? tipoElementoId, @JsonKey(name: 'ElementoId')  int? elementoId, @JsonKey(name: 'EnEquipo')  bool enEquipo, @JsonKey(name: 'Equipo')  NexusEntregaEquipo? equipo, @JsonKey(name: 'Documento')  NexusDocumento? documento, @JsonKey(name: 'TipoEntrega')  int? tipoEntrega, @JsonKey(name: 'RecursoExterno')  NexusRecursoExterno? recursoExterno)  $default,) {final _that = this;
 switch (_that) {
 case _NexusEntrega():
 return $default(_that.entregaId,_that.cuentaId,_that.tipoElementoId,_that.elementoId,_that.enEquipo,_that.equipo,_that.documento,_that.tipoEntrega,_that.recursoExterno);case _:
@@ -238,7 +238,7 @@ return $default(_that.entregaId,_that.cuentaId,_that.tipoElementoId,_that.elemen
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'EntregaId')  int entregaId, @JsonKey(name: 'CuentaId')  int? cuentaId, @JsonKey(name: 'TipoElementoId')  int? tipoElementoId, @JsonKey(name: 'ElementoId')  int? elementoId, @JsonKey(name: 'EnEquipo')  bool enEquipo, @JsonKey(name: 'Equipo')  NexusEntregaEquipo? equipo, @JsonKey(name: 'Documento')  NexusDocumento? documento, @JsonKey(name: 'TipoEntrega')  int tipoEntrega, @JsonKey(name: 'RecursoExterno')  NexusRecursoExterno? recursoExterno)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'EntregaId')  int? entregaId, @JsonKey(name: 'CuentaId')  int? cuentaId, @JsonKey(name: 'TipoElementoId')  int? tipoElementoId, @JsonKey(name: 'ElementoId')  int? elementoId, @JsonKey(name: 'EnEquipo')  bool enEquipo, @JsonKey(name: 'Equipo')  NexusEntregaEquipo? equipo, @JsonKey(name: 'Documento')  NexusDocumento? documento, @JsonKey(name: 'TipoEntrega')  int? tipoEntrega, @JsonKey(name: 'RecursoExterno')  NexusRecursoExterno? recursoExterno)?  $default,) {final _that = this;
 switch (_that) {
 case _NexusEntrega() when $default != null:
 return $default(_that.entregaId,_that.cuentaId,_that.tipoElementoId,_that.elementoId,_that.enEquipo,_that.equipo,_that.documento,_that.tipoEntrega,_that.recursoExterno);case _:
@@ -253,17 +253,17 @@ return $default(_that.entregaId,_that.cuentaId,_that.tipoElementoId,_that.elemen
 
 @JsonSerializable(explicitToJson: true)
 class _NexusEntrega extends NexusEntrega {
-  const _NexusEntrega({@JsonKey(name: 'EntregaId') required this.entregaId, @JsonKey(name: 'CuentaId') this.cuentaId, @JsonKey(name: 'TipoElementoId') this.tipoElementoId, @JsonKey(name: 'ElementoId') this.elementoId, @JsonKey(name: 'EnEquipo') required this.enEquipo, @JsonKey(name: 'Equipo') this.equipo, @JsonKey(name: 'Documento') this.documento, @JsonKey(name: 'TipoEntrega') required this.tipoEntrega, @JsonKey(name: 'RecursoExterno') this.recursoExterno}): super._();
+  const _NexusEntrega({@JsonKey(name: 'EntregaId') this.entregaId, @JsonKey(name: 'CuentaId') this.cuentaId, @JsonKey(name: 'TipoElementoId') this.tipoElementoId, @JsonKey(name: 'ElementoId') this.elementoId, @JsonKey(name: 'EnEquipo') this.enEquipo = false, @JsonKey(name: 'Equipo') this.equipo, @JsonKey(name: 'Documento') this.documento, @JsonKey(name: 'TipoEntrega') this.tipoEntrega, @JsonKey(name: 'RecursoExterno') this.recursoExterno}): super._();
   factory _NexusEntrega.fromJson(Map<String, dynamic> json) => _$NexusEntregaFromJson(json);
 
-@override@JsonKey(name: 'EntregaId') final  int entregaId;
+@override@JsonKey(name: 'EntregaId') final  int? entregaId;
 @override@JsonKey(name: 'CuentaId') final  int? cuentaId;
 @override@JsonKey(name: 'TipoElementoId') final  int? tipoElementoId;
 @override@JsonKey(name: 'ElementoId') final  int? elementoId;
 @override@JsonKey(name: 'EnEquipo') final  bool enEquipo;
 @override@JsonKey(name: 'Equipo') final  NexusEntregaEquipo? equipo;
 @override@JsonKey(name: 'Documento') final  NexusDocumento? documento;
-@override@JsonKey(name: 'TipoEntrega') final  int tipoEntrega;
+@override@JsonKey(name: 'TipoEntrega') final  int? tipoEntrega;
 @override@JsonKey(name: 'RecursoExterno') final  NexusRecursoExterno? recursoExterno;
 
 /// Create a copy of NexusEntrega
@@ -299,7 +299,7 @@ abstract mixin class _$NexusEntregaCopyWith<$Res> implements $NexusEntregaCopyWi
   factory _$NexusEntregaCopyWith(_NexusEntrega value, $Res Function(_NexusEntrega) _then) = __$NexusEntregaCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'EntregaId') int entregaId,@JsonKey(name: 'CuentaId') int? cuentaId,@JsonKey(name: 'TipoElementoId') int? tipoElementoId,@JsonKey(name: 'ElementoId') int? elementoId,@JsonKey(name: 'EnEquipo') bool enEquipo,@JsonKey(name: 'Equipo') NexusEntregaEquipo? equipo,@JsonKey(name: 'Documento') NexusDocumento? documento,@JsonKey(name: 'TipoEntrega') int tipoEntrega,@JsonKey(name: 'RecursoExterno') NexusRecursoExterno? recursoExterno
+@JsonKey(name: 'EntregaId') int? entregaId,@JsonKey(name: 'CuentaId') int? cuentaId,@JsonKey(name: 'TipoElementoId') int? tipoElementoId,@JsonKey(name: 'ElementoId') int? elementoId,@JsonKey(name: 'EnEquipo') bool enEquipo,@JsonKey(name: 'Equipo') NexusEntregaEquipo? equipo,@JsonKey(name: 'Documento') NexusDocumento? documento,@JsonKey(name: 'TipoEntrega') int? tipoEntrega,@JsonKey(name: 'RecursoExterno') NexusRecursoExterno? recursoExterno
 });
 
 
@@ -316,17 +316,17 @@ class __$NexusEntregaCopyWithImpl<$Res>
 
 /// Create a copy of NexusEntrega
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? entregaId = null,Object? cuentaId = freezed,Object? tipoElementoId = freezed,Object? elementoId = freezed,Object? enEquipo = null,Object? equipo = freezed,Object? documento = freezed,Object? tipoEntrega = null,Object? recursoExterno = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? entregaId = freezed,Object? cuentaId = freezed,Object? tipoElementoId = freezed,Object? elementoId = freezed,Object? enEquipo = null,Object? equipo = freezed,Object? documento = freezed,Object? tipoEntrega = freezed,Object? recursoExterno = freezed,}) {
   return _then(_NexusEntrega(
-entregaId: null == entregaId ? _self.entregaId : entregaId // ignore: cast_nullable_to_non_nullable
-as int,cuentaId: freezed == cuentaId ? _self.cuentaId : cuentaId // ignore: cast_nullable_to_non_nullable
+entregaId: freezed == entregaId ? _self.entregaId : entregaId // ignore: cast_nullable_to_non_nullable
+as int?,cuentaId: freezed == cuentaId ? _self.cuentaId : cuentaId // ignore: cast_nullable_to_non_nullable
 as int?,tipoElementoId: freezed == tipoElementoId ? _self.tipoElementoId : tipoElementoId // ignore: cast_nullable_to_non_nullable
 as int?,elementoId: freezed == elementoId ? _self.elementoId : elementoId // ignore: cast_nullable_to_non_nullable
 as int?,enEquipo: null == enEquipo ? _self.enEquipo : enEquipo // ignore: cast_nullable_to_non_nullable
 as bool,equipo: freezed == equipo ? _self.equipo : equipo // ignore: cast_nullable_to_non_nullable
 as NexusEntregaEquipo?,documento: freezed == documento ? _self.documento : documento // ignore: cast_nullable_to_non_nullable
-as NexusDocumento?,tipoEntrega: null == tipoEntrega ? _self.tipoEntrega : tipoEntrega // ignore: cast_nullable_to_non_nullable
-as int,recursoExterno: freezed == recursoExterno ? _self.recursoExterno : recursoExterno // ignore: cast_nullable_to_non_nullable
+as NexusDocumento?,tipoEntrega: freezed == tipoEntrega ? _self.tipoEntrega : tipoEntrega // ignore: cast_nullable_to_non_nullable
+as int?,recursoExterno: freezed == recursoExterno ? _self.recursoExterno : recursoExterno // ignore: cast_nullable_to_non_nullable
 as NexusRecursoExterno?,
   ));
 }

@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:uanl_sdk/uanl_sdk.dart';
 
 part 'nexus_documento.freezed.dart';
 part 'nexus_documento.g.dart';
@@ -18,6 +19,9 @@ abstract class NexusDocumento with _$NexusDocumento {
     @JsonKey(name: 'Descargable') required bool descargable,
     @JsonKey(name: 'FechaCreacion') required DateTime fechaCreacion,
     @JsonKey(name: 'FechaModificacion') required DateTime fechaModificacion,
+    /// Cuenta que publicó el documento. Nexus lo incluye principalmente en
+    /// archivos entregados por otro integrante del equipo.
+    @JsonKey(name: 'Cuenta') NexusGenericProfile? cuenta,
   }) = _NexusDocumento;
 
   factory NexusDocumento.fromJson(Map<String, dynamic> json) =>

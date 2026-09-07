@@ -17,6 +17,11 @@ _NexusDocumento _$NexusDocumentoFromJson(Map<String, dynamic> json) =>
       descargable: json['Descargable'] as bool,
       fechaCreacion: DateTime.parse(json['FechaCreacion'] as String),
       fechaModificacion: DateTime.parse(json['FechaModificacion'] as String),
+      cuenta: json['Cuenta'] == null
+          ? null
+          : NexusGenericProfile.fromJson(
+              json['Cuenta'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$NexusDocumentoToJson(_NexusDocumento instance) =>
@@ -30,4 +35,5 @@ Map<String, dynamic> _$NexusDocumentoToJson(_NexusDocumento instance) =>
       'Descargable': instance.descargable,
       'FechaCreacion': instance.fechaCreacion.toIso8601String(),
       'FechaModificacion': instance.fechaModificacion.toIso8601String(),
+      'Cuenta': instance.cuenta?.toJson(),
     };
