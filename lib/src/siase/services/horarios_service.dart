@@ -5,9 +5,10 @@ import 'package:uanl_sdk/src/siase/models/horario/horario_model.dart';
 import 'package:uanl_sdk/src/siase/models/shared/periodo_model.dart';
 import 'package:uanl_sdk/src/siase/parsers/horarios_parser.dart';
 import 'package:uanl_sdk/src/siase/parsers/periodos_parser.dart';
+import 'package:uanl_sdk/uanl_sdk.dart';
 
 class HorariosService extends BaseService {
-  HorariosService(super.client);
+  HorariosService(UanlClient client) : super(client, useSiase: true);
 
   Future<List<Periodo>> getPeriodos() async {
     final html = await getRaw(

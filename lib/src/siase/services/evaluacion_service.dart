@@ -5,9 +5,10 @@ import 'package:uanl_sdk/src/siase/models/kardex/materia_evaluacion.dart';
 import 'package:uanl_sdk/src/siase/models/shared/periodo_model.dart';
 import 'package:uanl_sdk/src/siase/parsers/evaluacion_parser.dart';
 import 'package:uanl_sdk/src/siase/parsers/options_html.dart';
+import 'package:uanl_sdk/uanl_sdk.dart';
 
 class EvaluacionService extends BaseService {
-  EvaluacionService(super.client);
+  EvaluacionService(UanlClient client) : super(client, useSiase: true);
 
   Future<List<MateriaEvaluacion>> getEvaluacion(Periodo periodo) async {
     final query = Uri(queryParameters: client.params).query;

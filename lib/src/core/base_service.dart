@@ -5,7 +5,17 @@ import 'package:uanl_sdk/src/core/response_validation.dart';
 class BaseService {
   final UanlClient client;
 
-  BaseService(this.client);
+  /// Whether this service belongs to the legacy SIASE surface.
+  ///
+  /// SIASE and Nexus deliberately use different Dio instances.  Keeping the
+  /// choice here makes it impossible for a SIASE service to accidentally send
+  /// its `deimos.dgi.uanl.mx` request through the Nexus-only client (and vice
+  /// versa), while preserving the existing Nexus service constructors.
+  final bool useSiase;
+
+  BaseService(this.client, {this.useSiase = false});
+
+  Dio get _dio => useSiase ? client.siaseDio : client.dio;
 
   Future<T> post<T>(
     String endpoint, {
@@ -17,7 +27,7 @@ class BaseService {
     Duration? receiveTimeout,
   }) async {
     try {
-      final response = await client.dio.post(
+      final response = await _dio.post(
         endpoint,
         data: data,
         queryParameters: params,
@@ -40,7 +50,7 @@ class BaseService {
     CancelToken? cancelToken,
   }) async {
     try {
-      final response = await client.dio.post(
+      final response = await _dio.post(
         endpoint,
         data: data,
         queryParameters: params,
@@ -69,7 +79,7 @@ class BaseService {
     CancelToken? cancelToken,
   }) async {
     try {
-      final response = await client.dio.post<List<int>>(
+      final response = await _dio.post<List<int>>(
         endpoint,
         queryParameters: params,
         data: data,
@@ -101,7 +111,7 @@ class BaseService {
     Duration? receiveTimeout,
   }) async {
     try {
-      final response = await client.dio.get(
+      final response = await _dio.get(
         endpoint,
         queryParameters: params,
         options: Options(headers: headers, receiveTimeout: receiveTimeout),
@@ -123,7 +133,7 @@ class BaseService {
     CancelToken? cancelToken,
   }) async {
     try {
-      final response = await client.dio.get(
+      final response = await _dio.get(
         endpoint,
         data: data,
         queryParameters: params,
