@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_models.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_parser.dart';
+import 'package:uanl_sdk/src/core/endpoint_policy.dart';
 import 'package:uanl_sdk/src/core/uanl_dio.dart';
 
 class SiaseClient {
@@ -56,8 +59,41 @@ class SiaseClient {
       options: Options(
         contentType: 'application/x-www-form-urlencoded',
         responseType: ResponseType.plain,
+        // SIASE may answer with a hand-off to Nexus. Keep the response in
+        // this client so its destination can be validated and parsed below;
+        // never let Dio follow it with the SIASE client.
+        followRedirects: false,
+        maxRedirects: 0,
+        validateStatus: (status) =>
+            status != null && status >= 200 && status < 400,
       ),
     );
+
+    final status = res.statusCode ?? 200;
+    if (status >= 300 && status < 400) {
+      final location = res.headers.value(HttpHeaders.locationHeader);
+      if (location == null || location.trim().isEmpty) {
+        throw const SiaseInvalidResponseException(
+          'SIASE respondió con una redirección sin destino.',
+        );
+      }
+
+      // Only the official Nexus hosts may receive the SIASE hand-off. The
+      // endpoint policy also rejects HTTP, userinfo, unexpected ports and
+      // look-alike domains.
+      final target = UanlEndpointPolicy.validateRedirect(
+        res.requestOptions.uri,
+        location,
+        hosts: UanlEndpointPolicy.allowedNexusHosts,
+      );
+      final params = SiaseParams.tryFromUrl(target.toString());
+      if (params == null) {
+        throw const SiaseInvalidResponseException(
+          'SIASE respondió con parámetros de Nexus incompletos.',
+        );
+      }
+      return SiaseResult(careerData: const {}, forNexus: params);
+    }
 
     final body = res.data;
     if (body is! String || body.isEmpty) {

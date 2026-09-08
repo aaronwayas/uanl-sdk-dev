@@ -10,16 +10,26 @@ class UanlDio with DioMixin implements Dio {
   final NetworkStatsInterceptor networkStatsInterceptor =
       NetworkStatsInterceptor();
   final Set<String> allowedHosts;
+  final Set<String> allowedRedirectHosts;
 
   UanlDio({
     BaseOptions? baseOptions,
     bool siase = false,
     Set<String>? endpointHosts,
+    Set<String>? redirectHosts,
   }) : allowedHosts =
            endpointHosts ??
            (siase
                ? UanlEndpointPolicy.allowedSiaseHosts
-               : UanlEndpointPolicy.allowedNexusHosts) {
+               : UanlEndpointPolicy.allowedNexusHosts),
+       allowedRedirectHosts =
+           redirectHosts ??
+           (siase
+               // SIASE legitimately hands the session off to Nexus after a
+               // successful login. The redirect is validated, never followed
+               // automatically, and no SIASE credentials are carried over.
+               ? UanlEndpointPolicy.allowedHosts
+               : (endpointHosts ?? UanlEndpointPolicy.allowedNexusHosts)) {
     options =
         baseOptions ??
         BaseOptions(
@@ -29,9 +39,12 @@ class UanlDio with DioMixin implements Dio {
           connectTimeout: const Duration(seconds: 15),
           receiveTimeout: const Duration(seconds: 30),
           sendTimeout: const Duration(seconds: 45),
-          followRedirects: false,
-          maxRedirects: 0,
         );
+    // A validated redirect is exposed to the caller so it can decide how to
+    // handle the hand-off. Never let the underlying HttpClient follow it,
+    // even when a caller supplied BaseOptions with permissive defaults.
+    options.followRedirects = false;
+    options.maxRedirects = 0;
     httpClientAdapter = HttpClientAdapter();
     interceptors.add(networkStatsInterceptor);
     interceptors.add(
@@ -103,7 +116,7 @@ class UanlDio with DioMixin implements Dio {
               UanlEndpointPolicy.validateRedirect(
                 response.requestOptions.uri,
                 location,
-                hosts: allowedHosts,
+                hosts: allowedRedirectHosts,
               );
             } on UnsafeUrlException catch (error) {
               handler.reject(
