@@ -8,7 +8,7 @@ part of 'nexus_profile.dart';
 
 _NexusPersona _$NexusPersonaFromJson(Map<String, dynamic> json) =>
     _NexusPersona(
-      personaId: (json['PersonaId'] as num).toInt(),
+      personaId: (json['PersonaId'] as num?)?.toInt(),
       nombre: json['Nombre'] as String,
       apellidoPaterno: json['ApellidoPaterno'] as String,
       apellidoMaterno: json['ApellidoMaterno'] as String,

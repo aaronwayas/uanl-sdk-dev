@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NexusPersona {
 
-@JsonKey(name: 'PersonaId') int get personaId;@JsonKey(name: 'Nombre') String get nombre;@JsonKey(name: 'ApellidoPaterno') String get apellidoPaterno;@JsonKey(name: 'ApellidoMaterno') String get apellidoMaterno;@JsonKey(name: 'Cuentas') List<NexusCuenta> get cuentas;
+@JsonKey(name: 'PersonaId') int? get personaId;@JsonKey(name: 'Nombre') String get nombre;@JsonKey(name: 'ApellidoPaterno') String get apellidoPaterno;@JsonKey(name: 'ApellidoMaterno') String get apellidoMaterno;@JsonKey(name: 'Cuentas') List<NexusCuenta> get cuentas;
 /// Create a copy of NexusPersona
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -44,7 +44,7 @@ abstract mixin class $NexusPersonaCopyWith<$Res>  {
   factory $NexusPersonaCopyWith(NexusPersona value, $Res Function(NexusPersona) _then) = _$NexusPersonaCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'PersonaId') int personaId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'ApellidoPaterno') String apellidoPaterno,@JsonKey(name: 'ApellidoMaterno') String apellidoMaterno,@JsonKey(name: 'Cuentas') List<NexusCuenta> cuentas
+@JsonKey(name: 'PersonaId') int? personaId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'ApellidoPaterno') String apellidoPaterno,@JsonKey(name: 'ApellidoMaterno') String apellidoMaterno,@JsonKey(name: 'Cuentas') List<NexusCuenta> cuentas
 });
 
 
@@ -61,10 +61,10 @@ class _$NexusPersonaCopyWithImpl<$Res>
 
 /// Create a copy of NexusPersona
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? personaId = null,Object? nombre = null,Object? apellidoPaterno = null,Object? apellidoMaterno = null,Object? cuentas = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? personaId = freezed,Object? nombre = null,Object? apellidoPaterno = null,Object? apellidoMaterno = null,Object? cuentas = null,}) {
   return _then(_self.copyWith(
-personaId: null == personaId ? _self.personaId : personaId // ignore: cast_nullable_to_non_nullable
-as int,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
+personaId: freezed == personaId ? _self.personaId : personaId // ignore: cast_nullable_to_non_nullable
+as int?,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
 as String,apellidoPaterno: null == apellidoPaterno ? _self.apellidoPaterno : apellidoPaterno // ignore: cast_nullable_to_non_nullable
 as String,apellidoMaterno: null == apellidoMaterno ? _self.apellidoMaterno : apellidoMaterno // ignore: cast_nullable_to_non_nullable
 as String,cuentas: null == cuentas ? _self.cuentas : cuentas // ignore: cast_nullable_to_non_nullable
@@ -153,7 +153,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'PersonaId')  int personaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'ApellidoPaterno')  String apellidoPaterno, @JsonKey(name: 'ApellidoMaterno')  String apellidoMaterno, @JsonKey(name: 'Cuentas')  List<NexusCuenta> cuentas)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'PersonaId')  int? personaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'ApellidoPaterno')  String apellidoPaterno, @JsonKey(name: 'ApellidoMaterno')  String apellidoMaterno, @JsonKey(name: 'Cuentas')  List<NexusCuenta> cuentas)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NexusPersona() when $default != null:
 return $default(_that.personaId,_that.nombre,_that.apellidoPaterno,_that.apellidoMaterno,_that.cuentas);case _:
@@ -174,7 +174,7 @@ return $default(_that.personaId,_that.nombre,_that.apellidoPaterno,_that.apellid
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'PersonaId')  int personaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'ApellidoPaterno')  String apellidoPaterno, @JsonKey(name: 'ApellidoMaterno')  String apellidoMaterno, @JsonKey(name: 'Cuentas')  List<NexusCuenta> cuentas)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'PersonaId')  int? personaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'ApellidoPaterno')  String apellidoPaterno, @JsonKey(name: 'ApellidoMaterno')  String apellidoMaterno, @JsonKey(name: 'Cuentas')  List<NexusCuenta> cuentas)  $default,) {final _that = this;
 switch (_that) {
 case _NexusPersona():
 return $default(_that.personaId,_that.nombre,_that.apellidoPaterno,_that.apellidoMaterno,_that.cuentas);case _:
@@ -194,7 +194,7 @@ return $default(_that.personaId,_that.nombre,_that.apellidoPaterno,_that.apellid
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'PersonaId')  int personaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'ApellidoPaterno')  String apellidoPaterno, @JsonKey(name: 'ApellidoMaterno')  String apellidoMaterno, @JsonKey(name: 'Cuentas')  List<NexusCuenta> cuentas)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'PersonaId')  int? personaId, @JsonKey(name: 'Nombre')  String nombre, @JsonKey(name: 'ApellidoPaterno')  String apellidoPaterno, @JsonKey(name: 'ApellidoMaterno')  String apellidoMaterno, @JsonKey(name: 'Cuentas')  List<NexusCuenta> cuentas)?  $default,) {final _that = this;
 switch (_that) {
 case _NexusPersona() when $default != null:
 return $default(_that.personaId,_that.nombre,_that.apellidoPaterno,_that.apellidoMaterno,_that.cuentas);case _:
@@ -209,10 +209,10 @@ return $default(_that.personaId,_that.nombre,_that.apellidoPaterno,_that.apellid
 
 @JsonSerializable(explicitToJson: true)
 class _NexusPersona extends NexusPersona {
-  const _NexusPersona({@JsonKey(name: 'PersonaId') required this.personaId, @JsonKey(name: 'Nombre') required this.nombre, @JsonKey(name: 'ApellidoPaterno') required this.apellidoPaterno, @JsonKey(name: 'ApellidoMaterno') required this.apellidoMaterno, @JsonKey(name: 'Cuentas') required final  List<NexusCuenta> cuentas}): _cuentas = cuentas,super._();
+  const _NexusPersona({@JsonKey(name: 'PersonaId') this.personaId, @JsonKey(name: 'Nombre') required this.nombre, @JsonKey(name: 'ApellidoPaterno') required this.apellidoPaterno, @JsonKey(name: 'ApellidoMaterno') required this.apellidoMaterno, @JsonKey(name: 'Cuentas') required final  List<NexusCuenta> cuentas}): _cuentas = cuentas,super._();
   factory _NexusPersona.fromJson(Map<String, dynamic> json) => _$NexusPersonaFromJson(json);
 
-@override@JsonKey(name: 'PersonaId') final  int personaId;
+@override@JsonKey(name: 'PersonaId') final  int? personaId;
 @override@JsonKey(name: 'Nombre') final  String nombre;
 @override@JsonKey(name: 'ApellidoPaterno') final  String apellidoPaterno;
 @override@JsonKey(name: 'ApellidoMaterno') final  String apellidoMaterno;
@@ -253,7 +253,7 @@ abstract mixin class _$NexusPersonaCopyWith<$Res> implements $NexusPersonaCopyWi
   factory _$NexusPersonaCopyWith(_NexusPersona value, $Res Function(_NexusPersona) _then) = __$NexusPersonaCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'PersonaId') int personaId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'ApellidoPaterno') String apellidoPaterno,@JsonKey(name: 'ApellidoMaterno') String apellidoMaterno,@JsonKey(name: 'Cuentas') List<NexusCuenta> cuentas
+@JsonKey(name: 'PersonaId') int? personaId,@JsonKey(name: 'Nombre') String nombre,@JsonKey(name: 'ApellidoPaterno') String apellidoPaterno,@JsonKey(name: 'ApellidoMaterno') String apellidoMaterno,@JsonKey(name: 'Cuentas') List<NexusCuenta> cuentas
 });
 
 
@@ -270,10 +270,10 @@ class __$NexusPersonaCopyWithImpl<$Res>
 
 /// Create a copy of NexusPersona
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? personaId = null,Object? nombre = null,Object? apellidoPaterno = null,Object? apellidoMaterno = null,Object? cuentas = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? personaId = freezed,Object? nombre = null,Object? apellidoPaterno = null,Object? apellidoMaterno = null,Object? cuentas = null,}) {
   return _then(_NexusPersona(
-personaId: null == personaId ? _self.personaId : personaId // ignore: cast_nullable_to_non_nullable
-as int,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
+personaId: freezed == personaId ? _self.personaId : personaId // ignore: cast_nullable_to_non_nullable
+as int?,nombre: null == nombre ? _self.nombre : nombre // ignore: cast_nullable_to_non_nullable
 as String,apellidoPaterno: null == apellidoPaterno ? _self.apellidoPaterno : apellidoPaterno // ignore: cast_nullable_to_non_nullable
 as String,apellidoMaterno: null == apellidoMaterno ? _self.apellidoMaterno : apellidoMaterno // ignore: cast_nullable_to_non_nullable
 as String,cuentas: null == cuentas ? _self._cuentas : cuentas // ignore: cast_nullable_to_non_nullable
