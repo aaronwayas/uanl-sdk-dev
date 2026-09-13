@@ -11,7 +11,7 @@ abstract class NexusPersona with _$NexusPersona {
 
   @JsonSerializable(explicitToJson: true)
   const factory NexusPersona({
-    @JsonKey(name: 'PersonaId') required int personaId,
+    @JsonKey(name: 'PersonaId') int? personaId,
     @JsonKey(name: 'Nombre') required String nombre,
     @JsonKey(name: 'ApellidoPaterno') required String apellidoPaterno,
     @JsonKey(name: 'ApellidoMaterno') required String apellidoMaterno,
