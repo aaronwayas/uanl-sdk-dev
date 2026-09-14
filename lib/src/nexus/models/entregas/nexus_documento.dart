@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/nexus/models/profile/nexus_generic_profile.dart';
 
 part 'nexus_documento.freezed.dart';
 part 'nexus_documento.g.dart';

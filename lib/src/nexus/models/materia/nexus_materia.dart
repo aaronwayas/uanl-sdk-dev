@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/core/mock/mock_data_store.dart';
+import 'package:uanl_sdk/src/nexus/models/profile/nexus_generic_profile.dart';
 
 part 'nexus_materia.freezed.dart';
 part 'nexus_materia.g.dart';

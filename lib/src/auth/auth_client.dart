@@ -1,6 +1,6 @@
 import 'package:uanl_sdk/src/auth/auth_abc.dart';
 import 'package:uanl_sdk/src/auth/auth_models.dart';
-import 'package:uanl_sdk/src/auth/nexus/nexus_client.dart';
+import 'package:uanl_sdk/src/auth/nexus/nexus_auth.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_client.dart';
 
 class AuthClient implements AuthABC {

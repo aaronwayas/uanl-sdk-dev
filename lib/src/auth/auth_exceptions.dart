@@ -1,10 +1,4 @@
-abstract class UanlException implements Exception {
-  final String message;
-  const UanlException(this.message);
-
-  @override
-  String toString() => '$runtimeType: $message';
-}
+import 'package:uanl_sdk/src/core/exceptions.dart';
 
 /// Base exception for all authentication-related errors.
 abstract class UanlAuthException extends UanlException {
@@ -59,23 +53,4 @@ class NexusRequestException extends UanlAuthException {
   const NexusRequestException([
     super.message = 'Error en la petición a Nexus.',
   ]);
-}
-
-/// Thrown when SDK configuration is invalid or environment variables are missing.
-class UanlConfigurationException extends UanlException {
-  const UanlConfigurationException([
-    super.message = 'Error de configuración en el SDK de la UANL.',
-  ]);
-}
-
-/// Thrown when a Nexus profile search finds no matching profiles.
-class NexusProfileNotFoundException extends UanlException {
-  const NexusProfileNotFoundException([
-    super.message = 'No se encontró ningún perfil en Nexus.',
-  ]);
-}
-
-/// Thrown when a Exam fails
-class ExamenException extends UanlException {
-  const ExamenException([super.message = 'Error en el examen.']);
 }

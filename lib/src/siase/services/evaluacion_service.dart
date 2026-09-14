@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:uanl_sdk/src/core/base_service.dart';
-import 'package:uanl_sdk/src/siase/models/kardex/materia_evaluacion.dart';
+import 'package:uanl_sdk/src/siase/models/evaluacion/materia_evaluacion.dart';
 import 'package:uanl_sdk/src/siase/models/shared/periodo_model.dart';
 import 'package:uanl_sdk/src/siase/parsers/evaluacion_parser.dart';
-import 'package:uanl_sdk/src/siase/parsers/options_html.dart';
+import 'package:uanl_sdk/src/siase/parsers/periodos_parser.dart';
 
 import 'package:uanl_sdk/src/siase/services/abc/evaluacion_service_abc.dart';
 
@@ -36,7 +36,6 @@ class EvaluacionService extends BaseService implements EvaluacionServiceABC {
 
   @override
   Future<List<Periodo>> getPeriodos() async {
-    // TODO: Parse Periodos with PeriodosParser()
     final html = await getRaw(
       "https://deimos.dgi.uanl.mx/cgi-bin/wspd_cgi.sh/econeva01.htm",
       headers: {
@@ -45,15 +44,6 @@ class EvaluacionService extends BaseService implements EvaluacionServiceABC {
       },
       params: client.params,
     );
-    final options = HtmlParser.optionsFromSelect(
-      latin1.decode(html),
-      "HTMLPeriodo",
-    );
-
-    final validOptions = options.where((o) => o.value != "0");
-
-    return validOptions
-        .map((o) => Periodo(value: o.value, text: o.text))
-        .toList();
+    return parsePeriodos(html);
   }
 }

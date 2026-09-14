@@ -1,32 +1,32 @@
-class SiaseParams {
+class NexusRedirectParams {
   static final RegExp _sanitizeRegExp = RegExp(r"""['"]+$""");
 
   final String user;
   final String ctrl;
 
-  const SiaseParams({required this.user, required this.ctrl});
+  const NexusRedirectParams({required this.user, required this.ctrl});
 
-  factory SiaseParams.empty() => const SiaseParams(user: '', ctrl: '');
+  factory NexusRedirectParams.empty() => const NexusRedirectParams(user: '', ctrl: '');
 
-  factory SiaseParams.fromUrl(String url) {
+  factory NexusRedirectParams.fromUrl(String url) {
     final sanitized = url.trim().replaceAll(_sanitizeRegExp, '');
 
     final uri = Uri.tryParse(sanitized);
     if (uri == null || uri.fragment.isEmpty) {
-      return SiaseParams.empty();
+      return NexusRedirectParams.empty();
     }
 
     final fragment = uri.fragment;
     final qIndex = fragment.indexOf('?');
 
     if (qIndex == -1 || qIndex == fragment.length - 1) {
-      return SiaseParams.empty();
+      return NexusRedirectParams.empty();
     }
 
     final query = fragment.substring(qIndex + 1);
     final params = _safeQueryParse(query);
 
-    return SiaseParams(user: params['Usu'] ?? '', ctrl: params['Ctrl'] ?? '');
+    return NexusRedirectParams(user: params['Usu'] ?? '', ctrl: params['Ctrl'] ?? '');
   }
 
   static Map<String, String> _safeQueryParse(String query) {
@@ -51,7 +51,7 @@ class SiaseParams {
 
 class SiaseResult {
   final Map<String, String> careerData;
-  final SiaseParams? forNexus;
+  final NexusRedirectParams? forNexus;
 
   const SiaseResult({required this.careerData, required this.forNexus});
 }

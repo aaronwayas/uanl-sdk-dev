@@ -41,7 +41,7 @@ class SiaseHtmlParser {
 
     return SiaseResult(
       careerData: merged,
-      forNexus: SiaseParams.fromUrl(nexusUrl ?? ''),
+      forNexus: NexusRedirectParams.fromUrl(nexusUrl ?? ''),
     );
   }
 

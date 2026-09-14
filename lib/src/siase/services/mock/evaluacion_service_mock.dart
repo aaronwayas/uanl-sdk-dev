@@ -1,5 +1,5 @@
 import 'package:uanl_sdk/src/core/mock/mock_data_store.dart';
-import 'package:uanl_sdk/src/siase/models/kardex/materia_evaluacion.dart';
+import 'package:uanl_sdk/src/siase/models/evaluacion/materia_evaluacion.dart';
 import 'package:uanl_sdk/src/siase/models/shared/periodo_model.dart';
 import 'package:uanl_sdk/src/siase/services/abc/evaluacion_service_abc.dart';
 

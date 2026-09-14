@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'package:uanl_sdk/src/core/base_service.dart';
 import 'package:uanl_sdk/src/nexus/models/portafolio/nexus_evaluable.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/nexus/services/abc/portafolio_service_abc.dart';
+
 
 class PortafolioService extends BaseService implements PortafolioServiceABC{
   PortafolioService(super.client);
 
+  @override
   Future<List<NexusEvaluable>> get(int cursoId) async {
     return await post(
       "Portafolio/ConsultarPortafolio",

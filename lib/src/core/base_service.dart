@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/uanl_client.dart';
+import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 
 class BaseService {
   final UanlClient client;

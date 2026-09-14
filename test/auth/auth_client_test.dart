@@ -3,7 +3,7 @@ import 'package:uanl_sdk/src/auth/auth_client.dart';
 import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_client.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_models.dart';
-import 'package:uanl_sdk/src/auth/nexus/nexus_client.dart';
+import 'package:uanl_sdk/src/auth/nexus/nexus_auth.dart';
 
 class FakeSiaseClient extends SiaseClient {
   final Future<SiaseResult> Function(String user, String password) onLogin;
@@ -45,7 +45,7 @@ void main() {
           'HTMLCve_Carrera': 'carr_val',
           'HTMLTipCve': 'tip_val',
         },
-        forNexus: const SiaseParams(user: 'nexus_user', ctrl: 'nexus_ctrl'),
+        forNexus: const NexusRedirectParams(user: 'nexus_user', ctrl: 'nexus_ctrl'),
       );
 
       var siaseCalled = false;
@@ -135,7 +135,7 @@ void main() {
           'HTMLCve_Carrera': 'carr_val',
           'HTMLTipCve': 'tip_val',
         },
-        forNexus: const SiaseParams(user: 'nexus_user', ctrl: 'nexus_ctrl'),
+        forNexus: const NexusRedirectParams(user: 'nexus_user', ctrl: 'nexus_ctrl'),
       );
 
       final siaseClient = FakeSiaseClient(

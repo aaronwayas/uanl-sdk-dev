@@ -104,33 +104,7 @@ void main() {
       },
     );
 
-    test('fromJson should build correct object', () {
-      final json = {
-        "HTMLUsuario": '1234567',
-        "HTMLtrim": '1',
-        "HTMLCve_Dependencia": '10',
-        "HTMLCve_Unidad": '0',
-        "HTMLCve_Nivel_Academico": '1',
-        "HTMLCve_Grado_Academico": '1',
-        "HTMLCve_Modalidad": '1',
-        "HTMLCve_Plan_Estudio": '401',
-        "HTMLCve_Carrera": '2',
-        "HTMLTipCve": '01',
-      };
 
-      final params = SIASEParams.fromJson(json);
-
-      expect(params.usuario, '1234567');
-      expect(params.trim, '1');
-      expect(params.dependencia, '10');
-      expect(params.unidad, '0');
-      expect(params.nivel, '1');
-      expect(params.grado, '1');
-      expect(params.modalidad, '1');
-      expect(params.plan, '401');
-      expect(params.carrera, '2');
-      expect(params.tipCve, '01');
-    });
   });
 
   group('AuthSession Tests', () {

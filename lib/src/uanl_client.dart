@@ -1,10 +1,16 @@
 import 'package:dotenv/dotenv.dart';
 import 'package:uanl_sdk/src/auth/auth_client.dart';
 import 'package:uanl_sdk/src/auth/auth_mock.dart';
-import 'package:uanl_sdk/src/auth/nexus/nexus_client.dart';
+import 'package:uanl_sdk/src/auth/nexus/nexus_auth.dart';
 import 'package:uanl_sdk/src/auth/siase/siase_client.dart';
 import 'package:uanl_sdk/src/core/uanl_dio.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/auth/auth_abc.dart';
+import 'package:uanl_sdk/src/auth/auth_models.dart';
+import 'package:uanl_sdk/src/nexus/nexus_service.dart';
+import 'package:uanl_sdk/src/siase/siase_service.dart';
+import 'package:uanl_sdk/src/core/interceptors/network_stats_interceptor.dart';
+import 'package:uanl_sdk/src/core/mock/mock_data_store.dart';
+import 'package:uanl_sdk/src/core/exceptions.dart';
 
 class UanlClient {
   final String user;

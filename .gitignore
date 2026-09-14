@@ -6,3 +6,9 @@
 
 # Reasonix workspace metadata
 /.reasonix/
+
+# Standard Dart ignores
+build/
+.packages
+coverage/
+doc/api/

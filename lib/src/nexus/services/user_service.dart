@@ -1,5 +1,8 @@
 import 'package:uanl_sdk/src/core/base_service.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/nexus/services/abc/user_service_abc.dart';
+import 'package:uanl_sdk/src/nexus/models/profile/nexus_profile.dart';
+import 'package:uanl_sdk/src/nexus/models/profile/nexus_generic_profile.dart';
+import 'package:uanl_sdk/src/nexus/exceptions/nexus_exceptions.dart';
 
 class UserService extends BaseService implements UserServiceABC {
   UserService(super.client);

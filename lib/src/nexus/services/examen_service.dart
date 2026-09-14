@@ -2,7 +2,8 @@ import 'package:uanl_sdk/src/core/base_service.dart';
 import 'package:uanl_sdk/src/nexus/models/examen/calificado/examen_calificado_model.dart';
 import 'package:uanl_sdk/src/nexus/models/examen/details/examen_details_model.dart';
 import 'package:uanl_sdk/src/nexus/models/examen/reactivo/reactivo_models.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/nexus/services/abc/examen_service_abc.dart';
+import 'package:uanl_sdk/src/nexus/exceptions/nexus_exceptions.dart';
 
 // Flujo de un examen:
 //  Start  (Se inicia el examen, se obtiene la primera pregunta)

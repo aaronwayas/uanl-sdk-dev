@@ -1,5 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/core/mock/mock_data_store.dart';
+import 'package:uanl_sdk/src/core/mock/mock_helpers.dart';
+import 'package:uanl_sdk/src/nexus/models/pia/nexus_pia.dart';
+import 'package:uanl_sdk/src/nexus/models/tareas/nexus_tarea.dart';
 
 part 'nexus_estructura.freezed.dart';
 part 'nexus_estructura.g.dart';

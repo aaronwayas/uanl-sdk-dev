@@ -1,6 +1,6 @@
 import 'package:html/parser.dart' as html;
 import 'package:html/dom.dart';
-import 'package:uanl_sdk/src/siase/models/kardex/materia_evaluacion.dart';
+import 'package:uanl_sdk/src/siase/models/evaluacion/materia_evaluacion.dart';
 
 class EvaluacionParser {
   static List<MateriaEvaluacion> parse(String htmlString) {

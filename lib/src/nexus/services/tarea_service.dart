@@ -1,5 +1,9 @@
 import 'package:uanl_sdk/src/core/base_service.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/nexus/services/abc/tarea_service_abc.dart';
+import 'package:uanl_sdk/src/nexus/models/tareas/nexus_tarea.dart';
+import 'package:uanl_sdk/src/nexus/models/estructura/nexus_estructura.dart';
+import 'package:uanl_sdk/src/nexus/models/entregas/nexus_entrega.dart';
+import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 
 class TareaService extends BaseService implements TareaServiceABC {
   TareaService(super.client);

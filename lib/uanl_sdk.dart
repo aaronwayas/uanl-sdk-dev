@@ -11,6 +11,8 @@ export 'src/siase/services/abc/horarios_service_abc.dart';
 export 'src/siase/services/abc/evaluacion_service_abc.dart';
 
 // Auth Models and Exceptions
+export 'src/core/exceptions.dart';
+export 'src/nexus/exceptions/nexus_exceptions.dart';
 export 'src/auth/auth_exceptions.dart';
 export 'src/auth/auth_models.dart';
 
@@ -32,10 +34,21 @@ export 'src/nexus/models/pia/nexus_pia.dart';
 // SIASE Models
 export 'src/siase/models/kardex/kardex_model.dart';
 export 'src/siase/models/horario/horario_model.dart';
-export 'src/siase/models/kardex/materia_evaluacion.dart';
+export 'src/siase/models/evaluacion/materia_evaluacion.dart';
 export 'src/siase/models/shared/periodo_model.dart';
 
 // Core Interceptors and Mock Infrastructure
 export 'src/core/interceptors/network_stats_interceptor.dart';
 export 'src/core/mock/mock_data_store.dart';
 export 'src/core/mock/mock_helpers.dart';
+
+// Examen Models
+export 'src/nexus/models/examen/details/examen_details_model.dart';
+export 'src/nexus/models/examen/calificado/examen_calificado_model.dart';
+export 'src/nexus/models/examen/reactivo/reactivo_models.dart';
+
+// Examen Service Interface
+export 'src/nexus/services/abc/examen_service_abc.dart';
+
+// Extensions
+export 'src/extensions/human_name.dart';

@@ -4,7 +4,11 @@ import 'package:uanl_sdk/src/siase/services/kardex_service.dart';
 import 'package:uanl_sdk/src/siase/services/mock/evaluacion_service_mock.dart';
 import 'package:uanl_sdk/src/siase/services/mock/horarios_service_mock.dart';
 import 'package:uanl_sdk/src/siase/services/mock/kardex_service_mock.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/uanl_client.dart';
+import 'package:uanl_sdk/src/core/mock/mock_data_store.dart';
+import 'package:uanl_sdk/src/siase/services/abc/kardex_service_abc.dart';
+import 'package:uanl_sdk/src/siase/services/abc/evaluacion_service_abc.dart';
+import 'package:uanl_sdk/src/siase/services/abc/horarios_service_abc.dart';
 
 class SiaseService {
   late final KardexServiceABC _kardexService;

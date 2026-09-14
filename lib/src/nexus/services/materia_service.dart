@@ -1,5 +1,7 @@
 import 'package:uanl_sdk/src/core/base_service.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/nexus/services/abc/materia_service_abc.dart';
+import 'package:uanl_sdk/src/nexus/models/materia/nexus_materia.dart';
+import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
 
 class MateriaService extends BaseService implements MateriaServiceABC {
   MateriaService(super.client);

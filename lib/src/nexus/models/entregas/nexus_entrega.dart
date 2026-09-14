@@ -2,7 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:uanl_sdk/src/nexus/models/entregas/nexus_documento.dart';
 import 'package:uanl_sdk/src/nexus/models/entregas/nexus_equipo.dart';
 import 'package:uanl_sdk/src/nexus/models/entregas/nexus_recurso_externo.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+
 
 part 'nexus_entrega.freezed.dart';
 part 'nexus_entrega.g.dart';

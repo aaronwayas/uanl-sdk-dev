@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:uanl_sdk/uanl_sdk.dart';
+import 'package:uanl_sdk/src/core/mock/mock_helpers.dart';
+import 'package:uanl_sdk/src/nexus/models/profile/nexus_generic_profile.dart';
 
 part 'nexus_retroalimentacion.freezed.dart';
 part 'nexus_retroalimentacion.g.dart';
