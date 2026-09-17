@@ -96,23 +96,38 @@ class TareaService extends BaseService implements TareaServiceABC {
   }
 
   @override
-  Future<dynamic> removeEntrega(int cursoId, NexusEntrega entrega) async {
-    final formData = FormData.fromMap({
-      "Documento": "null",
-      "NombreDocumento": "null",
-      "DocumentoId": "null",
-      "CursoId": cursoId.toString(),
-      "EntregaId": entrega.entregaId.toString(),
-      "TipoElementoId": entrega.tipoElementoId.toString(),
-      "ElementoId": entrega.elementoId.toString(),
-      "EnEquipo": entrega.enEquipo.toString(),
-      "Estado": "0",
-    });
+    Future<bool> removeEntrega(int cursoId, NexusEntrega entrega) async {
+      final formData = FormData.fromMap({
+        "Documento": "null",
+        "NombreDocumento": "null",
+        "DocumentoId": "null",
+        "CursoId": cursoId.toString(),
+        "EntregaId": entrega.entregaId.toString(),
+        "TipoElementoId": entrega.tipoElementoId.toString(),
+        "ElementoId": entrega.elementoId.toString(),
+        "EnEquipo": entrega.enEquipo.toString(),
+        "Estado": "0",
+      });
 
-    return post(
-      "Tarea/ActualizarEntregaDocumento",
-      data: formData,
-      parser: (json) => json,
-    );
-  }
+      try {
+        return await post<bool>(
+          "Tarea/ActualizarEntregaDocumento",
+          data: formData,
+          parser: (json) {
+            if (json.containsKey('ExceptionType') || json.containsKey('Code')) {
+              return false;
+            }
+
+            final entregaData = json['Entrega'];
+            if (entregaData is Map<String, dynamic>) {
+              return entregaData['Documento'] == null;
+            }
+
+            return false;
+          },
+        );
+      } catch (_) {
+        return false;
+      }
+    }
 }
