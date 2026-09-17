@@ -31,4 +31,9 @@ class TareaServiceMock implements TareaServiceABC {
     return [];
   }
 
+  @override
+  Future<dynamic> removeEntrega(int cursoId, NexusEntrega entrega) async {
+    return null;
+  }
+
 }

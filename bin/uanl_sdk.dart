@@ -12,6 +12,16 @@ void main() async {
 
   final start = Stopwatch()..start();
 
+  final result = await client.nexus.tareas.removeEntrega(
+    747495,
+    NexusEntrega(
+      elementoId: 4514331,
+      enEquipo: false,
+      tipoElementoId: 1,
+      entregaId: 93551313,
+    ),
+  );
+  print(result);
 
   print("Tiempo: ${start.elapsedMilliseconds}ms");
 

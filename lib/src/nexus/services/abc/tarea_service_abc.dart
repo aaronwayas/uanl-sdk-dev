@@ -7,4 +7,5 @@ abstract class TareaServiceABC {
   Future<NexusEstructura> getEstructura(int cursoId);
   Future<List<NexusEntrega>> getEntregas(int cursoId, int evidenciaId);
   Future<List<NexusEntrega>> getEntregasEquipo(int equipoId, int elementoId);
+  Future<dynamic> removeEntrega(int cursoId, NexusEntrega entrega);
 }

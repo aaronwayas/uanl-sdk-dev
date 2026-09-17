@@ -1,4 +1,5 @@
 import 'package:uanl_sdk/src/core/mock/mock_data_store.dart';
+import 'package:uanl_sdk/src/nexus/models/materia/nexus_equipo.dart';
 import 'package:uanl_sdk/src/nexus/models/materia/nexus_materia.dart';
 import 'package:uanl_sdk/src/nexus/services/abc/materia_service_abc.dart';
 
@@ -16,4 +17,8 @@ class MateriaServiceMock implements MateriaServiceABC {
   @override
   Future<List<NexusMateria>> getAll() async =>
       NexusMateria.mockList(store: _store);
+
+  @override
+  Future<NexusEquipo> getEquipo(int cursoId) async =>
+    NexusEquipo.mockList(store: _store).first;
 }

@@ -1,4 +1,5 @@
 import 'package:uanl_sdk/src/core/base_service.dart';
+import 'package:uanl_sdk/src/nexus/models/materia/nexus_equipo.dart';
 import 'package:uanl_sdk/src/nexus/services/abc/materia_service_abc.dart';
 import 'package:uanl_sdk/src/nexus/models/materia/nexus_materia.dart';
 import 'package:uanl_sdk/src/auth/auth_exceptions.dart';
@@ -42,6 +43,23 @@ class MateriaService extends BaseService implements MateriaServiceABC {
             .toList();
 
         return cursos;
+      },
+    );
+  }
+
+  @override
+  Future<NexusEquipo> getEquipo(int cursoId) async {
+    return post(
+      "Equipo/ConsultarEquipoEstudiante",
+      data: {"cursoId": cursoId},
+      parser: (json) {
+        final equiposJson = json['Equipos'];
+        if (equiposJson == null) {
+          throw const NexusInvalidResponseException(
+            'La respuesta no contiene los datos del curso.',
+          );
+        }
+        return (equiposJson as List).map((e) => NexusEquipo.fromJson(e)).toList().first;
       },
     );
   }

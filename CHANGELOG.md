@@ -1,4 +1,8 @@
 # Changelog
+## 1.2.0
+
+- Se añade método `removeEntrega` para eliminar entregas de tareas en Nexus.
+- Se añade modelo `NexusEquipo` y método `getEquipo` en `MateriaService` para consultar los integrantes de equipo en un curso.
 
 ## 1.1.0
 

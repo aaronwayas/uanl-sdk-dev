@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:uanl_sdk/src/core/base_service.dart';
 import 'package:uanl_sdk/src/nexus/services/abc/tarea_service_abc.dart';
 import 'package:uanl_sdk/src/nexus/models/tareas/nexus_tarea.dart';
@@ -67,9 +68,11 @@ class TareaService extends BaseService implements TareaServiceABC {
     );
   }
 
-
   @override
-  Future<List<NexusEntrega>> getEntregasEquipo(int equipoId, int elementoId) async {
+  Future<List<NexusEntrega>> getEntregasEquipo(
+    int equipoId,
+    int elementoId,
+  ) async {
     return post(
       "Equipo/ConsultarArchivosCarpetas",
       data: {
@@ -89,6 +92,27 @@ class TareaService extends BaseService implements TareaServiceABC {
             .map((json) => NexusEntrega.fromJson(json))
             .toList();
       },
+    );
+  }
+
+  @override
+  Future<dynamic> removeEntrega(int cursoId, NexusEntrega entrega) async {
+    final formData = FormData.fromMap({
+      "Documento": "null",
+      "NombreDocumento": "null",
+      "DocumentoId": "null",
+      "CursoId": cursoId.toString(),
+      "EntregaId": entrega.entregaId.toString(),
+      "TipoElementoId": entrega.tipoElementoId.toString(),
+      "ElementoId": entrega.elementoId.toString(),
+      "EnEquipo": entrega.enEquipo.toString(),
+      "Estado": "0",
+    });
+
+    return post(
+      "Tarea/ActualizarEntregaDocumento",
+      data: formData,
+      parser: (json) => json,
     );
   }
 }

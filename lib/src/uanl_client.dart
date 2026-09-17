@@ -68,6 +68,7 @@ class UanlClient {
       'sistemaid': '1',
       'rolid': '5',
       'areaacademicaid': '19',
+      'documentoid': '0',
     });
 
     return session;
